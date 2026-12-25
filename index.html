@@ -1,56 +1,60 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hüttenquiz für die Familie</title>
-<meta name="theme-color" content="#b80f36"><meta name="robots" content="noindex">
+<html lang="de" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hüttenquiz für die Familie</title><meta name="theme-color" content="#1a1440"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap">
 <style>
-:root{color-scheme:light;--red:#b80f36;--deep:#820622;--ink:#2b0710;--snow:#fff;--ice:#d3eef8;--sun:#ffd23f}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--red);color:#fff;font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,button,.f{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}
-h1,h2,p{margin:0}h1{font-size:clamp(34px,8vw,52px);line-height:1.05}h2{font-size:clamp(25px,5.4vw,42px);line-height:1.12;text-wrap:balance}
-button{border:0;cursor:pointer;color:var(--ink);background:#fff;border-radius:16px;min-height:48px;padding:10px 18px;font-size:18px;touch-action:manipulation}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
-button:disabled{cursor:default}
-.go{background:var(--sun);font-size:clamp(21px,4vw,28px);min-height:64px;width:100%;box-shadow:0 5px 0 #c08f00}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #c08f00}
-.dim{background:var(--deep);color:#fff}
-main{max-width:1180px;margin:auto;padding:14px 16px 32px;min-height:100%;display:flex;flex-direction:column;gap:16px}
-.bar{display:flex;align-items:center;gap:10px}.bar .f{font-size:21px;margin-right:auto}.bar button{min-height:44px;padding:6px 14px;font-size:16px}
+:root{color-scheme:dark;--ink:#2b0f2e;--sun:#ffc93c;--rose:#c4123c;--night:#2a1238;--glass:#24102fd9}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color:#fff;background:#3a1b45 linear-gradient(#1a1440,#5a2c5e 45%,#c0627a 78%,#f0a07a) fixed;font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:none}.g3 #gl{display:block}
+#veil{position:fixed;inset:0;background:linear-gradient(#1c0f33f2,#43194ce8 60%,#7a2a55ee);opacity:0;transition:opacity .5s}.quiz #veil{opacity:1}
+h1,h2,button,.f,.big,.tag{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}h1,h2,p{margin:0}
+h1{font-size:clamp(40px,11vw,72px);line-height:1;font-weight:700;text-shadow:0 3px 0 #8d1230,0 8px 22px #0008}h2{font-size:clamp(23px,5.4vw,40px);line-height:1.12;text-wrap:balance}
+button,.btn{border:0;cursor:pointer;color:var(--ink);background:linear-gradient(#fff,#e9e2f0);border-radius:18px;min-height:48px;padding:10px 18px;font-size:18px;touch-action:manipulation;box-shadow:0 4px 0 #b9aac6,0 9px 18px #0004;transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #b9aac6}button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.go{background:linear-gradient(#ffe07a,#ffbd1f);font-size:clamp(21px,5vw,28px);min-height:62px;width:100%;box-shadow:0 5px 0 #b87400,0 12px 24px #0006,inset 0 2px 0 #fff9}.go:active:not(:disabled){box-shadow:0 1px 0 #b87400}
+.dim{background:#ffffff24;color:#fff;box-shadow:none}
+main{position:relative;max-width:1240px;margin:auto;padding:12px 14px 22px;min-height:100%;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;align-items:center;gap:8px}.bar .f{font-size:20px;margin-right:auto;text-shadow:0 2px 8px #000a}.bar button{min-height:44px;padding:6px 13px;font-size:15px;background:#24102fb0}
+.glass{background:var(--glass);border-radius:26px;padding:16px;display:grid;gap:12px;box-shadow:0 14px 40px #0007,inset 0 1px 0 #ffffff30}
+.push{margin-top:auto}@media(min-width:900px) and (orientation:landscape){.push{width:410px;margin-left:auto}.wide{width:min(900px,100%);margin-inline:auto}}
+.stack{display:grid;gap:12px}.half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-size:15px}input,select{font:600 18px Nunito,system-ui,sans-serif;height:50px;border:0;border-radius:14px;padding:0 13px;background:#fff;color:var(--ink);width:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;background:#0004;padding:5px;border-radius:20px}.seg button{background:none;color:#fff;padding:4px;box-shadow:none;min-height:44px;font-size:16px}.seg [aria-pressed=true]{background:#fff;color:var(--ink)}
+.tog{display:flex;flex-wrap:wrap;gap:6px}.tog button{min-height:44px;padding:4px 13px;font-size:15px;color:#fff;background:#fff2;box-shadow:none;opacity:.6}.tog [aria-pressed=true]{opacity:1;background:var(--c,#c4123c)}
+.who{display:flex;gap:12px;align-items:center}.who svg{width:54px;height:62px;flex:none}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.strip div{flex:none;display:flex;align-items:center;gap:6px;background:#ffffff1c;border-radius:14px;padding:5px 10px 5px 6px;font-size:15px}.strip svg{width:22px;height:26px}.strip .mine{background:var(--sun);color:var(--ink)}
+.card{background:linear-gradient(#fff,#f3ecf8);color:var(--ink);border-radius:26px;padding:0 20px 20px;display:grid;gap:14px;box-shadow:0 18px 44px #0007;overflow:hidden}
+.card>.tag{margin:0 -20px;padding:10px 20px;color:#fff;font-size:17px;box-shadow:inset 0 -14px 22px #0003}
+.time{height:16px;border-radius:9px;background:#0006;overflow:hidden;box-shadow:inset 0 2px 4px #0007}.time i{display:block;height:100%;border-radius:9px;background:linear-gradient(#ffe88f,#ffb81c);transition:width 1s linear}.time.low i{background:linear-gradient(#ff8c7a,#e5203f)}
+.ans{display:grid;gap:10px}@media(min-width:700px){.ans{grid-template-columns:1fr 1fr}}.pic+.ans,.ans.s{grid-template-columns:1fr 1fr}
+.ans button{display:flex;align-items:center;gap:12px;text-align:left;min-height:62px;font-size:clamp(17px,4.6vw,25px);line-height:1.12;padding:8px 14px}.ans span{overflow-wrap:break-word;hyphens:auto}.ans.s button,.pic+.ans button{gap:8px;padding:8px 10px;font-size:clamp(16px,4vw,25px)}.stack.wide{margin-block:auto}
+.ans b{flex:none;width:36px;height:36px;border-radius:12px;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:inset 0 -4px 6px #0004}
+.ans button:nth-child(1) b{background:#d42a3f}.ans button:nth-child(2) b{background:#1f7bd0}.ans button:nth-child(3) b{background:#2b9950}.ans button:nth-child(4) b{background:#8a3cc0}
+.ans .no{opacity:.35;text-decoration:line-through}.ans .my{background:linear-gradient(#ffe07a,#ffbd1f);box-shadow:0 4px 0 #b87400}.ans .yes{background:linear-gradient(#35b869,#1c8747);color:#fff;box-shadow:0 4px 0 #0d5a2c;animation:pop .5s}.ans .wr{background:linear-gradient(#e0566a,#a81c36);color:#fff;box-shadow:0 4px 0 #6d0c20}
+@keyframes pop{40%{transform:scale(1.05)}}
+.pic{position:relative;border-radius:24px;overflow:hidden;background:#0a0616;aspect-ratio:4/3;max-height:42vh;width:100%;margin:auto;box-shadow:0 18px 44px #0008,0 0 0 5px #fff}.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s linear,filter 1s linear}.pic a{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;border-radius:8px;padding:3px 9px;font-size:13px}
+.emo{font-size:clamp(52px,16vw,110px);line-height:1.15;text-align:center;padding:10px 0}
+.big{font-size:clamp(42px,12vw,88px);line-height:1;overflow-wrap:anywhere;font-weight:700}
+.got{display:flex;flex-wrap:wrap;gap:8px}.got div{display:flex;align-items:center;gap:7px;background:#ffffff22;border-radius:14px;padding:5px 12px 5px 7px}.got svg{width:26px;height:30px}.got b{color:var(--sun)}
+.invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center}.qr{background:#fff;border-radius:18px;padding:4px}.qr svg{display:block;width:100%;height:auto}.invite .big{font-size:clamp(32px,9.5vw,54px)}
+.join{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px}.join div{display:flex;align-items:center;gap:8px;background:#ffffff1c;border-radius:14px;padding:6px 8px}.join svg{width:28px;height:33px;flex:none}.join span{line-height:1.15;overflow:hidden;text-overflow:ellipsis}.join small{display:block;font-size:12px}.join button{margin-left:auto;padding:0;width:32px;flex:none;min-height:40px}
+.over{position:fixed;inset:0;background:#1c0f33f2;overflow:auto;padding:20px 16px;z-index:9}.over>div{max-width:560px;margin:auto}
+.intro{margin:auto;text-align:center;display:grid;gap:14px;justify-items:center;animation:in .6s cubic-bezier(.2,1.6,.4,1)}@keyframes in{from{transform:scale(.6);opacity:0}}.intro svg{width:min(46vw,210px);height:auto;filter:drop-shadow(0 14px 18px #0008)}.intro p{max-width:26em;font-size:19px}
+.wheel{position:relative;width:min(88vw,62vh,560px);margin:auto;aspect-ratio:1;filter:drop-shadow(0 22px 30px #000a)}.wheel svg{width:100%;height:100%;display:block}.wheel g.rot{transform-origin:200px 200px;transition:transform 3.7s cubic-bezier(.12,.72,.08,1)}
+.land{text-align:center;min-height:50px;font-size:30px;opacity:0;transition:opacity .3s}.land.on{opacity:1}
+.fl{position:fixed;top:-20px;width:11px;height:17px;border-radius:3px;animation:fall 3.6s linear infinite;pointer-events:none;z-index:5}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.off::after{content:"Verbindung wird gesucht …";position:fixed;inset:auto 0 0;background:var(--sun);color:var(--ink);text-align:center;padding:10px;z-index:20}
+.board{width:100%;display:block;border-radius:26px;max-height:50vh}.g3 .board{display:none}.tok{transition:transform .9s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-.two{display:grid;gap:18px}@media(min-width:900px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:32px}}
-.board{width:100%;display:block;border-radius:26px;background:var(--ice)}@media(min-width:900px){.board{max-height:80vh}}
-.tok{transition:transform .9s cubic-bezier(.4,1.4,.6,1)}
-.stack{display:grid;gap:14px}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) 124px 44px;gap:8px;align-items:center}
-.row svg{width:40px;height:46px}
-input,select{font:600 17px Nunito,system-ui,sans-serif;height:48px;border:0;border-radius:14px;padding:0 12px;background:#fff;color:var(--ink);width:100%}
-.row button{padding:0;min-height:48px;font-size:24px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--deep);padding:6px;border-radius:20px}.seg button{background:none;color:#fff;padding:6px 4px}.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat{border-radius:16px;padding:14px 6px;text-align:center;font:600 clamp(14px,3.6vw,18px)/1.15 Fredoka,sans-serif;color:#fff;display:grid;place-items:center;min-height:66px;transition:transform .12s}.cat.on{transform:scale(1.07);outline:5px solid var(--sun)}
-.who{display:flex;gap:14px;align-items:center}.who svg{width:62px;height:72px;flex:none}
-.rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}.rank div{display:flex;align-items:center;gap:8px;white-space:nowrap}.rank svg{width:24px;height:28px;flex:none}.rank span{overflow:hidden;text-overflow:ellipsis}.rank b{margin-left:auto}
-.card{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(20px,4vw,44px);display:grid;gap:18px}
-.tag{justify-self:start;color:#fff;border-radius:12px;padding:5px 14px;font:600 17px Fredoka,sans-serif}
-.time{height:14px;border-radius:9px;background:var(--deep);overflow:hidden}.time i{display:block;height:100%;background:var(--sun);transition:width 1s linear}
-.ans{display:grid;gap:10px}@media(min-width:700px){.ans{grid-template-columns:1fr 1fr}}
-.ans button{display:flex;align-items:center;gap:14px;text-align:left;min-height:66px;font-size:clamp(19px,3vw,27px);line-height:1.15;color:var(--ink)}.ans button b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:21px}
-.ans .no{background:var(--deep);color:#f3b9c5;text-decoration:line-through}.ans .yes{background:#17864a;color:#fff}.ans .yes b{background:#fff;color:#17864a}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;max-width:100%}.chips svg{width:28px;height:33px;flex:none}.chips span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chips [aria-pressed=true]{background:var(--sun)}
-.half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.big{font:700 clamp(46px,12vw,96px)/1 Fredoka,sans-serif;overflow-wrap:anywhere}
-.over{position:fixed;inset:0;background:#4d0314e8;overflow:auto;padding:20px 16px;z-index:9}.over>div{max-width:560px;margin:auto}
-.adj{display:grid;grid-template-columns:minmax(0,1fr) 48px 34px 48px;gap:8px;align-items:center;text-align:center}.adj span:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis}.adj button{padding:0}
-.fl{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 3.5s linear infinite;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center}.qr{background:#fff;border-radius:22px;padding:6px}.qr svg{display:block;width:100%;height:auto}.invite .big{font-size:clamp(34px,10vw,64px)}
-.join,.tips{display:grid;gap:8px}.join{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.join div,.tips div{display:flex;align-items:center;gap:10px;background:var(--deep);border-radius:16px;padding:8px 10px}.join svg,.tips svg{width:32px;height:38px;flex:none}.join span{line-height:1.2;overflow:hidden;text-overflow:ellipsis}.join small{display:block;font-size:13px}.join div{gap:7px;padding:8px}.join button{margin-left:auto;padding:0 5px;min-width:30px;min-height:44px}.tips b{margin-left:auto}
-label{display:grid;gap:4px}.ans .my{background:var(--sun)}#ei{height:64px;font-size:26px}
-.off::before{content:"Verbindung wird gesucht …";position:fixed;inset:auto 0 0;background:var(--sun);color:var(--ink);text-align:center;padding:10px;z-index:20}
-</style>
-<main id="app"><h1>Hüttenquiz</h1><p>Das Spiel wird aufgebaut …</p></main><div id="ov"></div>
+.lang{display:flex;gap:6px;margin-left:auto}.lang button{min-height:44px;padding:4px 14px;font-size:16px;background:#24102fb0;color:#fff;box-shadow:none}.lang [aria-pressed=true]{background:#fff;color:var(--ink)}.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pz{position:fixed;inset:0;z-index:8;display:grid;place-content:center;gap:16px;text-align:center;background:#1c0f33e6;padding:20px}
+.disc{width:min(42vw,26vh,250px);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,#ffc93c 0 5%,#c4123c 5.5% 31%,#16101c 32% 34%,transparent 34%),repeating-radial-gradient(circle,#17111d 0 3px,#2b2333 4px 5px);box-shadow:0 18px 40px #000a,0 0 0 4px #0b080e;position:relative;overflow:hidden}.disc::after{content:"";position:absolute;inset:0;background:conic-gradient(#fff0,#fff3 8%,#fff0 16% 50%,#fff3 58%,#fff0 66%)}.disc.on{animation:sp 2.2s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tap{width:min(74vw,320px);aspect-ratio:1;border-radius:50%;margin:auto;font-size:42px;font-weight:700;color:#fff;background:radial-gradient(circle at 38% 28%,#ff8a9b,#d41f43 45%,#8b0a28);box-shadow:0 14px 0 #5f0519,0 26px 40px #000a,inset 0 6px 14px #fff6;user-select:none;-webkit-user-select:none;touch-action:none}.tap:active:not(:disabled){transform:translateY(10px);box-shadow:0 4px 0 #5f0519}
+.track{position:relative;height:64px;border-radius:20px;background:linear-gradient(#e9f3ff,#b9cdf0);box-shadow:inset 0 4px 10px #0003;overflow:hidden}.track svg{position:absolute;left:0;bottom:4px;width:70px;height:54px;transition:left .1s}
+.ans.v{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.ans.v button svg{width:30px;height:36px;flex:none}.star{display:flex;justify-content:center;gap:12px}.star svg{width:84px;height:98px;animation:pop .6s}
+</style></head><body><canvas id="gl" aria-hidden="true"></canvas><div id="veil"></div><main id="app"><h1>Hüttenquiz</h1><p>Wird geladen …</p></main><div id="ov"></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 // Format: Frage|richtig|falsch|falsch|falsch   k = Kinder, e = Erwachsene
@@ -154,7 +158,7 @@ Wer spielte als Erster James Bond im Kino?|Sean Connery|Roger Moore|George Lazen
 Welcher Komponist schrieb „Der Nussknacker“?|Tschaikowsky|Strauss|Verdi|Chopin
 In welcher Serie ist „Winter is coming“ ein Leitspruch?|Game of Thrones|Vikings|The Witcher|Outlander
 Wie heißt der Kapitän der „Black Pearl“?|Jack Sparrow|Hook|Ahab|Nemo`},
-{n:'Sport & Spiel',c:'#c94a00',k:`Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld?|11|9|7|15
+{n:'Sport & Spiele',c:'#c94a00',k:`Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld?|11|9|7|15
 Welche Farbe hat die Karte beim Platzverweis?|Rot|Gelb|Blau|Grün
 Womit schlägt man beim Tennis den Ball?|Schläger|Stock|Hand|Fuß
 Wie viele Augen kann ein normaler Würfel höchstens zeigen?|6|5|8|10
@@ -187,7 +191,7 @@ Bei welchem Radrennen wird das Gelbe Trikot getragen?|Tour de France|Giro d’It
 Wie jung war Boris Becker bei seinem ersten Wimbledonsieg?|17|16|19|21
 Welche Startzahl hat man beim Darts normalerweise pro Leg?|501|180|301|1001
 Wo steht der Betzenberg, ein bekannter Fußballstandort?|Kaiserslautern|Mainz|Freiburg|Saarbrücken`},
-{n:'Wissen & Technik',c:'#47525e',k:`Wie viele Minuten hat eine Stunde?|60|100|30|24
+{n:'Allgemeinwissen',c:'#47525e',k:`Wie viele Minuten hat eine Stunde?|60|100|30|24
 Welcher Planet ist unser Zuhause?|Erde|Mars|Venus|Jupiter
 Welche Farbe entsteht aus Blau und Gelb?|Grün|Lila|Orange|Braun
 Was ist gefrorenes Wasser?|Eis|Dampf|Nebel|Sand
@@ -273,12 +277,995 @@ Wie viele Steine hat ein klassisches Domino (Doppel-Sechs)?|28|Steine
 Wie hoch ist der Berliner Fernsehturm?|368|Meter
 Wie viele Tage ist eine Elefantenkuh ungefähr trächtig?|660|Tage
 In welchem Jahr kam das erste iPhone auf den Markt?|2007|`.split('\n').map(l=>l.split('|'));
+CATS[5].n='Weihnachten & Essen';
+CATS.push(
+{n:'Football',c:'#8a4b1f',k:`Welche Form hat ein Football?|Eiförmig|Rund wie ein Ball|Würfelförmig|Flach wie ein Puck
+Was tragen Footballspieler auf dem Kopf?|Helm|Mütze|Krone|Stirnlampe
+Wie heißt das große Endspiel der NFL?|Super Bowl|World Cup|Champions League|Stanley Cup
+Aus welchem Land kommt die NFL?|USA|England|Australien|Deutschland
+Wie heißt es, wenn man den Ball in die Endzone trägt?|Touchdown|Homerun|Korb|Elfmeter
+Was tragen Footballspieler unter dem Trikot an den Schultern?|Polster|Flügel|Rucksack|Schwimmwesten
+Welches Tier ist das Zeichen der Philadelphia Eagles?|Adler|Bär|Löwe|Delfin
+Welches Tier gehört zum Team aus Detroit?|Löwe|Adler|Falke|Hengst`,e:`Wie viele Spieler eines NFL-Teams stehen gleichzeitig auf dem Feld?|11|9|10|12
+Wie viele Yards braucht man für ein neues First Down?|10|5|15|20
+Wie viele Versuche hat die Offense dafür?|4|3|5|6
+Welcher Quarterback gewann sieben Super Bowls?|Tom Brady|Joe Montana|Peyton Manning|Patrick Mahomes
+Wie heißt die Trophäe für den Super-Bowl-Sieger?|Vince Lombardi Trophy|Stanley Cup|Larry O’Brien Trophy|Heisman Trophy
+Wie viele Punkte bringt ein Field Goal?|3|2|1|6
+Wie viele Punkte bringt ein Safety?|2|1|3|6
+Wie viele Teams spielen in der NFL?|32|30|28|36
+Welches Team spielt im Lambeau Field?|Green Bay Packers|Chicago Bears|Minnesota Vikings|Buffalo Bills
+Wie heißen die beiden Conferences der NFL?|AFC und NFC|East und West|American und National League|Nord und Süd
+In welcher deutschen Stadt fand 2022 das erste reguläre NFL-Saisonspiel statt?|München|Frankfurt|Berlin|Hamburg
+Wer wirft in der Regel den Ball?|Quarterback|Linebacker|Center|Safety
+Welches Team kommt aus Dallas?|Cowboys|Texans|Broncos|Chiefs
+Wie lange dauert ein Viertel in der NFL?|15 Minuten|12 Minuten|20 Minuten|10 Minuten
+Was ist eine Interception?|Die Defense fängt den Pass ab|Der Ball geht ins Aus|Ein Foul am Quarterback|Ein geblockter Kick
+Was ist ein Sack?|Der Quarterback wird hinter der Linie gestoppt|Ein fallengelassener Ball|Ein Kick durch die Stangen|Eine Auszeit
+Wie weit ist es von Goal Line zu Goal Line?|100 Yards|90 Yards|110 Yards|120 Yards
+Mit welchem Team gewann Sebastian Vollmer den Super Bowl?|New England Patriots|Green Bay Packers|Dallas Cowboys|Seattle Seahawks`},
+{n:'Fußball',c:'#2f8f3a',k:`Welche Farbe hat das Trikot von Borussia Dortmund meistens?|Gelb|Blau|Rosa|Weiß
+Aus welcher Stadt kommt der FC Bayern?|München|Nürnberg|Augsburg|Berlin
+Wie nennt man drei Tore eines Spielers in einem Spiel?|Hattrick|Dreisprung|Triathlon|Trio
+Von welchem Punkt schießt man nach einem Foul im Strafraum?|Elfmeterpunkt|Mittelpunkt|Eckfahne|Anstoßpunkt
+Wer leitet das Spiel und hat eine Pfeife?|Schiedsrichter|Trainer|Torwart|Fanbeauftragter
+Wie viele Halbzeiten hat ein Fußballspiel?|2|3|4|1
+Was trägt der Torwart an den Händen?|Handschuhe|Socken|Skistöcke|Pfannen
+Wie heißt der Fußballverein mit dem Geißbock als Maskottchen?|1. FC Köln|FC Schalke 04|Hamburger SV|Werder Bremen`,e:`Wie oft wurde Deutschland bis 2022 Männer-Weltmeister?|4|3|5|2
+Mit welchem Ergebnis gewann Deutschland 2014 gegen Brasilien?|7:1|4:0|5:1|6:2
+Welcher Verein wird „Der Club“ genannt?|1. FC Nürnberg|SpVgg Fürth|VfB Stuttgart|Hannover 96
+Wer ist Rekordtorschütze der deutschen Männer-Nationalelf?|Miroslav Klose|Gerd Müller|Thomas Müller|Jürgen Klinsmann
+In welchem Stadion spielt Borussia Dortmund?|Signal Iduna Park|Veltins-Arena|Volksparkstadion|Allianz Arena
+Wer wurde 1990 als Teamchef Weltmeister?|Franz Beckenbauer|Berti Vogts|Rudi Völler|Jupp Derwall
+Welches Land gewann 2022 die WM?|Argentinien|Frankreich|Kroatien|Brasilien
+Wie breit ist ein Fußballtor?|7,32 m|6,50 m|8,00 m|7,00 m
+Welcher Verein wurde 2024 erstmals Deutscher Meister?|Bayer Leverkusen|RB Leipzig|VfL Wolfsburg|SC Freiburg
+Wo spielt der FC Barcelona traditionell?|Camp Nou|Bernabéu|San Siro|Anfield
+Wer schoss 1990 den entscheidenden Elfmeter im WM-Finale?|Andreas Brehme|Lothar Matthäus|Jürgen Klinsmann|Rudi Völler
+Welcher Verein heißt „Die Fohlen“?|Borussia Mönchengladbach|VfL Bochum|Eintracht Frankfurt|Hertha BSC
+Aus welchem Land kommt Cristiano Ronaldo?|Portugal|Spanien|Brasilien|Italien
+Welches Land wurde 2004 überraschend Europameister?|Griechenland|Dänemark|Tschechien|Portugal
+Seit wann gibt es die Bundesliga (erste Saison)?|1963|1954|1970|1949
+Wie viele Vereine spielen in der 1. Bundesliga?|18|16|20|22`},
+{n:'Autos & Technik',c:'#3a4757',k:`Wie viele Räder hat ein normales Auto?|4|3|5|6
+Bei welcher Ampelfarbe darf man fahren?|Grün|Rot|Blau|Lila
+Womit lenkt man ein Auto?|Lenkrad|Bremse|Hupe|Schlüssel
+Welche Farbe haben Feuerwehrautos in Deutschland meistens?|Rot|Rosa|Schwarz|Braun
+Was braucht ein Elektroauto zum Fahren?|Strom|Benzin|Heu|Kohle
+Welches Fahrzeug hebt schwere Sachen auf der Baustelle hoch?|Kran|Walze|Roller|Traktor
+Was fährt auf Schienen?|Zug|Bus|Lastwagen|Motorrad
+Wie heißt der Helfer im Auto, der den Weg ansagt?|Navi|Radio|Blinker|Tacho`,e:`Wofür steht BMW?|Bayerische Motoren Werke|Berliner Motoren Werke|Bayerische Maschinen Werkstatt|Bund Moderner Wagenbauer
+Welche Marke hat vier Ringe im Logo?|Audi|Opel|Volvo|Toyota
+Aus welcher Stadt kommt Porsche?|Stuttgart|München|Wolfsburg|Ingolstadt
+Was misst ein Drehzahlmesser?|Umdrehungen pro Minute|Geschwindigkeit|Öltemperatur|Verbrauch
+Was macht ein Turbolader?|Er drückt mehr Luft in den Motor|Er kühlt das Öl|Er lädt die Batterie|Er reinigt Abgase
+Welche Taktzahl hat ein üblicher Benzinmotor im Pkw?|4|2|6|8
+Welches Tier zeigt das Logo von Ferrari?|Pferd|Stier|Jaguar|Löwe
+Welches Tier zeigt das Logo von Lamborghini?|Stier|Pferd|Löwe|Adler
+Wofür steht ABS?|Antiblockiersystem|Automatisches Bremssystem|Abstandssystem|Allradbremssystem
+Wie viel PS sind 100 kW ungefähr?|136|100|120|150
+Aus welchem Land kommt Volvo ursprünglich?|Schweden|Dänemark|Niederlande|Deutschland
+Welches war das meistgebaute Trabant-Modell?|Trabant 601|Trabant 353|Trabant 1200|Trabant 311
+Welche Einheit hat die Kapazität eines E-Auto-Akkus?|kWh|kW|Volt|Newtonmeter
+Wie heißt die Energierückgewinnung beim Bremsen im E-Auto?|Rekuperation|Kompression|Zündung|Katalysator
+In welcher Stadt sitzt Volkswagen?|Wolfsburg|Hannover|Kassel|Emden
+Welcher Sportwagen hat klassisch Heckmotor und die Zahl 911?|Porsche|Ferrari|Corvette|Lotus`},
+{n:'Geschichte',c:'#94630f',k:`Wo wohnten Ritter?|Auf einer Burg|Im Hochhaus|Im Iglu|Im Zelt am Strand
+Welche riesigen Tiere sind lange ausgestorben?|Dinosaurier|Elefanten|Wale|Giraffen
+Womit fuhren die Wikinger übers Meer?|Drachenboot|U-Boot|Fähre|Surfbrett
+Wie hießen die Könige im alten Ägypten?|Pharaonen|Ritter|Zaren|Häuptlinge
+Womit schrieb man früher mit Tinte?|Feder|Kugelschreiber|Tastatur|Kreide
+Worin wurden Pharaonen begraben?|Pyramide|Leuchtturm|Schiffswrack|Windmühle
+Wer kämpfte im Kolosseum in Rom?|Gladiatoren|Cowboys|Piraten|Ninjas
+Womit schützte sich ein Ritter im Kampf?|Rüstung und Schild|Regenschirm|Sonnenbrille|Gummistiefel`,e:`In welchem Jahr endete der Zweite Weltkrieg?|1945|1944|1946|1949
+Wer erfand in Europa den Buchdruck mit beweglichen Lettern?|Johannes Gutenberg|Martin Luther|Otto Lilienthal|Albrecht Dürer
+Wann wurde Deutschland wiedervereinigt?|3. Oktober 1990|9. November 1989|1. Juli 1990|17. Juni 1991
+Wer war der erste Kaiser des Deutschen Reichs von 1871?|Wilhelm I.|Wilhelm II.|Friedrich II.|Otto I.
+Welcher Vulkan verschüttete Pompeji?|Vesuv|Ätna|Stromboli|Santorin
+Wo schlug Luther der Überlieferung nach 1517 seine Thesen an?|Wittenberg|Worms|Eisenach|Erfurt
+Wer wurde 1963 in Dallas erschossen?|John F. Kennedy|Martin Luther King|Abraham Lincoln|Malcolm X
+In welchem Jahr begann die Französische Revolution?|1789|1815|1776|1848
+Wie lange dauerte der Hundertjährige Krieg tatsächlich ungefähr?|116 Jahre|100 Jahre|87 Jahre|150 Jahre
+Welche Königin regierte Großbritannien von 1952 bis 2022?|Elisabeth II.|Victoria|Anne|Mary
+Wer überquerte mit Elefanten die Alpen?|Hannibal|Caesar|Alexander|Attila
+In welchem Jahr wurde Angela Merkel Bundeskanzlerin?|2005|2002|2009|1998
+Wie heißt die römische Grenzbefestigung in Germanien?|Limes|Hadrianswall|Westwall|Danewerk
+Wo wurde Napoleon 1815 endgültig geschlagen?|Waterloo|Leipzig|Austerlitz|Jena
+Welches Schiff brachte 1620 die Pilgerväter nach Amerika?|Mayflower|Santa Maria|Endeavour|Bounty
+Wer war der erste Mensch im Weltall?|Juri Gagarin|Neil Armstrong|Alan Shepard|John Glenn`},
+{n:'Märchen & Helden',c:'#5b3fb0',k:`Wen trifft Rotkäppchen im Wald?|Den Wolf|Den Bären|Den Drachen|Den Fuchs
+Was verliert Aschenputtel auf der Treppe?|Einen Schuh|Einen Ring|Eine Krone|Einen Handschuh
+Wie viele Zwerge kennt Schneewittchen?|7|5|3|12
+Womit schwingt sich Spider-Man durch die Stadt?|Spinnennetze|Lianen|Seile|Fahnen
+Welche Farbe hat der Umhang von Superman?|Rot|Grün|Gelb|Schwarz
+Was fällt Frau Holle aus den Betten?|Schnee|Gold|Äpfel|Sterne
+Wie heißt der beste Freund von Winnie Puuh, das kleine Schweinchen?|Ferkel|Tigger|I-Aah|Eule
+Was wächst Pinocchio beim Lügen?|Die Nase|Die Ohren|Die Füße|Die Haare`,e:`Wer schrieb „Die kleine Meerjungfrau“?|Hans Christian Andersen|Brüder Grimm|Wilhelm Hauff|Charles Perrault
+Wie heißt die Stadt, in der Batman lebt?|Gotham City|Metropolis|Star City|Entenhausen
+Was spinnt Rumpelstilzchen zu Gold?|Stroh|Wolle|Flachs|Seide
+Aus welchem Material ist Captain Americas Schild vor allem?|Vibranium|Adamantium|Titan|Uru
+Wie heißt Supermans bürgerliches Ich?|Clark Kent|Bruce Wayne|Peter Parker|Tony Stark
+Wer schrieb „Der kleine Prinz“?|Antoine de Saint-Exupéry|Jules Verne|Michael Ende|Erich Kästner
+Wer schrieb „Die unendliche Geschichte“?|Michael Ende|Otfried Preußler|Janosch|Cornelia Funke
+Welches Metall schwächt Werwölfe der Sage nach?|Silber|Gold|Kupfer|Eisen
+Wie heißt das Pferd von Lucky Luke?|Jolly Jumper|Rosinante|Iltschi|Fury
+Wo wohnen Asterix und Obelix?|In einem gallischen Dorf|In Rom|In Ägypten|In Britannien
+Wer erzählt in „1001 Nacht“ die Geschichten?|Scheherazade|Aladin|Sindbad|Morgiane
+Wie heißt der Hammer von Thor?|Mjölnir|Gungnir|Excalibur|Sting
+Wie heißt der Räuber bei Otfried Preußler?|Hotzenplotz|Karl Moor|Mattis|Grapsch
+Welcher Held zog Excalibur?|König Artus|Robin Hood|Siegfried|Lancelot
+Wer war der Drachentöter der Nibelungensage?|Siegfried|Hagen|Gunther|Dietrich
+Wie heißt der Blutsbruder von Old Shatterhand?|Winnetou|Intschu tschuna|Sitting Bull|Geronimo`},
+{n:'Mensch & Kurioses',c:'#0f8a86',k:`Wie viele Finger hat ein Mensch an beiden Händen?|10|8|12|20
+Womit riecht man?|Nase|Ohren|Ellbogen|Knie
+Wie heißen die ersten Zähne von Kindern?|Milchzähne|Wasserzähne|Kuhzähne|Babyzacken
+Welcher Finger ist der kleinste?|Kleiner Finger|Daumen|Zeigefinger|Mittelfinger
+Was kitzelt in der Nase und macht „Hatschi“?|Niesen|Gähnen|Schluckauf|Husten
+Was machen wir nachts im Schlaf manchmal?|Träumen|Rechnen|Schwimmen|Kochen
+Womit hört man?|Ohren|Augen|Nase|Haare
+Wie viele Sinne nennt man klassisch beim Menschen?|5|3|10|7`,e:`Welcher ist der kleinste Knochen im menschlichen Körper?|Steigbügel|Fingerknochen|Steißbein|Nasenbein
+Welche Blutgruppe gilt bei roten Blutkörperchen als Universalspender?|0 negativ|AB positiv|A positiv|B negativ
+Wie viele Rippen hat ein Mensch in der Regel?|24|20|22|26
+Welches Vitamin bildet die Haut bei Sonnenlicht?|Vitamin D|Vitamin C|Vitamin A|Vitamin B12
+Wo sitzt die Achillessehne?|An der Ferse|Am Knie|Am Ellenbogen|An der Schulter
+Welche Phobie ist die Angst vor Spinnen?|Arachnophobie|Klaustrophobie|Akrophobie|Hydrophobie
+Welches Tier kann den Kopf bis zu 270 Grad drehen?|Eule|Giraffe|Hase|Schildkröte
+Welches Organ produziert Insulin?|Bauchspeicheldrüse|Leber|Niere|Milz
+Welche Farbe hat die Haut eines Eisbären unter dem Fell?|Schwarz|Weiß|Rosa|Braun
+Wie viele Mägen beziehungsweise Magenkammern hat eine Kuh?|4|2|1|7
+Welche Farbe gibt echter Safran dem Reis?|Gelb|Blau|Grün|Violett
+Was ist ein Palindrom?|Vorwärts und rückwärts gleich|Ein Zungenbrecher|Ein Wort ohne Vokal|Ein Reim
+Wie nennt man Angst vor engen Räumen?|Klaustrophobie|Agoraphobie|Akrophobie|Nyktophobie
+Welches Tier schläft oft im Stehen?|Pferd|Hund|Igel|Biber
+Was passiert bei Gänsehaut?|Die Härchen stellen sich auf|Neue Haut wächst|Die Haut wird taub|Haare fallen aus
+Welcher Muskel gilt als der größte des Menschen?|Großer Gesäßmuskel|Bizeps|Wadenmuskel|Zwerchfell`});
+// Foto-Rätsel: Lösung|Wikipedia-Artikel, in Gruppen, aus denen auch die falschen Antworten kommen
+const PIC=[
+['Welches Bauwerk ist das?',`Eiffelturm|Eiffelturm
+Brandenburger Tor|Brandenburger Tor
+Schloss Neuschwanstein|Schloss Neuschwanstein
+Taj Mahal|Taj Mahal
+Allianz Arena|Allianz Arena
+Elbphilharmonie|Elbphilharmonie
+Hagia Sophia|Hagia Sophia
+Empire State Building|Empire State Building
+Kaiserburg Nürnberg|Nürnberger Burg
+Freiheitsstatue|Freiheitsstatue
+Schiefer Turm von Pisa|Schiefer Turm von Pisa
+Oper von Sydney|Sydney Opera House
+Golden Gate Bridge|Golden Gate Bridge
+Kölner Dom|Kölner Dom
+Akropolis|Akropolis (Athen)
+Sagrada Família|Sagrada Família
+Burj Khalifa|Burj Khalifa
+Stonehenge|Stonehenge
+Machu Picchu|Machu Picchu
+Frauenkirche Dresden|Frauenkirche (Dresden)
+Tower Bridge|Tower Bridge
+Petersdom|Petersdom
+Atomium|Atomium`],
+['Welches Tier ist das?',`Koala|Koala
+Rotfuchs|Rotfuchs
+Waschbär|Waschbär
+Erdmännchen|Erdmännchen
+Faultier|Faultiere
+Schnabeltier|Schnabeltier
+Eisbär|Eisbär
+Großer Panda|Großer Panda
+Tiger|Tiger
+Löwe|Löwe
+Kaiserpinguin|Kaiserpinguin
+Roter Panda|Roter Panda
+Wombat|Wombats
+Weißkopfseeadler|Weißkopfseeadler
+Giraffe|Giraffen
+Igel|Braunbrustigel
+Luchs|Eurasischer Luchs
+Uhu|Uhu
+Elch|Elch
+Papageitaucher|Papageitaucher
+Chamäleon|Chamäleons
+Nilpferd|Flusspferd
+Alpaka|Alpaka
+Eichhörnchen|Eurasisches Eichhörnchen
+Rotkehlchen|Rotkehlchen`],
+['Was gibt es hier zu essen?',`Brezel|Brezel
+Sushi|Sushi
+Döner|Döner Kebab
+Hamburger|Hamburger
+Spargel|Gemüsespargel
+Mandarine|Mandarine
+Croissant|Croissant
+Lebkuchen|Lebkuchen
+Schwarzwälder Kirschtorte|Schwarzwälder Kirschtorte
+Ananas|Ananas
+Artischocke|Artischocke
+Drachenfrucht|Pitahaya
+Käsefondue|Käsefondue
+Tiramisu|Tiramisu
+Currywurst|Currywurst
+Pizza|Pizza
+Kiwi|Kiwifrucht`],
+['Was ist das?',`Dudelsack|Dudelsack
+Akkordeon|Akkordeon
+Saxophon|Saxophon
+Schreibmaschine|Schreibmaschine
+Plattenspieler|Plattenspieler
+Heißluftballon|Heißluftballon
+Mikroskop|Mikroskop
+Kompass|Kompass
+Dampflok|Dampflokomotive
+Leuchtturm|Leuchtturm
+Trabant|Trabant 601
+VW Käfer|VW Käfer
+Schlagzeug|Schlagzeug
+Windmühle|Windmühle
+Taschenuhr|Taschenuhr`],
+['Welche Landschaft ist das?',`Matterhorn|Matterhorn
+Zugspitze|Zugspitze
+Mount Everest|Mount Everest
+Grand Canyon|Grand Canyon
+Niagarafälle|Niagarafälle
+Polarlicht|Polarlicht
+Uluru in Australien|Uluṟu
+Loreley am Rhein|Loreley
+Fuji in Japan|Fuji (Vulkan)
+Königssee|Königssee
+Kreidefelsen auf Rügen|Königsstuhl (Rügen)`]].map(([q,t])=>({q,l:t.split('\n').map(x=>x.split('|'))}));
+const EMO=`🦁👑|Der König der Löwen|Madagascar|Das Dschungelbuch|Tarzan
+❄️👸⛄|Die Eiskönigin|Frau Holle|Ice Age|Narnia
+🚢🧊💔|Titanic|Poseidon|Moana|Fluch der Karibik
+🦈🌊😱|Der weiße Hai|Findet Nemo|Arielle|Free Willy
+🕷️🧑🏙️|Spider-Man|Batman|Superman|Ant-Man
+🐠🔍🌊|Findet Nemo|Arielle|Der weiße Hai|SpongeBob
+👻🚫🔫|Ghostbusters|Casper|Scream|Kevin – Allein zu Haus
+🏠👦🎄😱|Kevin – Allein zu Haus|Der Grinch|Polarexpress|Santa Clause
+🧙‍♂️💍🌋|Der Herr der Ringe|Harry Potter|Eragon|Merlin
+🐼🥋|Kung Fu Panda|Karate Kid|Zoomania|Shaolin
+🦖🏝️🚙|Jurassic Park|Ice Age|King Kong|Godzilla
+🐀👨‍🍳🍲|Ratatouille|Stuart Little|Cap und Capper|Mulan
+🎈🏠👴|Oben|Up in the Air|Es|Wall-E
+🤖❤️🌱|Wall-E|Baymax|Terminator|Robots
+🧒🍫🏭|Charlie und die Schokoladenfabrik|Willi will’s wissen|Hänsel und Gretel|Matilda
+🐷🐺🏠🏠🏠|Die drei kleinen Schweinchen|Rotkäppchen|Der Wolf und die sieben Geißlein|Bremer Stadtmusikanten
+👧🔴🐺👵|Rotkäppchen|Schneewittchen|Rapunzel|Frau Holle
+🫏🐶🐱🐓|Bremer Stadtmusikanten|Bauer sucht Frau|Der gestiefelte Kater|Arche Noah
+👠🎃🕛|Aschenputtel|Dornröschen|Halloween|Rapunzel
+🍎👸7️⃣|Schneewittchen|Rapunzel|Aschenputtel|Dornröschen
+🌍🏆⚽|Weltmeisterschaft|Champions League|Bundesliga|Olympia
+🔥🚒👨|Feuerwehrmann Sam|Bob der Baumeister|Paw Patrol|Benjamin Blümchen
+🔵👻🍄🏠|Die Schlümpfe|Die Minions|Die Mumins|Avatar
+☂️👩🎶|Mary Poppins|Singin’ in the Rain|Die Schöne und das Biest|Sister Act
+🧔🎅🎁🌙|Weihnachtsmann|Sandmann|Osterhase|Zahnfee
+🥨🍺🎡|Oktoberfest|Karneval|Kirchweih in Köln|Weihnachtsmarkt
+🐝🍯🌼|Biene Maja|Winnie Puuh|Die Honigfrauen|Barry Bee
+🕰️🚗⚡|Zurück in die Zukunft|Cars|Transformers|Knight Rider`.split('\n').map(l=>l.split('|'));
+const TF=`Bananen wachsen an Bäumen mit Holzstamm.|0|Die Bananenpflanze ist eine Staude ohne Holz.
+Ein Oktopus hat blaues Blut.|1|Kupfer im Blut färbt es blau.
+Die Chinesische Mauer sieht man vom Mond mit bloßem Auge.|0|Sie ist dafür viel zu schmal.
+Honig kann bei guter Lagerung jahrelang haltbar sein.|1|Er enthält sehr wenig Wasser.
+Goldfische haben ein Gedächtnis von nur drei Sekunden.|0|Sie merken sich Dinge über Monate.
+Auf der Venus ist ein Tag länger als ein Jahr.|1|Sie dreht sich extrem langsam um sich selbst.
+Haie sind Säugetiere.|0|Haie sind Fische.
+Der Eiffelturm ist im Sommer etwas höher als im Winter.|1|Metall dehnt sich bei Wärme aus.
+Blitze schlagen nie zweimal am selben Ort ein.|0|Hohe Gebäude werden oft mehrfach getroffen.
+Wombats machen würfelförmigen Kot.|1|Das liegt an ihrem besonderen Darm.
+Der Strauß steckt bei Gefahr den Kopf in den Sand.|0|Das ist ein Mythos.
+Schottlands Nationaltier ist das Einhorn.|1|Es steht seit Jahrhunderten im Wappen.
+Napoleon war für seine Zeit auffallend klein.|0|Er war etwa durchschnittlich groß.
+Ein Football ist meist aus Schweinsleder.|0|NFL-Bälle sind aus Rindsleder.
+Fledermäuse sind blind.|0|Sie können durchaus sehen.
+Erdbeeren sind botanisch Sammelnussfrüchte.|1|Die Nüsschen sitzen außen.
+Der Mount Everest wächst noch.|1|Jedes Jahr um ein paar Millimeter.
+Coca-Cola hat den Weihnachtsmann erfunden.|0|Es gab ihn schon vorher, auch in Rot.
+Rentiere beiderlei Geschlechts können Geweihe tragen.|1|Bei Hirschen sonst nur die Männchen.
+In Österreich gibt es mehr Kühe als Einwohner.|0|Es sind rund 2 Millionen Rinder und 9 Millionen Menschen.
+Die Zunge hat feste Zonen für Süß, Sauer, Salzig und Bitter.|0|Alle Bereiche schmecken alles.
+Ein Tag auf dem Mars dauert ungefähr so lang wie auf der Erde.|1|Etwa 24 Stunden und 39 Minuten.
+Pinguine leben am Nordpol.|0|Sie leben auf der Südhalbkugel.
+Lebkuchen enthält traditionell keinen Pfeffer, auch wenn er Pfefferkuchen heißt.|1|Pfeffer stand früher für alle fremden Gewürze.`.split('\n').map(l=>l.split('|'));
+const SRT=`Vom kleinsten zum größten Tier|Maus|Hund|Pferd|Blauwal
+Von früher nach heute|Pyramiden|Kolosseum|Eiffelturm|Berliner Fernsehturm
+Von der Sonne nach außen|Merkur|Erde|Jupiter|Neptun
+Vom langsamsten zum schnellsten|Schnecke|Mensch|Gepard|Flugzeug
+Von wenig zu viel Einwohnern|Nürnberg|München|Hamburg|Berlin
+Vom kleinsten zum größten Land|Schweiz|Deutschland|Frankreich|Russland
+Erfindungen von alt nach neu|Buchdruck|Dampflok|Telefon|Fernseher
+Bundeskanzler von früher nach später|Adenauer|Brandt|Kohl|Merkel
+Vom niedrigsten zum höchsten Berg|Brocken|Zugspitze|Mont Blanc|Mount Everest
+Vom leichtesten zum schwersten Ball|Tischtennisball|Tennisball|Football|Bowlingkugel
+Feste im Jahr, ab Januar|Ostern|Oktoberfest|Nikolaus|Silvester
+Von Nord nach Süd|Hamburg|Hannover|Nürnberg|München
+Handys und Co. von alt nach neu|Telegraf|Walkman|DVD|iPhone
+Vom kürzesten zum längsten Fluss|Pegnitz|Main|Rhein|Nil
+Punkte im Football, von wenig nach viel|Extrapunkt|Safety|Field Goal|Touchdown
+Filme von alt nach neu|Schneewittchen|Titanic|Findet Nemo|Die Eiskönigin
+Von kalt nach heiß|Eiswürfel|Badewanne|Kochendes Wasser|Lava`.split('\n').map(l=>l.split('|'));
+const ACT=`Skifahren|Snowboarden|Eislaufen|Rodeln
+Pinguin|Ente|Frosch|Huhn
+Quarterback|Torwart|Handballer|Basketballer
+Zähneputzen|Haare kämmen|Rasieren|Schminken
+Weihnachtsbaum schmücken|Fenster putzen|Lampe wechseln|Wäsche aufhängen
+Elefant|Giraffe|Känguru|Gorilla
+Geschenk auspacken|Paket einpacken|Brief schreiben|Pizza backen
+Angler|Jäger|Gärtner|Kapitän
+Klavier spielen|Gitarre spielen|Geige spielen|Trommeln
+Schneemann bauen|Schneeballschlacht|Schnee schaufeln|Iglu bauen
+Zahnarzt|Friseur|Kellner|Koch
+Gewichtheber|Boxer|Kugelstoßer|Ringer
+Motorrad fahren|Reiten|Lastwagen fahren|Fahrrad fahren
+Spaghetti essen|Suppe schlürfen|Burger essen|Eis schlecken
+Baby wickeln|Hund baden|Kochen|Bügeln
+Vampir|Zombie|Gespenst|Werwolf
+Schiedsrichter|Polizist|Dirigent|Lehrer
+Selfie machen|Telefonieren|Zeitung lesen|Fernsehen
+Kegeln|Billard|Golf|Darts
+Seiltänzer|Clown|Zauberer|Jongleur`.split('\n').map(l=>l.split('|'));
+// Musikraten: Gruppe|Anzeige deutsch|Anzeige russisch (leer = gleich)|Deezer-Nummer der Hörprobe
+const SONG=`d|Nena – 99 Luftballons||3786206112
+d|Helene Fischer – Atemlos durch die Nacht||72761680
+d|Udo Jürgens – Griechischer Wein||584325
+d|Peter Fox – Haus am See||2200206
+d|Die Ärzte – Westerland||1095340122
+d|Herbert Grönemeyer – Männer||3159913
+d|Spider Murphy Gang – Skandal im Sperrbezirk||568156472
+d|Münchener Freiheit – Ohne dich||630374
+d|Falco – Rock Me Amadeus||139898623
+d|Peter Schilling – Major Tom||14683660
+d|Wolfgang Petry – Wahnsinn||120358320
+d|Mark Forster – Chöre||426347072
+d|Andreas Bourani – Auf uns||77045434
+d|Tim Bendzko – Nur noch kurz die Welt retten||12000049
+d|Die Toten Hosen – Tage wie diese||142393383
+d|Matthias Reim – Verdammt, ich lieb’ dich||3786128952
+d|Höhner – Viva Colonia||3156476
+d|Apache 207 – Roller||735495312
+d|Nina Chuba – Wildberry Lillet||1841649517
+e|Queen – Bohemian Rhapsody||4091937401
+e|ABBA – Dancing Queen||884025
+e|Michael Jackson – Billie Jean||4603408
+e|Wham! – Last Christmas||1036586
+e|Mariah Carey – All I Want for Christmas Is You||62710442
+e|a-ha – Take On Me||664107
+e|Bon Jovi – Livin’ on a Prayer||538660022
+e|Survivor – Eye of the Tiger||576431
+e|Toto – Africa||1079668
+e|Ed Sheeran – Shape of You||139470659
+e|Adele – Rolling in the Deep||1174602992
+e|The Weeknd – Blinding Lights||908604612
+e|Eurythmics – Sweet Dreams||561836
+e|AC/DC – Highway to Hell||92719900
+e|Boney M. – Rasputin||364962
+e|Village People – Y.M.C.A.||436646702
+e|Coldplay – Viva la Vida||3157972
+e|Miley Cyrus – Flowers||2105158337
+e|Pharrell Williams – Happy||701326562
+e|Avicii – Wake Me Up||70266756
+e|Shakira – Waka Waka||6048762
+e|Tina Turner – The Best||3142379
+r|Alla Pugatschowa – Million Rosen|Алла Пугачёва – Миллион алых роз|129740558
+r|Alla Pugatschowa – Arlekino|Алла Пугачёва – Арлекино|129740542
+r|Semljane – Gras am Haus|Земляне – Трава у дома|2545972792
+r|Laskowy Mai – Weiße Rosen|Ласковый май – Белые розы|2248797167
+r|Kino – Blutgruppe|Кино – Группа крови|448260732
+r|Kino – Ein Stern namens Sonne|Кино – Звезда по имени Солнце|448265892
+r|Anna German – Hoffnung|Анна Герман – Надежда|121688486
+r|Michail Bojarski – Grünäugiges Taxi|Михаил Боярский – Зеленоглазое такси|2576441372
+r|Mirage – Die Musik hat uns verbunden|Мираж – Музыка нас связала|4110016851
+r|Kombinazija – Buchhalter|Комбинация – Бухгалтер|116969258
+r|Wladimir Troschin – Moskauer Nächte|Владимир Трошин – Подмосковные вечера|2249204717
+r|Ljudmila Gurtschenko – Fünf Minuten|Людмила Гурченко – Пять минут|761734832
+r|Pesnjary – Wologda|Песняры – Вологда|943746022
+r|Waleri Leontjew – Drachenflieger|Валерий Леонтьев – Дельтаплан|1190196712
+r|Forum – Weiße Nacht|Форум – Белая ночь|129267788
+n|Ruki Wwerch – Mein Krümel|Руки Вверх – Крошка моя|510902042
+n|Ruki Wwerch – 18 bin ich schon|Руки Вверх – 18 мне уже|510905232
+n|Iwanuschki International – Pappelflaum|Иванушки International – Тополиный пух|1617848102
+n|t.A.T.u. – Sie holen uns nicht ein|t.A.T.u. – Нас не догонят|3920984661
+n|Werka Serdjutschka – Alles wird gut|Верка Сердючка – Всё будет хорошо|81551216
+n|Diskoteka Awarija – Neujahrslied|Дискотека Авария – Новогодняя|136911984
+n|Zivert – Life||592088522
+n|Sweri – Bezirke, Viertel|Звери – Районы-кварталы|2599676392
+n|Dima Bilan – Unmögliches ist möglich|Дима Билан – Невозможное возможно|3705220972
+n|Splin – Kein Ausweg|Сплин – Выхода нет|458840332
+n|Max Korzh – Der Kleine ist erwachsen|Макс Корж – Малый повзрослел|630344072
+n|Dabro – Jugend|Dabro – Юность|1682296147
+n|Little Big – Skibidi||562731192
+n|HammAli & Navai – Vögelchen|HammAli & Navai – Птичка|2893011671
+n|Mumi Troll – Wladiwostok 2000|Мумий Тролль – Владивосток 2000|16100298
+n|Semfira – Ich suchte|Земфира – Искала|1520555562
+n|Jolka – Provence|Ёлка – Прованс|770836972
+n|Otpetyje Moschenniki – Lieb mich|Отпетые мошенники – Люби меня, люби|2654316252`.split('\n').map(l=>l.split('|'));
+// Russische Übersetzung. Reihenfolge wie in data.js und more.js; ohne Antworten = Antworten bleiben gleich (Zahlen, Namen)
+const RQ=[
+{n:'Мир и страны',s:'Мир',k:`Какой город — столица Германии?|Берлин|Мюнхен|Гамбург|Кёльн
+В какой стране стоит Эйфелева башня?|Франция|Италия|Испания|Англия
+На что похожа Италия на карте?|На сапог|На сердце|На звезду|На рыбу
+На каком континенте находится Египет?|Африка|Европа|Южная Америка|Австралия
+Сколько континентов, если считать Северную и Южную Америку отдельно?
+Какое животное часто видишь на картинках из Австралии?|Кенгуру|Белый медведь|Слон|Тигр
+В какой стране стоят знаменитые пирамиды Гизы?|Египет|Китай|Норвегия|Канада
+Какое море лежит к северу от Германии?|Балтийское|Средиземное|Чёрное|Красное
+Какие цвета у флага Германии?|Чёрный, красный, золотой|Синий, белый, красный|Зелёный, белый, красный|Чёрный, белый, синий
+В каком городе стоит Биг-Бен?|Лондон|Париж|Рим|Вена
+Какая страна известна пиццей и пастой?|Италия|Швеция|Польша|Исландия
+Как называется самая высокая гора мира?|Эверест|Цугшпитце|Маттерхорн|Броккен
+Где пингвины живут на воле?|На Южном полюсе|На Северном полюсе|В Германии|В Сахаре
+В какой федеральной земле находится Мюнхен?|Бавария|Гессен|Саксония|Берлин`,e:`Как называется столица Австралии?|Канберра|Сидней|Мельбурн|Перт
+Какая страна самая большая по площади?|Россия|Канада|Китай|США
+Какая река течёт через Вену?|Дунай|Рейн|Эльба|Влтава
+Как называется столица Канады?|Оттава|Торонто|Монреаль|Ванкувер
+Сколько федеральных земель в Австрии?
+Какая земля Германии самая маленькая по площади?|Бремен|Саар|Гамбург|Берлин
+В какой стране находится Мачу-Пикчу?|Перу|Мексика|Боливия|Чили
+Какой пролив разделяет Европу и Африку?|Гибралтарский|Босфор|Ла-Манш|Берингов
+Как называется столица Турции?|Анкара|Стамбул|Измир|Анталья
+Какой стране принадлежит Гренландия?|Дания|Норвегия|Исландия|Канада
+Какая из этих стран не граничит с Германией?|Словакия|Дания|Люксембург|Бельгия
+Какое озеро самое большое в мире по площади?|Каспийское море|Верхнее|Виктория|Байкал
+Как называется столица Новой Зеландии?|Веллингтон|Окленд|Крайстчерч|Гамильтон
+В каком городе стоит Саграда Фамилия?|Барселона|Мадрид|Лиссабон|Севилья
+Какое государство самое маленькое в мире?|Ватикан|Монако|Сан-Марино|Лихтенштейн
+Какая река течёт через Нюрнберг?|Пегниц|Айш|Майн|Изар
+Как называется столица Бразилии?|Бразилиа|Рио-де-Жанейро|Сан-Паулу|Салвадор
+У какой страны флаг не прямоугольный?|Непал|Бутан|Лаос|Монголия
+На какой реке стоит Дрезден?|Эльба|Одер|Шпрее|Заале
+Как называется самый большой остров Средиземного моря?|Сицилия|Сардиния|Крит|Кипр`},
+{n:'Животные и природа',s:'Звери',k:`Сколько ног у паука?
+Что пчела делает из нектара?|Мёд|Молоко|Варенье|Сыр
+Какое животное самое большое в мире?|Синий кит|Слон|Жираф|Акула
+Как называется детёныш лошади?|Жеребёнок|Телёнок|Щенок|Цыплёнок
+Что панды едят охотнее всего?|Бамбук|Рыбу|Орехи|Мёд
+Кем становится гусеница?|Бабочкой|Жуком|Пауком|Червяком
+Какое животное носит домик на спине?|Улитка|Мышь|Ёж|Лягушка
+У какого животного на суше самая длинная шея?|Жираф|Верблюд|Лошадь|Страус
+На каком дереве растут жёлуди?|Дуб|Ель|Берёза|Каштан
+Как называется муж курицы?|Петух|Селезень|Гусак|Кабан
+Что ёж делает зимой?|Спит в спячке|Летит на юг|Строит иглу|Уплывает
+Чем дышат рыбы?|Жабрами|Лёгкими|Плавниками|Чешуёй
+Какая птица не умеет летать?|Пингвин|Дрозд|Орёл|Аист
+Какого цвета фламинго?|Розового|Синего|Зелёного|Чёрного`,e:`Сколько сердец у осьминога?
+Какое животное на суше самое быстрое?|Гепард|Лев|Вилорог|Борзая
+Какое млекопитающее откладывает яйца?|Утконос|Летучая мышь|Броненосец|Ленивец
+Как по-немецки называется самка кабана?
+Какое хвойное дерево сбрасывает иголки осенью?|Лиственница|Сосна|Ель|Пихта
+Как называется жилище бобра?|Хатка|Гнездо хищной птицы|Гнездо белки|Нора зайца
+Какой газ растения поглощают при фотосинтезе?|Углекислый газ|Кислород|Азот|Водород
+Какая птица подбрасывает яйца в чужие гнёзда?|Кукушка|Сорока|Дятел|Сойка
+Какой гриб ядовитый?|Бледная поганка|Белый гриб|Лисичка|Шампиньон
+Сколько ног у омара, если считать клешни?
+Какой орган человека самый большой?|Кожа|Печень|Лёгкие|Кишечник
+У какого животного отпечатки пальцев очень похожи на человеческие?|Коала|Енот|Кенгуру|Выдра
+Как по-немецки называется гнездо белки?
+К кому относится веретеница?|К ящерицам|К змеям|К червям|К земноводным
+Какой минерал самый твёрдый по шкале Мооса?|Алмаз|Кварц|Топаз|Корунд
+Как по-немецки называется самец косули?
+Что с точки зрения ботаники является ягодой?|Банан|Клубника|Малина|Ежевика
+Какая акула — самая большая рыба в мире?|Китовая|Большая белая|Тигровая|Молот
+Из чего состоит рог носорога?|Из кератина|Из кости|Из слоновой кости|Из извести
+Сколько зубов у взрослого вместе с зубами мудрости?`},
+{n:'Кино и музыка',s:'Кино',k:`Как зовут снеговика в «Холодном сердце»?|Олаф|Свен|Кристофф|Ханс
+Какого цвета смурфики?|Синие|Зелёные|Красные|Жёлтые
+Где живёт Губка Боб?|В ананасе|В ботинке|На дереве|В замке
+Кто такой Немо?|Рыба-клоун|Акула|Дельфин|Осьминог
+Сколько струн у обычной гитары?
+Как зовут лучшего друга пчёлки Майи?|Вилли|Флип|Вики|Пауль
+Кто живёт на вилле «Курица»?|Пеппи Длинныйчулок|Хайди|Биби Блоксберг|Конни
+Как зовут ковбоя в «Истории игрушек»?|Вуди|Базз|Рекс|Энди
+У какого инструмента чёрные и белые клавиши?|Пианино|Скрипка|Барабан|Флейта
+В какой школе учится Гарри Поттер?|Хогвартс|Нарния|Средиземье|Замок Эйнштейна
+Какое животное Беньямин Блюмхен?|Слон|Бегемот|Медведь|Лев
+Кто становится королём в конце «Короля Льва»?|Симба|Шрам|Пумба|Тимон
+Какого цвета миньоны?|Жёлтые|Красные|Фиолетовые|Зелёные
+Какого цвета огр Шрек?|Зелёный|Синий|Оранжевый|Коричневый`,e:`Кто играл Джека в «Титанике»?|Леонардо Ди Каприо|Брэд Питт|Мэтт Дэймон|Джонни Депп
+Из какой страны группа ABBA?|Швеция|Норвегия|Дания|Финляндия
+Как зовут коня Золушки в фильме «Три орешка для Золушки»?|Николаус|Розалия|Касперле|Фьюри
+Кто написал «Волшебную флейту»?|Моцарт|Бетховен|Бах|Гайдн
+Кто снял «Парк юрского периода»?|Стивен Спилберг|Джордж Лукас|Джеймс Кэмерон|Ридли Скотт
+Как звали солиста группы Queen?|Фредди Меркьюри|Брайан Мэй|Дэвид Боуи|Роджер Долтри
+Где в основном происходит действие фильма «Один дома»?|Под Чикаго|Нью-Йорк|Бостон|Лос-Анджелес
+С какой песней Николь выиграла Евровидение в 1982 году?
+Кто пел «Atemlos durch die Nacht»?|Хелене Фишер|Андреа Берг|Беатрис Эгли|Ванесса Май
+Кто пел «99 Luftballons»?|Нена|Фалько|Ideal|Николь
+Как зовут дворецкого Бэтмена?|Альфред|Джеймс|Джарвис|Эдвард
+Какой фильм получил 11 «Оскаров» в 1998 году?|Титаник|Храброе сердце|Гладиатор|Форрест Гамп
+Как зовут любовь детства Форреста Гампа?|Дженни|Мэри|Салли|Кейт
+Кто пел «Thriller»?|Майкл Джексон|Принс|Стиви Уандер|Лайонел Ричи
+В каком городе начинали «Битлз»?|Ливерпуль|Лондон|Манчестер|Бирмингем
+Сколько симфоний закончил Бетховен?
+Кто первым сыграл Джеймса Бонда в кино?|Шон Коннери|Роджер Мур|Джордж Лэзенби|Тимоти Далтон
+Кто написал «Щелкунчика»?|Чайковский|Штраус|Верди|Шопен
+В каком сериале звучит «Зима близко»?|Игра престолов|Викинги|Ведьмак|Чужестранка
+Как зовут капитана «Чёрной жемчужины»?|Джек Воробей|Крюк|Ахав|Немо`},
+{n:'Спорт и игры',s:'Спорт',k:`Сколько игроков футбольной команды на поле?
+Какого цвета карточка при удалении?|Красная|Жёлтая|Синяя|Зелёная
+Чем бьют по мячу в теннисе?|Ракеткой|Палкой|Рукой|Ногой
+Сколько очков максимум на обычном кубике?
+Какая фигура в шахматах самая важная?|Король|Ладья|Пешка|Конь
+В каком спорте съезжают с горы на двух досках?|Лыжи|Санки|Коньки|Скалолазание
+Кому в футболе можно брать мяч руками в штрафной?|Вратарю|Нападающему|Капитану|Тренеру
+Сколько колец на олимпийской эмблеме?
+Какую медаль получают за второе место?|Серебряную|Золотую|Бронзовую|Деревянную
+Что говорят в UNO, когда осталась одна карта?|УНО|Стоп|Мяу|Готово
+В каком спорте мяч бросают в корзину?|Баскетбол|Гандбол|Волейбол|Хоккей
+Сколько фишек у каждого в «Mensch ärgere Dich nicht»?
+Как зовут усатого водопроводчика в красном от Nintendo?|Марио|Луиджи|Соник|Линк
+Сколько длится футбольный матч без добавленного времени?|90 минут|60 минут|45 минут|120 минут`,e:`Кто забил победный гол Германии в финале ЧМ-2014?|Марио Гётце|Томас Мюллер|Андре Шюррле|Мирослав Клозе
+Сколько очков даёт тачдаун без дополнительной попытки?
+Какова длина марафона?|42,195 км|40 км|41,5 км|45 км
+В каком году было «Чудо в Берне»?
+Сколько клеток на шахматной доске?
+Сколько игроков гандбольной команды на поле вместе с вратарём?
+Сколько титулов Формулы-1 у Михаэля Шумахера?
+Где прошла летняя Олимпиада 1972 года?|Мюнхен|Берлин|Монреаль|Рим
+Сколько карт в колоде для ската?
+Какая улица самая дорогая в классической немецкой «Монополии»?
+Какой турнир Большого шлема играют на траве?|Уимблдон|US Open|Ролан Гаррос|Australian Open
+Сколько лунок в полном раунде гольфа?
+Из чего состоит биатлон?|Лыжи и стрельба|Прыжки и лыжи|Спуск и слалом|Санки и стрельба
+Что такое страйк в боулинге?|Все кегли первым броском|Все кегли двумя бросками|Ни одной кегли|Шар в жёлобе
+На какой высоте висит баскетбольное кольцо?|3,05 м|2,75 м|3,50 м|2,43 м
+Сколько хоккеистов команды обычно на льду вместе с вратарём?
+На какой велогонке носят жёлтую майку?|Тур де Франс|Джиро д’Италия|Вуэльта|Париж — Рубе
+Сколько лет было Борису Беккеру при первой победе на Уимблдоне?
+С какого числа обычно начинают лег в дартсе?
+Где находится Бетценберг, известное футбольное место?|Кайзерслаутерн|Майнц|Фрайбург|Саарбрюккен`},
+{n:'Общие знания',s:'Знания',k:`Сколько минут в часе?
+Какая планета — наш дом?|Земля|Марс|Венера|Юпитер
+Какой цвет получится из синего и жёлтого?|Зелёный|Фиолетовый|Оранжевый|Коричневый
+Что такое замёрзшая вода?|Лёд|Пар|Туман|Песок
+Сколько дней в обычном году?
+Сколько букв в немецком алфавите без умлаутов и ß?
+Сколько будет 7 умножить на 8?
+Чем измеряют температуру?|Термометром|Линейкой|Весами|Компасом
+Куда показывает стрелка компаса?|На север|Вверх|На солнце|На луну
+Сколько углов у треугольника?
+Что вращается вокруг Земли?|Луна|Солнце|Марс|Сатурн
+Как называют того, кто летит в космос?|Космонавт|Капитан|Водолаз|Машинист
+Какой орган качает кровь?|Сердце|Желудок|Лёгкие|Мозг
+Сколько колёс у трёхколёсного велосипеда?`,e:`Какой химический знак у золота?
+В каком году пала Берлинская стена?
+Кто первым ступил на Луну в 1969 году?|Нил Армстронг|Базз Олдрин|Юрий Гагарин|Майкл Коллинз
+Какая планета самая большая в Солнечной системе?|Юпитер|Сатурн|Нептун|Уран
+Что означает E в формуле E = mc²?|Энергия|Электрон|Земля|Эйнштейн
+Кто написал «Мону Лизу»?|Леонардо да Винчи|Микеланджело|Рафаэль|Рембрандт
+В чём измеряют электрическое сопротивление?|Ом|Вольт|Ампер|Ватт
+Кто был первым канцлером ФРГ?|Конрад Аденауэр|Людвиг Эрхард|Вилли Брандт|Теодор Хойс
+Сколько битов в байте?
+Какое число обозначает римское XC?
+Кто написал «Фауста»?|Гёте|Шиллер|Лессинг|Гейне
+В каком году Колумб впервые достиг Америки?
+Кто открыл в Вюрцбурге в 1895 году лучи, названные его именем?|Рентген|Герц|Планк|Бунзен
+Из чего в основном состоит бронза?|Медь и олово|Медь и цинк|Железо и олово|Свинец и серебро
+Как расшифровывается «www»?
+С какого года в Германии наличные евро?
+Кто создал в 1886 году патентованный автомобиль?|Карл Бенц|Рудольф Дизель|Генри Форд|Фердинанд Порше
+Какой металл жидкий при комнатной температуре?|Ртуть|Свинец|Алюминий|Олово
+Какое простое число самое маленькое?
+Кто открыл пенициллин в 1928 году?|Александр Флеминг|Роберт Кох|Луи Пастер|Мария Кюри`},
+{n:'Рождество и еда',s:'Праздник',k:`Какого цвета нос у оленя Рудольфа?|Красный|Зелёный|Чёрный|Синий
+Сколько свечей на классическом адвент-венке?
+Сколько окошек в обычном адвент-календаре?
+На чём ездит Дед Мороз?|На санях|На велосипеде|На тракторе|На подлодке
+Из чего делают картошку фри?|Из картофеля|Из моркови|Из яблок|Из кукурузы
+Когда дети в Германии выставляют сапожки для Николауса?|5 декабря вечером|24 декабря вечером|1 декабря вечером|31 декабря вечером
+Что у снеговика часто вместо носа?|Морковка|Банан|Огурец|Яблоко
+Где по Библии родился Иисус?|Вифлеем|Рим|Париж|Афины
+Какой домик грызли Гензель и Гретель?|Пряничный|Ледяной|Сырный|Соломенный
+Кто в Баварии часто приносит подарки в сочельник?|Младенец Христос (Christkind)|Пасхальный заяц|Зубная фея|Песочный человек
+Из чего делают сыр?|Из молока|Из муки|Из яиц|Из мёда
+Какой фрукт жёлтый и кривой?|Банан|Вишня|Виноград|Слива
+Что ставят на верхушку ёлки?|Звезду|Ботинок|Мяч|Ложку
+Сколько было волхвов по традиции?`,e:`Какой выпечкой славится Дрезден?|Штоллен|Лебкухен|Спекуляциус|Принтен
+Какой рождественской выпечкой известен Нюрнберг?|Лебкухен (пряники)|Штоллен|Принтен|Печенье из шприца
+Что принесли волхвы кроме золота и ладана?|Смирну|Корицу|Шафран|Серебро
+В какой стране впервые спели «Тихую ночь»?|Австрия|Германия|Швейцария|Италия
+Из чего в основном делают марципан?|Миндаль и сахар|Фундук и мёд|Кокос и сахар|Грецкий орех и молоко
+Какая страна каждый год дарит Лондону ёлку на Трафальгарской площади?|Норвегия|Швеция|Канада|Финляндия
+Какая пряность самая дорогая в мире?|Шафран|Ваниль|Кардамон|Корица
+Из какого растения делают текилу?|Агава|Опунция|Сахарный тростник|Кукуруза
+Что главное в гуакамоле?|Авокадо|Огурец|Горох|Перец
+Кто написал «Рождественскую песнь» про Скруджа?|Чарльз Диккенс|Оскар Уайльд|Марк Твен|Джейн Остин
+Из чего делают тофу?|Из сои|Из риса|Из нута|Из пшеницы
+Как по-испански «Счастливого Рождества»?
+Когда в Германии день Трёх королей?|6 января|2 января|10 января|26 декабря
+Какой сыр кладут в греческий салат?|Фета|Моцарелла|Гауда|Бри
+Из какого мяса настоящий венский шницель?|Телятина|Свинина|Индейка|Баранина
+Какая выпечка родом из Аахена?|Принтен|Штоллен|Магенброт|Ванильные рогалики
+Какой алкоголь кладут в «огненные клещи» (Feuerzangenbowle)?|Ром|Водка|Джин|Текила
+Как в народе зовут дни между Рождеством и 6 января в Германии?|Раунэхте (святки)|Собачьи дни|Ледяные святые|Овечьи холода
+Какая паста переводится как «бабочки»?|Фарфалле|Пенне|Фузилли|Орекьетте
+Что делает песто по-генуэзски зелёным?|Базилик|Петрушка|Шпинат|Руккола`},
+{n:'Американский футбол',s:'NFL',k:`Какой формы мяч в американском футболе?|Как яйцо|Круглый|Как кубик|Плоский как шайба
+Что у игроков на голове?|Шлем|Шапка|Корона|Фонарик
+Как называется главный финал NFL?
+Из какой страны NFL?|США|Англия|Австралия|Германия
+Как называется, когда мяч заносят в конечную зону?|Тачдаун|Хоумран|Корзина|Пенальти
+Что у игроков на плечах под майкой?|Защита|Крылья|Рюкзак|Спасательный жилет
+Какое животное — символ «Филадельфия Иглз»?|Орёл|Медведь|Лев|Дельфин
+Какое животное у команды из Детройта?|Лев|Орёл|Сокол|Жеребец`,e:`Сколько игроков команды NFL одновременно на поле?
+Сколько ярдов нужно для нового первого дауна?
+Сколько попыток на это у нападения?
+Какой квотербек выиграл семь Супербоулов?|Том Брэди|Джо Монтана|Пейтон Мэннинг|Патрик Махоумс
+Как называется трофей победителя Супербоула?
+Сколько очков даёт филд-гол?
+Сколько очков даёт сейфти?
+Сколько команд в NFL?
+Какая команда играет на Lambeau Field?
+Как называются две конференции NFL?|АФК и НФК|Восток и Запад|Американская и Национальная лига|Север и Юг
+В каком немецком городе в 2022 году прошёл первый матч регулярного сезона NFL?|Мюнхен|Франкфурт|Берлин|Гамбург
+Кто обычно бросает мяч?|Квотербек|Лайнбекер|Центр|Сейфти
+Какая команда из Далласа?
+Сколько длится четверть в NFL?|15 минут|12 минут|20 минут|10 минут
+Что такое перехват (interception)?|Защита ловит пас|Мяч ушёл в аут|Фол на квотербеке|Заблокированный удар
+Что такое сэк (sack)?|Квотербека валят за линией|Выроненный мяч|Удар между штангами|Тайм-аут
+Сколько ярдов от одной линии ворот до другой?|100 ярдов|90 ярдов|110 ярдов|120 ярдов
+С какой командой немец Себастьян Фолльмер выиграл Супербоул?`},
+{n:'Футбол',s:'Футбол',k:`Какого цвета обычно форма дортмундской «Боруссии»?|Жёлтая|Синяя|Розовая|Белая
+Из какого города «Бавария»?|Мюнхен|Нюрнберг|Аугсбург|Берлин
+Как называют три гола одного игрока за матч?|Хет-трик|Тройной прыжок|Триатлон|Трио
+Откуда бьют после фола в штрафной?|С точки пенальти|С центра|От углового флажка|С точки начала
+Кто судит матч и свистит?|Судья|Тренер|Вратарь|Болельщик
+Сколько таймов в футбольном матче?
+Что у вратаря на руках?|Перчатки|Носки|Лыжные палки|Сковородки
+У какого клуба талисман — козёл?|Кёльн|Шальке 04|Гамбург|Вердер`,e:`Сколько раз Германия была чемпионом мира до 2022 года включительно?
+С каким счётом Германия обыграла Бразилию в 2014 году?
+Какой клуб называют «Der Club»?|Нюрнберг|Гройтер Фюрт|Штутгарт|Ганновер 96
+Кто лучший бомбардир сборной Германии?|Мирослав Клозе|Герд Мюллер|Томас Мюллер|Юрген Клинсманн
+На каком стадионе играет дортмундская «Боруссия»?
+Кто привёл Германию к титулу в 1990 году как тренер?|Франц Беккенбауэр|Берти Фогтс|Руди Фёллер|Юпп Дерваль
+Кто выиграл ЧМ-2022?|Аргентина|Франция|Хорватия|Бразилия
+Какова ширина футбольных ворот?|7,32 м|6,50 м|8,00 м|7,00 м
+Какой клуб впервые стал чемпионом Германии в 2024 году?|Байер Леверкузен|РБ Лейпциг|Вольфсбург|Фрайбург
+Где традиционно играет «Барселона»?|Камп Ноу|Бернабеу|Сан-Сиро|Энфилд
+Кто забил решающий пенальти в финале ЧМ-1990?|Андреас Бреме|Лотар Маттеус|Юрген Клинсманн|Руди Фёллер
+Какой клуб называют «жеребятами»?|Боруссия Мёнхенгладбах|Бохум|Айнтрахт Франкфурт|Герта
+Из какой страны Криштиану Роналду?|Португалия|Испания|Бразилия|Италия
+Кто неожиданно стал чемпионом Европы в 2004 году?|Греция|Дания|Чехия|Португалия
+С какого года существует Бундеслига (первый сезон)?
+Сколько клубов в первой Бундеслиге?`},
+{n:'Авто и техника',s:'Авто',k:`Сколько колёс у обычной машины?
+На какой свет можно ехать?|Зелёный|Красный|Синий|Фиолетовый
+Чем поворачивают машину?|Рулём|Тормозом|Гудком|Ключом
+Какого цвета обычно пожарные машины в Германии?|Красные|Розовые|Чёрные|Коричневые
+Что нужно электромобилю, чтобы ехать?|Электричество|Бензин|Сено|Уголь
+Какая машина поднимает тяжести на стройке?|Кран|Каток|Самокат|Трактор
+Что ездит по рельсам?|Поезд|Автобус|Грузовик|Мотоцикл
+Как называется помощник, который подсказывает дорогу?|Навигатор|Радио|Поворотник|Спидометр`,e:`Как расшифровывается BMW?|Баварские моторные заводы|Берлинские моторные заводы|Баварская машинная мастерская|Союз современных автостроителей
+У какой марки четыре кольца на логотипе?
+Из какого города Porsche?|Штутгарт|Мюнхен|Вольфсбург|Ингольштадт
+Что измеряет тахометр?|Обороты в минуту|Скорость|Температуру масла|Расход
+Что делает турбина?|Нагнетает воздух в мотор|Охлаждает масло|Заряжает аккумулятор|Очищает выхлоп
+Сколько тактов у обычного бензинового мотора легковушки?
+Какое животное на логотипе Ferrari?|Конь|Бык|Ягуар|Лев
+Какое животное на логотипе Lamborghini?|Бык|Конь|Лев|Орёл
+Что такое ABS?|Антиблокировочная система|Автоматический тормоз|Система дистанции|Тормоз полного привода
+Сколько примерно л. с. в 100 кВт?
+Из какой страны родом Volvo?|Швеция|Дания|Нидерланды|Германия
+Какая модель «Трабанта» самая массовая?
+В чём измеряют ёмкость батареи электромобиля?|кВт·ч|кВт|Вольт|Ньютон-метр
+Как называется возврат энергии при торможении электромобиля?|Рекуперация|Компрессия|Зажигание|Катализатор
+В каком городе находится Volkswagen?|Вольфсбург|Ганновер|Кассель|Эмден
+Какой спорткар знаменит мотором сзади и числом 911?`},
+{n:'История',s:'История',k:`Где жили рыцари?|В замке|В высотке|В иглу|В палатке на пляже
+Какие огромные животные давно вымерли?|Динозавры|Слоны|Киты|Жирафы
+На чём викинги плавали по морю?|На драккаре|На подлодке|На пароме|На сёрфе
+Как назывались цари Древнего Египта?|Фараоны|Рыцари|Цари-батюшки|Вожди
+Чем раньше писали чернилами?|Пером|Шариковой ручкой|Клавиатурой|Мелом
+Где хоронили фараонов?|В пирамиде|В маяке|В затонувшем корабле|В мельнице
+Кто сражался в римском Колизее?|Гладиаторы|Ковбои|Пираты|Ниндзя
+Чем рыцарь защищался в бою?|Доспехами и щитом|Зонтиком|Очками от солнца|Резиновыми сапогами`,e:`В каком году закончилась Вторая мировая война?
+Кто изобрёл в Европе печать подвижными литерами?|Иоганн Гутенберг|Мартин Лютер|Отто Лилиенталь|Альбрехт Дюрер
+Когда Германия воссоединилась?|3 октября 1990|9 ноября 1989|1 июля 1990|17 июня 1991
+Кто был первым кайзером Германской империи 1871 года?|Вильгельм I|Вильгельм II|Фридрих II|Оттон I
+Какой вулкан засыпал Помпеи?|Везувий|Этна|Стромболи|Санторин
+Где по преданию Лютер прибил свои тезисы в 1517 году?|Виттенберг|Вормс|Айзенах|Эрфурт
+Кого застрелили в Далласе в 1963 году?|Джона Кеннеди|Мартина Лютера Кинга|Авраама Линкольна|Малкольма Икса
+В каком году началась Французская революция?
+Сколько на самом деле длилась Столетняя война?|116 лет|100 лет|87 лет|150 лет
+Какая королева правила Великобританией с 1952 по 2022 год?|Елизавета II|Виктория|Анна|Мария
+Кто перешёл Альпы со слонами?|Ганнибал|Цезарь|Александр|Аттила
+В каком году Ангела Меркель стала канцлером?
+Как называется римская граница в Германии?|Лимес|Вал Адриана|Западный вал|Даневирке
+Где Наполеон был окончательно разбит в 1815 году?|Ватерлоо|Лейпциг|Аустерлиц|Йена
+Какой корабль привёз пилигримов в Америку в 1620 году?|Мэйфлауэр|Санта-Мария|Индевор|Баунти
+Кто был первым человеком в космосе?|Юрий Гагарин|Нил Армстронг|Алан Шепард|Джон Гленн`},
+{n:'Сказки и герои',s:'Сказки',k:`Кого Красная Шапочка встречает в лесу?|Волка|Медведя|Дракона|Лису
+Что Золушка теряет на лестнице?|Туфельку|Кольцо|Корону|Перчатку
+Сколько гномов у Белоснежки?
+На чём Человек-паук летает по городу?|На паутине|На лианах|На канатах|На флагах
+Какого цвета плащ у Супермена?|Красный|Зелёный|Жёлтый|Чёрный
+Что сыплется из перин госпожи Метелицы?|Снег|Золото|Яблоки|Звёзды
+Как зовут поросёнка, лучшего друга Винни-Пуха?|Пятачок|Тигра|Иа|Сова
+Что растёт у Пиноккио, когда он врёт?|Нос|Уши|Ноги|Волосы`,e:`Кто написал «Русалочку»?|Ханс Кристиан Андерсен|Братья Гримм|Вильгельм Гауф|Шарль Перро
+Как называется город Бэтмена?|Готэм|Метрополис|Стар-Сити|Утиноград
+Что Румпельштильцхен превращает в золото?|Солому|Шерсть|Лён|Шёлк
+Из чего прежде всего щит Капитана Америки?|Вибраниум|Адамантий|Титан|Уру
+Как зовут Супермена в обычной жизни?|Кларк Кент|Брюс Уэйн|Питер Паркер|Тони Старк
+Кто написал «Маленького принца»?|Антуан де Сент-Экзюпери|Жюль Верн|Михаэль Энде|Эрих Кестнер
+Кто написал «Бесконечную историю»?|Михаэль Энде|Отфрид Пройслер|Янош|Корнелия Функе
+Какой металл по легенде опасен для оборотней?|Серебро|Золото|Медь|Железо
+Как зовут коня Лаки Люка?|Джолли Джампер|Росинант|Ильчи|Фьюри
+Где живут Астерикс и Обеликс?|В галльской деревне|В Риме|В Египте|В Британии
+Кто рассказывает истории в «Тысяче и одной ночи»?|Шахерезада|Аладдин|Синдбад|Моргиана
+Как называется молот Тора?|Мьёльнир|Гунгнир|Экскалибур|Жало
+Как зовут разбойника у Отфрида Пройслера?|Хотценплотц|Карл Моор|Маттис|Грапш
+Какой герой вытащил Экскалибур?|Король Артур|Робин Гуд|Зигфрид|Ланселот
+Кто убил дракона в «Песни о Нибелунгах»?|Зигфрид|Хаген|Гунтер|Дитрих
+Как зовут кровного брата Шаттерхэнда?|Виннету|Инчу-Чуна|Сидящий Бык|Джеронимо`},
+{n:'Человек и курьёзы',s:'Человек',k:`Сколько пальцев у человека на обеих руках?
+Чем мы нюхаем?|Носом|Ушами|Локтем|Коленом
+Как называются первые зубы у детей?|Молочные|Водяные|Коровьи|Малышовые
+Какой палец самый маленький?|Мизинец|Большой|Указательный|Средний
+Что щекочет в носу и говорит «апчхи»?|Чихание|Зевота|Икота|Кашель
+Что мы иногда делаем ночью во сне?|Видим сны|Считаем|Плаваем|Готовим
+Чем мы слышим?|Ушами|Глазами|Носом|Волосами
+Сколько органов чувств обычно называют у человека?`,e:`Какая кость самая маленькая в теле человека?|Стремя (в ухе)|Кость пальца|Копчик|Носовая кость
+Какая группа крови считается универсальной для эритроцитов?|0 (I) отрицательная|AB (IV) положительная|A (II) положительная|B (III) отрицательная
+Сколько рёбер обычно у человека?
+Какой витамин образуется в коже на солнце?|Витамин D|Витамин C|Витамин A|Витамин B12
+Где находится ахиллово сухожилие?|У пятки|В колене|В локте|В плече
+Какая фобия — страх пауков?|Арахнофобия|Клаустрофобия|Акрофобия|Гидрофобия
+Кто может повернуть голову почти на 270 градусов?|Сова|Жираф|Заяц|Черепаха
+Какой орган вырабатывает инсулин?|Поджелудочная железа|Печень|Почка|Селезёнка
+Какого цвета кожа белого медведя под шерстью?|Чёрная|Белая|Розовая|Коричневая
+Сколько камер в желудке у коровы?
+Какой цвет даёт рису настоящий шафран?|Жёлтый|Синий|Зелёный|Фиолетовый
+Что такое палиндром?|Читается одинаково в обе стороны|Скороговорка|Слово без гласных|Рифма
+Как называется страх замкнутых пространств?|Клаустрофобия|Агорафобия|Акрофобия|Никтофобия
+Какое животное часто спит стоя?|Лошадь|Собака|Ёж|Бобёр
+Что происходит, когда по коже бегут мурашки?|Волоски встают дыбом|Растёт новая кожа|Кожа немеет|Волосы выпадают
+Какая мышца самая большая у человека?|Большая ягодичная|Бицепс|Икроножная|Диафрагма`}];
+const REST=`Сколько костей у взрослого человека?|костей
+Какова высота Эйфелевой башни с антеннами?|метров
+Сколько ступеней в башне Ульмского собора?|ступеней
+Какова высота горы Цугшпитце?|метров
+Сколько минут в сутках?|минут
+В каком году затонул «Титаник»?|
+Сколько клавиш у обычного пианино?|клавиш
+Какова примерно длина Рейна?|километров
+Сколько районов (Landkreise) в Баварии?|районов
+Какова высота Эвереста?|метров
+За сколько дней Марс облетает Солнце?|дней
+В каком году Эдисон получил патент на лампочку?|
+Сколько точек на всех сторонах кубика вместе?|точек
+Какова длина всех частей Великой Китайской стены по официальным замерам?|километров
+Каково среднее расстояние от Земли до Луны?|километров
+Сколько секунд в часе?|секунд
+Сколько костяшек в классическом домино?|костяшек
+Какова высота берлинской телебашни?|метров
+Сколько примерно дней слониха носит слонёнка?|дней
+В каком году вышел первый iPhone?|`.split('\n').map(l=>l.split('|'));
+const RPICQ=['Что это за сооружение?','Что это за животное?','Что это за еда?','Что это?','Что это за место?'];
+const RPIC=`Eiffelturm|Эйфелева башня
+Brandenburger Tor|Бранденбургские ворота
+Schloss Neuschwanstein|Замок Нойшванштайн
+Taj Mahal|Тадж-Махал
+Allianz Arena|Альянц Арена
+Elbphilharmonie|Эльбская филармония
+Hagia Sophia|Собор Святой Софии
+Empire State Building|Эмпайр-стейт-билдинг
+Kaiserburg Nürnberg|Нюрнбергская крепость
+Freiheitsstatue|Статуя Свободы
+Schiefer Turm von Pisa|Пизанская башня
+Oper von Sydney|Сиднейская опера
+Golden Gate Bridge|Мост Золотые Ворота
+Kölner Dom|Кёльнский собор
+Akropolis|Акрополь
+Sagrada Família|Саграда Фамилия
+Burj Khalifa|Бурдж-Халифа
+Stonehenge|Стоунхендж
+Machu Picchu|Мачу-Пикчу
+Frauenkirche Dresden|Фрауэнкирхе в Дрездене
+Tower Bridge|Тауэрский мост
+Petersdom|Собор Святого Петра
+Atomium|Атомиум
+Koala|Коала
+Rotfuchs|Лиса
+Waschbär|Енот
+Erdmännchen|Сурикат
+Faultier|Ленивец
+Schnabeltier|Утконос
+Eisbär|Белый медведь
+Großer Panda|Большая панда
+Tiger|Тигр
+Löwe|Лев
+Kaiserpinguin|Императорский пингвин
+Roter Panda|Красная панда
+Wombat|Вомбат
+Weißkopfseeadler|Белоголовый орлан
+Giraffe|Жираф
+Igel|Ёж
+Luchs|Рысь
+Uhu|Филин
+Elch|Лось
+Papageitaucher|Тупик (птица)
+Chamäleon|Хамелеон
+Nilpferd|Бегемот
+Alpaka|Альпака
+Eichhörnchen|Белка
+Rotkehlchen|Зарянка
+Brezel|Брецель
+Sushi|Суши
+Döner|Дёнер
+Hamburger|Гамбургер
+Spargel|Спаржа
+Mandarine|Мандарин
+Croissant|Круассан
+Lebkuchen|Пряники лебкухен
+Schwarzwälder Kirschtorte|Торт «Чёрный лес»
+Ananas|Ананас
+Artischocke|Артишок
+Drachenfrucht|Питахайя
+Käsefondue|Сырное фондю
+Tiramisu|Тирамису
+Currywurst|Карривурст
+Pizza|Пицца
+Kiwi|Киви
+Dudelsack|Волынка
+Akkordeon|Аккордеон
+Saxophon|Саксофон
+Schreibmaschine|Пишущая машинка
+Plattenspieler|Проигрыватель
+Heißluftballon|Воздушный шар
+Mikroskop|Микроскоп
+Kompass|Компас
+Dampflok|Паровоз
+Leuchtturm|Маяк
+Trabant|Трабант
+VW Käfer|Фольксваген «Жук»
+Schlagzeug|Ударная установка
+Windmühle|Ветряная мельница
+Taschenuhr|Карманные часы
+Matterhorn|Маттерхорн
+Zugspitze|Цугшпитце
+Mount Everest|Эверест
+Grand Canyon|Гранд-Каньон
+Niagarafälle|Ниагарский водопад
+Polarlicht|Северное сияние
+Uluru in Australien|Улуру в Австралии
+Loreley am Rhein|Лорелея на Рейне
+Fuji in Japan|Фудзи в Японии
+Königssee|Озеро Кёнигсзее
+Kreidefelsen auf Rügen|Меловые скалы на Рюгене`;
+const REMO=`Король Лев|Мадагаскар|Книга джунглей|Тарзан
+Холодное сердце|Госпожа Метелица|Ледниковый период|Нарния
+Титаник|Посейдон|Моана|Пираты Карибского моря
+Челюсти|В поисках Немо|Русалочка|Освободите Вилли
+Человек-паук|Бэтмен|Супермен|Человек-муравей
+В поисках Немо|Русалочка|Челюсти|Губка Боб
+Охотники за привидениями|Каспер|Крик|Один дома
+Один дома|Гринч|Полярный экспресс|Санта-Клаус
+Властелин колец|Гарри Поттер|Эрагон|Мерлин
+Кунг-фу Панда|Карате-пацан|Зверополис|Шаолинь
+Парк юрского периода|Ледниковый период|Кинг-Конг|Годзилла
+Рататуй|Стюарт Литтл|Лис и пёс|Мулан
+Вверх|Мне бы в небо|Оно|ВАЛЛ-И
+ВАЛЛ-И|Город героев|Терминатор|Роботы
+Чарли и шоколадная фабрика|Вилли всё расскажет|Гензель и Гретель|Матильда
+Три поросёнка|Красная Шапочка|Волк и семеро козлят|Бременские музыканты
+Красная Шапочка|Белоснежка|Рапунцель|Госпожа Метелица
+Бременские музыканты|Фермер ищет жену|Кот в сапогах|Ноев ковчег
+Золушка|Спящая красавица|Хеллоуин|Рапунцель
+Белоснежка|Рапунцель|Золушка|Спящая красавица
+Чемпионат мира|Лига чемпионов|Бундеслига|Олимпиада
+Пожарный Сэм|Боб-строитель|Щенячий патруль|Беньямин Блюмхен
+Смурфики|Миньоны|Муми-тролли|Аватар
+Мэри Поппинс|Поющие под дождём|Красавица и чудовище|Действуй, сестра
+Дед Мороз|Песочный человек|Пасхальный заяц|Зубная фея
+Октоберфест|Карнавал|Ярмарка в Кёльне|Рождественский рынок
+Пчёлка Майя|Винни-Пух|Медовые женщины|Би Муви
+Назад в будущее|Тачки|Трансформеры|Рыцарь дорог`.split('\n').map(l=>l.split('|'));
+const RTF=`Бананы растут на деревьях с деревянным стволом.|Банан — это трава без древесины.
+У осьминога голубая кровь.|Её окрашивает медь.
+Великую Китайскую стену видно с Луны невооружённым глазом.|Для этого она слишком узкая.
+Мёд при правильном хранении может храниться годами.|В нём очень мало воды.
+Память золотой рыбки — всего три секунды.|Она помнит месяцами.
+День на Венере длиннее года.|Она очень медленно вращается.
+Акулы — млекопитающие.|Акулы — рыбы.
+Летом Эйфелева башня чуть выше, чем зимой.|Металл расширяется от тепла.
+Молния никогда не бьёт дважды в одно место.|В высокие здания она бьёт часто.
+Вомбаты какают кубиками.|Так устроен их кишечник.
+Страус при опасности прячет голову в песок.|Это миф.
+Национальное животное Шотландии — единорог.|Он веками на гербе.
+Наполеон был для своего времени очень маленьким.|Он был примерно среднего роста.
+Мяч для американского футбола обычно из свиной кожи.|Мячи NFL из коровьей кожи.
+Летучие мыши слепые.|Они вполне видят.
+Клубника с точки зрения ботаники — сборный орешек.|Орешки сидят снаружи.
+Эверест всё ещё растёт.|На несколько миллиметров в год.
+Кока-Кола придумала Санта-Клауса.|Он был и раньше, даже в красном.
+У северных оленей рога бывают и у самцов, и у самок.|У других оленей обычно только у самцов.
+В Австрии больше коров, чем жителей.|Около 2 миллионов коров и 9 миллионов людей.
+На языке есть отдельные зоны для сладкого, кислого, солёного и горького.|Все участки чувствуют всё.
+Сутки на Марсе почти такие же, как на Земле.|Около 24 часов 39 минут.
+Пингвины живут на Северном полюсе.|Они живут в Южном полушарии.
+В пряниках «Пфефферкухен» по традиции нет перца, хотя он есть в названии.|Перцем раньше называли все заморские пряности.`.split('\n').map(l=>l.split('|'));
+const RSRT=`От самого маленького к самому большому|Мышь|Собака|Лошадь|Синий кит
+От старого к новому|Пирамиды|Колизей|Эйфелева башня|Берлинская телебашня
+От Солнца наружу|Меркурий|Земля|Юпитер|Нептун
+От медленного к быстрому|Улитка|Человек|Гепард|Самолёт
+От меньшего к большему по населению|Нюрнберг|Мюнхен|Гамбург|Берлин
+От маленькой страны к большой|Швейцария|Германия|Франция|Россия
+Изобретения от старого к новому|Книгопечатание|Паровоз|Телефон|Телевизор
+Канцлеры от раннего к позднему|Аденауэр|Брандт|Коль|Меркель
+От низкой горы к высокой|Броккен|Цугшпитце|Монблан|Эверест
+От лёгкого мяча к тяжёлому|Для настольного тенниса|Теннисный|Для американского футбола|Шар для боулинга
+Праздники по порядку с января|Пасха|Октоберфест|День Николауса|31 декабря
+С севера на юг|Гамбург|Ганновер|Нюрнберг|Мюнхен
+Техника от старой к новой|Телеграф|Плеер Walkman|DVD|iPhone
+От короткой реки к длинной|Пегниц|Майн|Рейн|Нил
+Очки в американском футболе от меньшего к большему|Экстрапойнт|Сейфти|Филд-гол|Тачдаун
+Фильмы от старого к новому|Белоснежка|Титаник|В поисках Немо|Холодное сердце
+От холодного к горячему|Кубик льда|Ванна|Кипяток|Лава`.split('\n').map(l=>l.split('|'));
+const RACT=`Кататься на лыжах|Кататься на сноуборде|Кататься на коньках|Кататься на санках
+Пингвин|Утка|Лягушка|Курица
+Квотербек|Вратарь|Гандболист|Баскетболист
+Чистить зубы|Расчёсываться|Бриться|Краситься
+Наряжать ёлку|Мыть окна|Менять лампочку|Вешать бельё
+Слон|Жираф|Кенгуру|Горилла
+Распаковывать подарок|Упаковывать посылку|Писать письмо|Печь пиццу
+Рыбак|Охотник|Садовник|Капитан
+Играть на пианино|Играть на гитаре|Играть на скрипке|Барабанить
+Лепить снеговика|Играть в снежки|Чистить снег|Строить иглу
+Зубной врач|Парикмахер|Официант|Повар
+Штангист|Боксёр|Толкатель ядра|Борец
+Ехать на мотоцикле|Ехать на лошади|Вести грузовик|Ехать на велосипеде
+Есть спагетти|Хлебать суп|Есть бургер|Лизать мороженое
+Менять подгузник|Купать собаку|Готовить|Гладить бельё
+Вампир|Зомби|Привидение|Оборотень
+Судья|Полицейский|Дирижёр|Учитель
+Делать селфи|Говорить по телефону|Читать газету|Смотреть телевизор
+Кегли|Бильярд|Гольф|Дартс
+Канатоходец|Клоун|Фокусник|Жонглёр`.split('\n').map(l=>l.split('|'));
+// Partyspiele: deutsch|russisch
+const WHO=`Wer schläft heute als Erster auf dem Sofa ein?|Кто сегодня первым уснёт на диване?
+Wer isst heimlich die letzten Plätzchen?|Кто тайком съест последнее печенье?
+Wer lacht am lautesten?|Кто смеётся громче всех?
+Wer würde sich im eigenen Garten verlaufen?|Кто заблудится в собственном саду?
+Wer braucht im Bad am längsten?|Кто дольше всех сидит в ванной?
+Wer würde bei einer Schneeballschlacht gewinnen?|Кто победит в игре в снежки?
+Wer sucht ständig sein Handy?|Кто вечно ищет свой телефон?
+Wer würde als Erster auf dem Tisch tanzen?|Кто первым станцует на столе?
+Wer kann am schlechtesten verlieren?|Кто хуже всех умеет проигрывать?
+Wer würde auf einer einsamen Insel am längsten überleben?|Кто дольше всех выживет на необитаемом острове?
+Wer erzählt die besten Geschichten?|Кто рассказывает лучшие истории?
+Wer kommt garantiert zu spät?|Кто точно опоздает?
+Wer würde bei einer Gesangsshow mitmachen?|Кто пойдёт на шоу талантов петь?
+Wer hat den verrücktesten Humor?|У кого самый безумный юмор?
+Wer würde sich vom Nikolaus am meisten erschrecken?|Кто сильнее всех испугается Деда Мороза?
+Wer verdrückt die meisten Klöße?|Кто съест больше всех пельменей?
+Wer würde im Lotto gewinnen und den Schein verlieren?|Кто выиграет в лотерею и потеряет билет?
+Wer ist der heimliche Chef der Familie?|Кто тайный начальник в семье?
+Wer redet mit Tieren wie mit Menschen?|Кто разговаривает с животными как с людьми?
+Wer würde einen Roboter heiraten, wenn er kochen kann?|Кто женился бы на роботе, если тот умеет готовить?
+Wer packt Geschenke am schlechtesten ein?|Кто хуже всех упаковывает подарки?
+Wer singt am lautesten unter der Dusche?|Кто громче всех поёт в душе?
+Wer würde ein Football-Spiel verschlafen?|Кто проспит матч по футболу?
+Wer hat heute die beste Laune?|У кого сегодня самое лучшее настроение?`.split('\n').map(l=>l.split('|'));
+const DARE=`Sing 10 Sekunden lang ein Weihnachtslied wie ein Opernstar!|Спой 10 секунд новогоднюю песню как оперная звезда!
+Tanze 15 Sekunden wie ein Pinguin auf dem Eis!|Танцуй 15 секунд как пингвин на льду!
+Halte eine Dankesrede, als hättest du einen Oscar gewonnen!|Скажи речь, будто ты получил «Оскар»!
+Sag einen Zungenbrecher dreimal hintereinander auf!|Скажи скороговорку три раза подряд!
+Mach dem Mitspieler links von dir ein Kompliment im Nachrichtensprecher-Ton!|Скажи соседу слева комплимент голосом диктора новостей!
+Zeig deinen besten Touchdown-Jubel!|Покажи свой лучший победный танец!
+Verkaufe der Runde einen Gegenstand vom Tisch wie im Teleshopping!|Продай всем предмет со стола как в телемагазине!
+Erzähl einen Witz. Es muss mindestens einer lachen!|Расскажи анекдот. Хотя бы один должен засмеяться!
+Mach drei Tiere hintereinander nach, die anderen raten!|Изобрази трёх животных подряд, остальные угадывают!
+Laufe wie ein Model durch das Zimmer!|Пройдись по комнате как модель на подиуме!
+Kommentiere 15 Sekunden lang wie ein Sportreporter, was gerade im Raum passiert!|Комментируй 15 секунд, что происходит в комнате, как спортивный репортёр!
+Sag „Frohe Weihnachten“ in drei Sprachen!|Скажи «Счастливого Рождества» на трёх языках!
+Sprich 20 Sekunden lang wie ein Roboter!|Говори 20 секунд как робот!
+Mach ein Gesicht, bei dem alle lachen müssen!|Скорчи рожу, чтобы все рассмеялись!
+Spiele Luftgitarre wie ein Rockstar!|Сыграй на воображаемой гитаре как рок-звезда!
+Bring den anderen einen russischen oder deutschen Trinkspruch bei!|Научи всех русскому или немецкому тосту!
+Balanciere etwas Weiches 10 Sekunden auf dem Kopf!|Удержи что-нибудь мягкое на голове 10 секунд!
+Erzähl in 20 Sekunden ein Märchen, aber mit einem falschen Ende!|Расскажи за 20 секунд сказку с неправильным концом!`.split('\n').map(l=>l.split('|'));
 </script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),ov=$('#ov'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#e6332a','#0b6fb8','#1b7d3f','#f2a900','#7b2fa8','#e0559a','#00959b','#7a4a21','#2b2b33','#ff7a1a','#7fae1c','#5a7bd8'];
-const LV={k:'Kind',j:'Jugend',e:'Erwachsen'},LEN={8:'Kurz',14:'Mittel',22:'Lang'},ABC='ABCDEFGHJKLMNPRSTUVWXYZ23456789';
+const LV={k:'Kind',j:'Jugend',e:'Erwachsen'},SH=['Welt','Tiere','Film','Sport','Wissen','Festtage','Football','Fußball','Autos','Früher','Märchen','Mensch'],MG={mus:['Musikraten','Ein Lied wird kurz angespielt. Wer erkennt es zuerst?'],pic:['Foto-Rätsel','Das Foto wird langsam sichtbar. Wer erkennt es zuerst?'],who:['Wer ist es?','Stimmt ab, zu wem es am besten passt. Wer mit der Mehrheit stimmt, bekommt 1 Feld.'],act:['Pantomime','Einer macht etwas vor, ohne zu reden. Die anderen raten auf dem Handy.'],dare:['Mutprobe','Einer bekommt eine verrückte Aufgabe. Die anderen stimmen ab, ob sie geschafft ist.'],tap:['Schlittenrennen','Tippe 10 Sekunden lang so schnell du kannst!'],emo:['Emoji-Rätsel','Welcher Film, welches Märchen oder welcher Begriff steckt dahinter?'],tf:['Wahr oder falsch?','Stimmt die Behauptung oder ist sie Quatsch?'],srt:['Richtig sortieren','Tippe die vier Begriffe in der richtigen Reihenfolge an.'],est:['Schätzfrage','Wer am nächsten dran ist, bekommt 2 Felder.'],all:['Schnellraterunde','Alle bekommen dieselbe Frage. Der Schnellste mit der richtigen Antwort holt 2 Felder, alle anderen Richtigen 1.'],fin:['Finalrunde','Die Zeit ist um. Jeder ist noch einmal dran, und alle Punkte zählen doppelt!']},NEED={act:3,who:3,dare:3},ABC='ABCDEFGHJKLMNPRSTUVWXYZ23456789';
 CATS.forEach((c,i)=>['k','e'].forEach(l=>c[l]=c[l].split('\n').map((t,j)=>({id:i+l+j,p:t.split('|')}))));
 const BROKERS=window.TESTBROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://public:public@public.cloud.shiftr.io:443'];
 const PRE='hq'+(new URLSearchParams(location.search).get('p')||'')+'_',ls=(k,v)=>{try{if(v===undefined)return localStorage[PRE+k];localStorage[PRE+k]=v}catch(e){}};
@@ -290,7 +1277,7 @@ let S=null,host=false,code='',key=null,topic='',cl=[],seen={},done=new Set(),las
 const enc=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)))),u=new Uint8Array(12+d.length);u.set(iv);u.set(d,12);return u};
 const dec=async u=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))));
 async function connect(c){code=c;location.hash=c;const T=new TextEncoder(),base=await crypto.subtle.importKey('raw',T.encode(c),'PBKDF2',false,['deriveBits']);
- const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:T.encode('huettenquiz-v1'),iterations:150000},base,384));
+ const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:T.encode('huettenquiz-v3'),iterations:150000},base,384));
  key=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);topic='huettenquiz/'+[...b.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('');
  cl.forEach(x=>x.end(true));cl=BROKERS.map(u=>{const m=mqtt.connect(u,{clientId:'hq'+rid(16),reconnectPeriod:2000,connectTimeout:8000,keepalive:20});
   m.on('connect',()=>{m.subscribe([topic+'/s',topic+'/i'],{qos:0});if(joined)hello();net()});m.on('close',net);m.on('error',()=>{});
@@ -298,7 +1285,7 @@ async function connect(c){code=c;location.hash=c;const T=new TextEncoder(),base=
 const net=()=>document.body.classList.toggle('off',cl.length>0&&!cl.some(c=>c.connected));
 const pub=async()=>{S.rev++;const u=await enc(S);cl.forEach(c=>c.connected&&c.publish(topic+'/s',u,{retain:true,qos:0}))};
 const send=async(t,x={})=>{const m={id:rid(10),me,t,qn:S?.qn,...x};if(host)return onIn(m);const u=await enc(m);cl.forEach(c=>c.connected&&c.publish(topic+'/i',u,{qos:0}))};
-const hello=()=>{const n=ls('name'),l=ls('lvl')||'e';send(tv?'ping':'join',{n,l})};
+const hello=()=>{const n=ls('name'),l=ls('lvl')||'e';if(tv)send('spk');else send('join',{n,l})};
 function onState(o){if(!o||!o.P||!V[o.ph])return;
  if(S&&!(o.ep>S.ep||(o.ep==S.ep&&(o.host>S.host||(o.host==S.host&&o.rev>S.rev)))))return;
  if(host&&o.host==me)return;
@@ -309,29 +1296,49 @@ function onState(o){if(!o||!o.P||!V[o.ph])return;
 /* ---------- Spielleitung: läuft auf genau einem Gerät ---------- */
 const on=p=>p.id==me||Date.now()-(seen[p.id]||0)<14000;
 const cur=()=>S.P[S.t],find=i=>S.P.find(p=>p.id==i);
-const pick=(ci,l)=>{const lv=l=='j'?(R(2)?'k':'e'):l,all=CATS[ci][lv];let a=all.filter(q=>!S.used.includes(q.id));if(!a.length){S.used=S.used.filter(u=>!all.some(q=>q.id==u));a=all}const q=a[R(a.length)];S.used.push(q.id);S.qn++;S.a={};S.miss=0;S.left=S.sec;S.q={ci,t:q.p[0],r:q.p[1],o:shuf(q.p.slice(1)),out:[]}};
+const pick=(ci,l)=>{const lv=l=='j'?(R(2)?'k':'e'):l,all=CATS[ci][lv];let a=all.filter(q=>!S.used.includes(q.id));if(!a.length){S.used=S.used.filter(u=>!all.some(q=>q.id==u));a=all}const q=a[R(a.length)];S.used.push(q.id);S.qn++;S.a={};S.miss=0;S.left=S.sec;S.mg='';S.q={ci,t:q.p[0],r:q.p[1],o:shuf(q.p.slice(1)),out:[]}};
+const rc=()=>S.cs[R(S.cs.length)],one=(k,A)=>{const u=S.ub[k]=S.ub[k]||[];let a=A.map((_,i)=>i).filter(i=>!u.includes(i));if(!a.length){u.length=0;a=A.map((_,i)=>i)}const i=a[R(a.length)];u.push(i);return i};
+const PICS=PIC.flatMap((g,gi)=>g.l.map(x=>[gi,...x]));
+const photo=async()=>{for(let k=0;k<3;k++){const[g,a,w]=PICS[one('pic',PICS)],n=S.qn;try{const j=await(await fetch('https://de.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w.replace(/ /g,'_')))).json(),t=j.thumbnail?.source;if(!t)continue;if(S.qn!=n||S.ph!='intro')return;const big=(j.originalimage?.width||0)>980?t.replace(/\/\d+px-/,'/960px-'):j.originalimage?.source||t;S.q={t:PIC[g].q,r:a,o:shuf([a,...shuf(PIC[g].l.map(x=>x[0]).filter(x=>x!=a)).slice(0,3)]),out:[],img:big,im2:t,w:j.content_urls?.mobile?.page||'https://de.wikipedia.org/wiki/'+encodeURIComponent(w),z:R(2),x:20+R(60),y:20+R(60)};pub();paint();return}catch(e){}}};
+const jsonp=u=>new Promise((ok,no)=>{const c='hqcb'+rid(8),s=document.createElement('script'),t=setTimeout(no,7000);window[c]=d=>{clearTimeout(t);s.remove();ok(d)};s.onerror=no;s.src=u+c;document.head.append(s)});
+const music=async()=>{for(let k=0;k<3;k++){const i=one('mus',SONG),[g,d,,id]=SONG[i],n=S.qn;try{const j=await jsonp('https://api.deezer.com/track/'+id+'?output=jsonp&callback=');if(!j.preview)continue;if(S.qn!=n||S.ph!='intro')return;S.q={t:'Welches Lied ist das?',r:d,o:shuf([d,...shuf(SONG.filter(x=>x[0]==g&&x[1]!=d).map(x=>x[1])).slice(0,3)]),out:[],snd:j.preview,w:j.link};pub();paint();return}catch(e){}}};
+const dbl=()=>S.fr>=0?2:1,score=p=>p.cup*S.goal+p.pos,alive=i=>i==me||Date.now()-(seen[i]||0)<14000,actor=()=>{const l=S.P.filter(on),p=l[S.ai++%l.length];S.act=p.id;return p};
+const mini=()=>{if(!S.bag.length)S.bag=shuf([...S.ms,...S.ms.filter(m=>m=='mus')]);let m=S.bag.pop()||'all';if(NEED[m]>S.P.filter(on).length)m='all';S.mg=m;S.qn++;S.a={};S.q=null;S.g={};
+ if(m=='all'){pick(rc(),S.P[R(S.P.length)].l);S.mg='all'}if(m=='tf'){const[t,x,n]=TF[one('tf',TF)];S.q={t,r:+x?'Wahr':'Falsch',o:['Wahr','Falsch'],out:[],n}}if(m=='emo'){const[t,x,...o]=EMO[one('emo',EMO)];S.q={t:'Was ist gesucht?',e:t,r:x,o:shuf([x,...o]),out:[]}}
+ if(m=='srt'){const[t,...o]=SRT[one('srt',SRT)];let z=shuf(o);while(z.join()==o.join())z=shuf(o);S.q={t,r:o.join('|'),o:z,out:[]}}if(m=='act'){const o=ACT[one('act',ACT)];actor();S.q={t:'act',r:o[R(4)],o:shuf(o),out:[]}}if(m=='est'){S.e=one('est',EST)}
+ if(m=='who'){const l=S.P.map(p=>p.id);S.q={t:'who',i:one('who',WHO),o:l,out:[]}}if(m=='dare'){actor();S.q={t:'dare',i:one('dare',DARE),o:['Geschafft!','Naja …'],out:[]}}if(m=='tap')S.q={t:'tap',o:[],out:[]};if(m=='mus'&&!alive(S.spk))S.spk=me;
+ ph('intro',6);if(m=='pic')photo();if(m=='mus')music()};
+const begin=()=>{if(S.mg=='fin'){S.mg='';return nextTurn()}if(S.mg=='tap')return ph('all',13);if(S.mg=='dare')return ph('all',75);if(S.mg=='est')return ph('est',50);if(!S.q){pick(rc(),S.P[R(S.P.length)].l);S.mg='all'}ph('all',S.mg=='act'?60:S.sec)};
+const gift=(p,o)=>{S.gift='';if(p.pos==o||p.pos%5||p.pos>=S.goal||!p.pos)return;const x=R(4);if(x==0){move(p,1);S.gift=['{0} findet ein Geschenk: 1 Feld extra!',p.n]}else if(x==1){p.f=p.s=1;S.gift=['{0} findet ein Geschenk: Beide Joker sind wieder da!',p.n]}else{const v=[...S.P].sort((a,b)=>b.pos-a.pos).find(q=>q!=p&&q.pos>0);if(x==2&&v){v.pos--;S.gift=['Schneeball! {0} trifft {1}: 1 Feld zurück!',p.n,v.n]}else{move(p,2);S.gift=['{0} findet einen Schlitten: 2 Felder extra!',p.n]}}};
 const move=(p,n)=>p.pos=Math.min(S.goal,p.pos+n);
 const ph=(x,l)=>{S.ph=x;if(l)S.left=l};
-const nextTurn=()=>{for(let i=0;i<S.P.length;i++){S.t=(S.t+1)%S.P.length;if(on(cur()))break}S.qn++;ph('turn',45)};
+const nextTurn=()=>{if(S.fr>=0&&S.fr--<=0)return finish();for(let i=0;i<S.P.length;i++){S.t=(S.t+1)%S.P.length;if(on(cur()))break}S.qn++;ph('turn',45)};
 const ask=()=>{pick(S.cat,cur().l);S.fin=cur().pos>=S.goal;ph('ask')};
 const order=()=>Object.entries(S.a).sort((x,y)=>x[1].k-y[1].k);
-const endAsk=()=>{const p=cur(),x=S.a[p.id];p.all++;S.g={};if(x&&x.v==S.q.r){p.ok++;if(S.fin){S.w=p.id;return ph('win')}move(p,2);S.g[p.id]=2;S.msg=p.n+' liegt richtig!'}
- else{const s=order().find(([i,v])=>i!=p.id&&v.v==S.q.r&&find(i));if(s){const q=find(s[0]);move(q,1);S.g[q.id]=1;S.msg=q.n+' klaut den Punkt!'}else S.msg=x?'Leider falsch!':'Zeit um!'}ph('res',12)};
-const endAll=()=>{S.g={};const r=order().filter(([i,v])=>v.v==S.q.r&&find(i));r.forEach(([i],k)=>{const n=k?1:2;move(find(i),n);S.g[i]=n});S.msg=r.length?find(r[0][0]).n+' war am schnellsten!':'Keiner wusste es!';ph('ares',12)};
-const endEst=()=>{S.g={};const z=+EST[S.e][1],r=order().filter(([i])=>find(i)).map(([i,v])=>[i,Math.abs(v.v-z)]),m=Math.min(...r.map(x=>x[1]));r.filter(x=>x[1]==m).forEach(([i])=>{move(find(i),2);S.g[i]=2});S.msg=r.length?r.filter(x=>x[1]==m).map(x=>find(x[0]).n).join(' und ')+(r.filter(x=>x[1]==m).length>1?' sind':' ist')+' am nächsten dran!':'Keiner hat geschätzt!';ph('eres',16)};
-const next=()=>{if(S.ph=='res'){S.cnt++;if(S.cnt%(S.P.length>3?4:3)==0){if(S.ev++%2){let a=EST.map((_,i)=>i).filter(i=>!S.es.includes(i));if(!a.length){S.es=[];a=EST.map((_,i)=>i)}S.e=a[R(a.length)];S.es.push(S.e);S.a={};S.qn++;return ph('est',60)}pick(R(6),S.P[R(S.P.length)].l);return ph('all')}}nextTurn()};
-const allIn=()=>S.P.filter(on).every(p=>S.a[p.id]);
-const start=()=>{S.P=S.P.filter(on);S.P.forEach(p=>Object.assign(p,{pos:0,ok:0,all:0,f:1,s:1}));S.t=-1;S.cnt=0;S.ev=0;S.qn++;S.w='';nextTurn()};
+const endAsk=()=>{const p=cur(),x=S.a[p.id];p.all++;S.g={};S.gift='';S.cupq='';if(x&&x.v==S.q.r){p.ok++;if(S.fin){p.cup++;p.pos=0;S.g[p.id]=1;S.cupq=p.id;S.msg=['{0} holt einen Pokal und startet eine neue Runde!',p.n];return ph('res',14)}const o=p.pos;move(p,2*dbl());S.g[p.id]=2*dbl();S.msg=['{0} liegt richtig!',p.n];gift(p,o)}
+ else{const s=order().find(([i,v])=>i!=p.id&&v.v==S.q.r&&find(i));if(s){const q=find(s[0]);move(q,dbl());S.g[q.id]=dbl();S.msg=['{0} klaut den Punkt!',q.n]}else S.msg=[x?'Leider falsch!':'Zeit um!']}ph('res',12)};
+const endAll=()=>{S.g={};const give=(i,n)=>{const p=find(i);if(p){move(p,n);S.g[i]=n}};
+ if(S.mg=='who'){const c={};order().forEach(([i,v])=>find(v.v)&&(c[v.v]=(c[v.v]||0)+1));const m=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(i=>c[i]==m);S.q.c=c;S.q.top=top;order().forEach(([i,v])=>top.includes(v.v)&&give(i,1));S.msg=top.length?['Die Mehrheit sagt: {0}!',top.map(i=>find(i).n).join(' & ')]:['Keiner hat abgestimmt!'];return ph('ares',15)}
+ if(S.mg=='dare'){const v=order().map(x=>x[1].v),y=v.filter(x=>x=='Geschafft!').length,p=find(S.act),ok=p&&y&&y>=v.length/2;if(ok)give(S.act,3);S.q.y=y;S.q.nn=v.length-y;S.msg=[ok?'{0} hat die Mutprobe geschafft!':'{0} hat die Mutprobe nicht geschafft.',p?.n||''];return ph('ares',12)}
+ if(S.mg=='tap'){const r=Object.entries(S.a).filter(([i])=>find(i)).sort((x,y)=>y[1].v-x[1].v);r.slice(0,3).forEach(([i],k)=>give(i,3-k));S.msg=r.length?['{0} gewinnt das Schlittenrennen!',find(r[0][0]).n]:['Keiner hat getippt!'];return ph('ares',12)}
+ const r=order().filter(([i,v])=>v.v==S.q.r&&find(i));r.forEach(([i],k)=>{const n=k?1:2;move(find(i),n);S.g[i]=n});if(S.mg=='act'&&r.length&&find(S.act)){move(find(S.act),2);S.g[S.act]=2}S.msg=r.length?['{0} war am schnellsten!',find(r[0][0]).n]:['Keiner wusste es!'];ph('ares',12)};
+const endEst=()=>{S.g={};const z=+EST[S.e][1],r=order().filter(([i])=>find(i)).map(([i,v])=>[i,Math.abs(v.v-z)]),m=Math.min(...r.map(x=>x[1]));r.filter(x=>x[1]==m).forEach(([i])=>{move(find(i),2);S.g[i]=2});S.msg=r.length?['Am nächsten dran: {0}!',r.filter(x=>x[1]==m).map(x=>find(x[0]).n).join(' & ')]:['Keiner hat geschätzt!'];ph('eres',16)};
+const finish=()=>{const w=[...S.P].sort((a,b)=>score(b)-score(a))[0];S.w=w.id;ph('win')};
+const next=()=>{if(S.fr<0&&S.el>=S.dur*60){S.fr=S.P.filter(on).length;S.mg='fin';S.q=null;S.qn++;return ph('intro',7)}if(S.ph=='res'&&S.fr<0&&++S.cnt%2==0)return mini();nextTurn()};
+const allIn=()=>S.P.filter(on).every(p=>S.a[p.id]||((S.mg=='act'||S.mg=='dare')&&S.ph=='all'&&p.id==S.act));
+const start=()=>{S.P=S.P.filter(on);S.P.forEach(p=>Object.assign(p,{pos:0,cup:0,ok:0,all:0,f:1,s:1}));S.el=0;S.fr=-1;S.pz=0;S.t=-1;S.cnt=0;S.ev=0;S.qn++;S.w='';nextTurn()};
 function onIn(m){if(!m||!m.id||done.has(m.id))return;done.add(m.id);seen[m.me]=Date.now();const p=find(m.me),my=S.t>=0&&p&&cur()===p;
  if(m.t=='ping')return;
- if(m.t=='join'){const n=String(m.n||'').trim().slice(0,14)||'Gast',l=LV[m.l]?m.l:'e';if(p){if(p.n==n&&p.l==l)return;p.n=n;p.l=l}else{if(S.P.length>11)return;S.P.push({id:m.me,n,l,c:COL.findIndex((_,k)=>!S.P.some(q=>q.c==k)),pos:S.ph=='lobby'?0:Math.min(...S.P.map(q=>q.pos),S.goal),ok:0,all:0,f:1,s:1})}}
- else if(m.t=='cfg'&&S.ph=='lobby'){if(LEN[m.goal])S.goal=m.goal;if(+m.sec>9)S.sec=+m.sec}
+ if(m.t=='join'){const n=String(m.n||'').trim().slice(0,14)||'Gast',l=LV[m.l]?m.l:'e';if(p){if(p.n==n&&p.l==l)return;p.n=n;p.l=l}else{if(S.P.length>11)return;S.P.push({id:m.me,n,l,c:COL.findIndex((_,k)=>!S.P.some(q=>q.c==k)),pos:S.ph=='lobby'?0:Math.min(...S.P.map(q=>q.pos),S.goal),cup:S.ph=='lobby'?0:Math.min(...S.P.map(q=>q.cup)),ok:0,all:0,f:1,s:1})}}
+ else if(m.t=='cfg'&&S.ph=='lobby'){if([30,60,90,120].includes(m.dur))S.dur=m.dur;if(+m.sec>9)S.sec=+m.sec;const tg=(l,v,min)=>l.includes(v)?l.length>min?l.filter(x=>x!=v):l:[...l,v];if(CATS[m.cat])S.cs=tg(S.cs,m.cat,2).sort((a,b)=>a-b);if(MG[m.mg]&&m.mg!='fin')S.ms=tg(S.ms,m.mg,1);S.bag=[]}
  else if(m.t=='kick'&&S.ph=='lobby'){S.P=S.P.filter(q=>q.id!=m.who||q.id==S.own)}
+ else if(m.t=='spk')S.spk=m.me;
+ else if(m.t=='pause'&&p&&!['lobby','win'].includes(S.ph))S.pz=S.pz?0:1;
  else if(m.t=='start'&&S.ph=='lobby'&&S.P.length>1)start();
- else if(m.t=='lobby'&&p){S.P.forEach(q=>q.pos=0);S.t=-1;ph('lobby')}
+ else if(m.t=='lobby'&&p){S.P.forEach(q=>q.pos=q.cup=0);S.t=-1;S.pz=0;ph('lobby')}
  else if(m.qn!=S.qn||!p)return;
- else if(m.t=='spin'&&S.ph=='turn'&&my){S.cat=R(6);ph('spin',3)}
- else if(m.t=='ans'&&(S.ph=='ask'||S.ph=='all')&&!S.a[p.id]&&S.q.o.includes(m.v)&&!(my&&S.ph=='ask'&&S.q.out.includes(m.v))){S.a[p.id]={v:m.v,k:Object.keys(S.a).length};if(S.ph=='all'){if(allIn())endAll()}else if(my){if(m.v==S.q.r)endAsk();else{S.miss=1;S.left=Math.min(S.left,8);if(allIn())endAsk()}}else if(S.miss&&allIn())endAsk()}
+ else if(m.t=='spin'&&S.ph=='turn'&&my){S.cat=rc();ph('spin',5)}
+ else if(m.t=='ans'&&(S.ph=='ask'||S.ph=='all')&&!S.a[p.id]&&(S.q.o.includes(m.v)||(S.mg=='tap'&&S.ph=='all'&&Number.isInteger(m.v)&&m.v>=0&&m.v<=250)||(S.mg=='srt'&&S.ph=='all'&&typeof m.v=='string'&&m.v.length<200))&&!(S.ph=='all'&&(S.mg=='act'||S.mg=='dare')&&p.id==S.act)&&!(my&&S.ph=='ask'&&S.q.out.includes(m.v))){S.a[p.id]={v:m.v,k:Object.keys(S.a).length};if(S.ph=='all'){if(allIn())endAll()}else if(my){if(m.v==S.q.r)endAsk();else{S.miss=1;S.left=Math.min(S.left,8);if(allIn())endAsk()}}else if(S.miss&&allIn())endAsk()}
  else if(m.t=='est'&&S.ph=='est'&&!S.a[p.id]&&Number.isFinite(m.v)){S.a[p.id]={v:m.v,k:Object.keys(S.a).length};if(allIn())endEst()}
  else if(m.t=='fifty'&&S.ph=='ask'&&my&&p.f&&!S.a[p.id]){p.f=0;S.q.out=shuf(S.q.o.filter(o=>o!=S.q.r)).slice(0,2)}
  else if(m.t=='swap'&&S.ph=='ask'&&my&&p.s&&!S.a[p.id]){p.s=0;ask()}
@@ -339,11 +1346,11 @@ function onIn(m){if(!m||!m.id||done.has(m.id))return;done.add(m.id);seen[m.me]=D
  else return;
  pub();paint()}
 setInterval(()=>{if(!S)return;
- if(host){if(!['lobby','win'].includes(S.ph)&&--S.left<=0)({turn(){on(cur())?(S.cat=R(6),ph('spin',3)):nextTurn()},spin:ask,ask:endAsk,all:endAll,est:endEst,res:next,ares:next,eres:next})[S.ph]();
+ if(host){if(!S.pz&&!['lobby','win'].includes(S.ph)&&(S.el++,--S.left<=0))({turn(){on(cur())?(S.cat=rc(),ph('spin',5)):nextTurn()},spin:ask,intro:begin,ask:endAsk,all:endAll,est:endEst,res:next,ares:next,eres:next})[S.ph]();
   S.on=S.P.filter(on).map(p=>p.id);pub();lastLive=Date.now();paint()}
  else if(joined&&document.visibilityState=='visible'&&cl.some(c=>c.connected)&&Date.now()-lastLive>patience){S.ep++;S.host=me;host=true;S.P.forEach(p=>seen[p.id]=Date.now());pub()}
 },1000);
-setInterval(()=>{if(joined&&!host)send('ping')},4000);
+setInterval(()=>{if((joined||tv)&&S&&!host)send('ping')},4000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){lastLive=Date.now();cl.forEach(c=>c.connected||c.reconnect());wake();if(joined&&key)hello()}});
 let wl;const wake=async()=>{try{wl=await navigator.wakeLock.request('screen')}catch(e){}};
 /* ---------- Anzeige ---------- */
@@ -351,7 +1358,7 @@ let ac;const tone=(...f)=>{if(mute)return;try{ac=ac||new (window.AudioContext||w
 const fig=(c,ch)=>`<circle cx="0" cy="4" r="13" fill="#ffe0c7" stroke="#2b0710" stroke-width="1.5"/><path d="M-13 1C-12-18 12-18 13 1Z" fill="${COL[c]}" stroke="#2b0710" stroke-width="1.5"/><rect x="-14.5" y="-2.5" width="29" height="6" rx="3" fill="#fff" stroke="#2b0710" stroke-width="1.2"/><circle cx="0" cy="-16" r="4.5" fill="#fff" stroke="#2b0710" stroke-width="1.2"/><circle cx="-4.5" cy="8" r="1.6"/><circle cx="4.5" cy="8" r="1.6"/><path d="M-3.5 12Q0 15 3.5 12" fill="none" stroke="#2b0710" stroke-width="1.5"/>${ch?`<text y="-3.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Fredoka,sans-serif">${ch}</text>`:''}`;
 const ROUTE='M42 350H325C385 350 385 278 325 278H82C22 278 22 206 82 206H315C370 206 370 138 315 138H205';
 const pe=document.createElementNS('http://www.w3.org/2000/svg','path');pe.setAttribute('d',ROUTE);
-const at=k=>{const g=S?S.goal:14,p=pe.getPointAtLength(pe.getTotalLength()*k/g);return[p.x,p.y]};
+const at=k=>{const g=S?S.goal:30,p=pe.getPointAtLength(pe.getTotalLength()*k/g);return[p.x,p.y]};
 const place=(i,f)=>{const P=S.P,v=f(P[i]),g=P.map((p,j)=>j).filter(j=>f(P[j])==v),k=g.indexOf(i),[x,y]=at(v),r=g.length>1?9.5*Math.sqrt(k+.4):0,a=k*2.4;return`translate(${x+r*Math.cos(a)}px,${y-5+r*Math.sin(a)*.8}px)`};
 const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-4" width="6" height="10" fill="#6d4526"/><path d="M0-44 17-22H9L22-3H-22L-9-22H-17Z" fill="#17623f"/><path d="M0-44 17-22H9L22-3H4Z" fill="#0f4a30"/><path d="M0-44 9-32Q3-34 0-30-3-34-9-32Z" fill="#fff"/></g>`;
 const board=()=>`<svg class="board" viewBox="0 0 400 390" role="img" aria-label="Spielbrett mit Weg zur Hütte"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#7cc4e4"/><stop offset="1" stop-color="#e3f5fb"/></linearGradient></defs><rect width="400" height="200" fill="url(#sk)"/><path d="M0 118 60 50 98 88 160 22 232 100 290 44 400 128V200H0Z" fill="#a9d6e8"/><path d="M160 22 184 48 168 44 158 56 148 46 138 45ZM290 44 308 58 294 56 284 64 275 58Z" fill="#fff"/><path d="M0 132Q90 84 200 106T400 100V390H0Z" fill="#fff"/><path d="M0 238Q120 212 230 240T400 232V390H0Z" fill="#edf8fc"/><path d="M0 312Q150 290 260 314T400 306V390H0Z" fill="#dff1f8"/>
@@ -360,58 +1367,124 @@ ${tree(30,150,.8)}${tree(62,140,.6)}${tree(372,112,.7)}${tree(350,104,.5)}${tree
 <g transform="translate(150 100)"><ellipse cx="8" cy="48" rx="62" ry="8" fill="#c3dfea"/><rect x="-36" y="2" width="80" height="44" fill="#a35a2a"/><path d="M-36 13H44M-36 24H44M-36 35H44" stroke="#7d401a" stroke-width="2"/><rect x="24" y="-36" width="11" height="24" fill="#8d3b2f"/><path d="M4-38 60 8H-52Z" fill="#7d401a"/><path d="M4-42 64 6Q58 14 50 7 42 13 34 5L4-20-26 5Q-34 13-42 7-50 14-56 6Z" fill="#fff"/><rect x="-24" y="14" width="19" height="16" fill="#ffd23f" stroke="#5a2d10" stroke-width="2"/><rect x="14" y="14" width="18" height="32" rx="2" fill="#b80f36"/><circle cx="28" cy="31" r="1.6" fill="#ffd23f"/></g>
 ${Array.from({length:S.goal+1},(_,k)=>{const[x,y]=at(k);return`<circle cx="${x}" cy="${y}" r="${k==S.goal?14:10}" fill="${k==S.goal?'#ffd23f':k?CATS[k%6].c:'#b80f36'}"/>`+(k==S.goal?'':`<text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${k||''}</text>`)}).join('')}
 ${S.P.map((p,i)=>`<g class="tok" data-t="${i}" style="transform:${place(i,q=>shown[q.id]??q.pos)}">${p.id==me?'<circle r="23" cy="-2" fill="#ffd23f" stroke="#2b0710" stroke-width="1.5"/>':''}${fig(p.c,esc([...p.n][0]||'').toUpperCase())}</g>`).join('')}</svg>`;
-const boardArt=()=>{const s=S;S={goal:14,P:[]};const h=board();S=s;return h};
+const boardArt=()=>{const s=S;S={goal:30,P:[]};const h=board();S=s;return h};
 const face=p=>`<svg viewBox="-17 -22 34 41" aria-hidden="true">${fig(p.c,'')}</svg>`;
-const nm=p=>p.id==me?'Du':esc(p.n);
+/* ---------- Sprache ---------- */
+let lang=ls('lang')||(/^ru/i.test(navigator.language)?'ru':'de');document.documentElement.lang=lang;
+const RUI={'Du':'Ты','Ton an':'Звук вкл.','Ton aus':'Без звука','Menü':'Меню','Zuschauer':'Зритель','Feld {0}':'Поле {0}','Weiter':'Дальше','Kind':'Ребёнок','Jugend':'Подросток','Erwachsen':'Взрослый','Hüttenquiz':'Викторина в горах','Foto: Wikipedia':'Фото: Wikipedia','Vorschau: Deezer':'Отрывок: Deezer',
+'Mit der Handykamera scannen oder Code eingeben:':'Отсканируй камерой телефона или введи код:','Link verschicken':'Отправить ссылку','Link kopiert':'Ссылка скопирована','{0} von 12 dabei':'Игроков: {0} из 12','du':'ты','{0} entfernen':'Удалить: {0}','Warte auf Mitspieler …':'Ждём игроков…','Spiel starten':'Начать игру','Spieldauer':'Длительность игры','{0} Min.':'{0} мин','{0} Std.':'{0} ч','Bedenkzeit':'Время на ответ','{0} Sek.':'{0} сек','Kategorien':'Категории','Minispiele':'Мини-игры','{0} startet das Spiel, sobald alle da sind.':'{0} начнёт игру, когда все соберутся.','Dieses Gerät spielt die Musik':'Музыка играет на этом устройстве','Musik auf diesem Gerät abspielen':'Включать музыку на этом устройстве',
+'Du bist dran!':'Твой ход!','{0} ist dran':'Ходит {0}','Eine richtige Antwort bringt den Pokal!':'Правильный ответ принесёт кубок!','Achtung, jetzt geht es um den Pokal!':'Внимание, вопрос на кубок!','Noch {0} Felder bis zur Hütte':'До домика осталось полей: {0}','Um den Pokal drehen':'Крутить на кубок','Am Rad drehen':'Крутить колесо','Noch {0} Min. Spielzeit':'Осталось играть: {0} мин','Finalrunde: Alles zählt doppelt!':'Финал: всё вдвойне!',
+'Du bist an der Reihe!':'Сейчас выступаешь ты!','{0} ist an der Reihe!':'Сейчас выступает {0}!','Daneben! Jetzt dürfen die anderen klauen.':'Мимо! Теперь другие могут украсть очко.','50:50-Joker':'Подсказка 50:50','Andere Frage':'Другой вопрос','{0} liegt daneben!':'{0} ошибается!','Pokalfrage für {0}':'Вопрос на кубок: {0}','Frage für {0}':'Отвечает {0}','Schnell tippen und den Punkt klauen!':'Отвечай быстрее и укради очко!','Tippe heimlich mit. Ist die Antwort falsch, klaut der Schnellste 1 Feld.':'Отвечай тайком. Если ответ неверный, самый быстрый крадёт 1 поле.',
+'Nur für dich: Mach das vor!':'Только для тебя: изобрази это!','Nicht reden und keine Geräusche! Errät es jemand, bekommst du 2 Felder.':'Не говори и не издавай звуков! Если кто-то угадает, ты получишь 2 поля.','{0} macht etwas vor. Was ist es?':'{0} что-то изображает. Что это?','Was ist gesucht?':'Что загадано?','Welches Lied ist das?':'Что это за песня?','Schätzfrage':'Угадай число','Dein Tipp ist drin: {0}':'Твой ответ принят: {0}','Deine Zahl':'Твоё число','Deine Zahl in {0}':'Твоё число ({0})','Tipp abgeben':'Ответить','Auflösung':'Ответ','{0} von {1} haben getippt':'Ответили: {0} из {1}',
+'Du hast gewonnen!':'Ты победил!','{0} gewinnt!':'Победитель: {0}!','Die Hütte ist erobert. So ging es aus:':'Домик взят. Вот итоги:','{0} von {1} richtig':'верно {0} из {1}','Neue Runde':'Новая игра','Dein Name':'Твоё имя','z. B. Oma':'напр. Бабушка','Fragen für':'Вопросы для','Neues Spiel':'Новая игра','Spielcode':'Код игры','6 Zeichen':'6 знаков','Mitspielen':'Играть','Als Fernseher':'Как телевизор','Fernseher als großes Spielbrett nutzen:':'Телевизор как большое поле:',
+'So geht’s':'Правила','Code':'Код','Nachzügler können jederzeit einsteigen.':'Опоздавшие могут войти в любой момент.','Verbindung':'Связь','Weiterspielen':'Продолжить','Spiel für alle beenden':'Закончить игру для всех','Pause machen':'Сделать паузу','Pause':'Пауза','Holt euch Plätzchen. Einer drückt auf Weiter, wenn alle wieder da sind.':'Сходите за печеньем. Когда все вернутся, нажмите «Дальше».',
+'Bitte gib deinen Namen ein.':'Введи своё имя.','Bitte gib den 6-stelligen Code ein.':'Введи код из 6 знаков.','Kein Spiel mit diesem Code gefunden.':'Игра с таким кодом не найдена.','Verbinde …':'Подключаемся…','Spiel wird angelegt …':'Создаём игру…','Spiel mit!':'Играй с нами! Код','Wahr':'Правда','Falsch':'Неправда','Geschafft!':'Справился!','Naja …':'Ну такое…',
+'Die Musik spielt hier.':'Музыка играет здесь.','Die Musik spielt auf dem Gerät von {0}.':'Музыка играет на устройстве: {0}.','Die Musik spielt auf dem Fernseher.':'Музыка играет на телевизоре.','Noch mal abspielen':'Сыграть ещё раз','Auch hier abspielen':'Включить и здесь','Deine Aufgabe':'Твоё задание','Aufgabe für {0}':'Задание для {0}','Leg los! Die anderen stimmen danach ab.':'Вперёд! Потом остальные голосуют.','Hat {0} es geschafft?':'{0} справляется с заданием?','TIPP!':'ЖМИ!','Fertig!':'Готово!',
+'{0} liegt richtig!':'{0} отвечает верно!','{0} klaut den Punkt!':'{0} крадёт очко!','Leider falsch!':'К сожалению, неверно!','Zeit um!':'Время вышло!','{0} war am schnellsten!':'Быстрее всех: {0}!','Keiner wusste es!':'Никто не угадал!','Am nächsten dran: {0}!':'Ближе всех: {0}!','Keiner hat geschätzt!':'Никто не ответил!','{0} holt einen Pokal und startet eine neue Runde!':'{0} получает кубок и начинает новый круг!','Die Mehrheit sagt: {0}!':'Большинство считает: {0}!','Keiner hat abgestimmt!':'Никто не голосовал!','{0} hat die Mutprobe geschafft!':'Испытание пройдено: {0}!','{0} hat die Mutprobe nicht geschafft.':'Испытание не пройдено: {0}.','{0} gewinnt das Schlittenrennen!':'Гонку на санках выигрывает {0}!','Keiner hat getippt!':'Никто не нажимал!',
+'{0} findet ein Geschenk: 1 Feld extra!':'{0} находит подарок: ещё 1 поле!','{0} findet ein Geschenk: Beide Joker sind wieder da!':'{0} находит подарок: обе подсказки снова доступны!','Schneeball! {0} trifft {1}: 1 Feld zurück!':'Снежок! {0} попадает в игрока {1}: 1 поле назад!','{0} findet einen Schlitten: 2 Felder extra!':'{0} находит санки: ещё 2 поля!',
+'Musikraten':'Угадай мелодию','Ein Lied wird kurz angespielt. Wer erkennt es zuerst?':'Звучит отрывок песни. Кто узнает её первым?','Foto-Rätsel':'Фотозагадка','Das Foto wird langsam sichtbar. Wer erkennt es zuerst?':'Фото постепенно проявляется. Кто узнает первым?','Wer ist es?':'Кто это?','Stimmt ab, zu wem es am besten passt. Wer mit der Mehrheit stimmt, bekommt 1 Feld.':'Голосуйте, кому это подходит больше всего. Кто голосует с большинством, получает 1 поле.','Pantomime':'Пантомима','Einer macht etwas vor, ohne zu reden. Die anderen raten auf dem Handy.':'Один показывает без слов, остальные угадывают на телефоне.','Mutprobe':'Испытание','Einer bekommt eine verrückte Aufgabe. Die anderen stimmen ab, ob sie geschafft ist.':'Один получает безумное задание. Остальные решают, справился ли он.','Schlittenrennen':'Гонка на санках','Tippe 10 Sekunden lang so schnell du kannst!':'Жми 10 секунд как можно быстрее!','Emoji-Rätsel':'Загадка из эмодзи','Welcher Film, welches Märchen oder welcher Begriff steckt dahinter?':'Какой фильм, сказка или понятие здесь спрятаны?','Wahr oder falsch?':'Правда или неправда?','Stimmt die Behauptung oder ist sie Quatsch?':'Это правда или чепуха?','Richtig sortieren':'Расставь по порядку','Tippe die vier Begriffe in der richtigen Reihenfolge an.':'Нажми четыре слова в правильном порядке.','Wer am nächsten dran ist, bekommt 2 Felder.':'Кто ближе всех, получает 2 поля.','Schnellraterunde':'Блиц для всех','Alle bekommen dieselbe Frage. Der Schnellste mit der richtigen Antwort holt 2 Felder, alle anderen Richtigen 1.':'Один вопрос для всех. Самый быстрый правильный ответ — 2 поля, остальные верные — 1.','Finalrunde':'Финальный круг','Die Zeit ist um. Jeder ist noch einmal dran, und alle Punkte zählen doppelt!':'Время вышло. Каждый ходит ещё раз, и все очки удваиваются!',
+'Bist du dran, drehst du am Rad. Richtig heißt 2 Felder vor. Alle anderen tippen heimlich mit: Liegst du daneben, klaut der schnellste Richtige 1 Feld. Nach jedem zweiten Zug spielen alle zusammen ein Minispiel. Auf den Geschenkfeldern (5, 10, 15 …) wartet eine Überraschung. An der Hütte gewinnst du mit einer richtigen Antwort einen Pokal und startest von vorn. Am Ende der Spielzeit gewinnt, wer die meisten Pokale und Felder hat.':'Когда твой ход, крути колесо. Правильный ответ — 2 поля вперёд. Остальные отвечают тайком: если ты ошибся, самый быстрый крадёт 1 поле. После каждого второго хода все вместе играют в мини-игру. На полях с подарками (5, 10, 15…) ждёт сюрприз. У домика правильный ответ приносит кубок, и ты начинаешь новый круг. Когда время выйдет, побеждает тот, у кого больше кубков и полей.'};
+const L=(k,...a)=>((lang=='ru'&&RUI[k])||k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
+const M=m=>Array.isArray(m)?L(...m):m||'';
+const TX={},TO={};{const put=(k,q,de,ru,n)=>{const m={};if(ru)de.forEach((x,i)=>m[x]=ru[i]);TX[k]={q,m,n}};
+CATS.forEach((c,i)=>['k','e'].forEach(l=>{const b=RQ[i][l].split('\n');c[l].forEach((x,j)=>{const p=b[j].split('|');put(x.p[0],p[0],x.p.slice(1),p.length>1?p.slice(1):null)})}));
+TF.forEach((x,i)=>put(x[0],RTF[i][0],[],null,RTF[i][1]));EMO.forEach((x,i)=>put(x[0],'',x.slice(1),REMO[i]));SRT.forEach((x,i)=>put(x[0],RSRT[i][0],x.slice(1),RSRT[i].slice(1)));
+PIC.forEach((g,i)=>TX[g.q]={q:RPICQ[i],m:{}});ACT.forEach((x,i)=>x.forEach((y,j)=>TO[y]=RACT[i][j]));RPIC.split('\n').forEach(l=>{const[a,b]=l.split('|');TO[a]=b});SONG.forEach(s=>{if(s[2])TO[s[1]]=s[2]})}
+const ru=()=>lang=='ru',Qt=q=>q.t=='act'?L('{0} macht etwas vor. Was ist es?',find(S.act)?.n||''):q.t=='who'?WHO[q.i][+ru()]:(ru()&&(RUI[q.t]||TX[q.t]?.q))||q.t,Ot=(q,o)=>!ru()?o:RUI[o]||TX[q.e||q.t]?.m[o]||TO[o]||o,Nt=q=>(ru()&&TX[q.t]?.n)||q.n;
+const catn=i=>ru()?RQ[i].n:CATS[i].n,cats=i=>ru()?RQ[i].s:SH[i];
+const langs=()=>`<div class="lang">${[['de','Deutsch'],['ru','Русский']].map(([k,v])=>`<button data-a="lang" data-w="${k}" aria-pressed="${lang==k}">${v}</button>`).join('')}</div>`;
+/* ---------- Ton ---------- */
+const au=new Audio();au.preload='auto';let unl=false,stp;
+const unlock=()=>{if(unl)return;unl=true;if(au.paused&&!(S?.q?.snd)){au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';au.play().catch(()=>{unl=false})}};
+const stopAt=s=>{clearTimeout(stp);stp=setTimeout(()=>{if(S.ph=='all'){au.pause();$('.disc')?.classList.remove('on')}},s*1000)};
+/* ---------- Bausteine ---------- */
+const nm=p=>p.id==me?L('Du'):esc(p.n);let so={},tp={};
 const who=(p,a,b)=>`<div class="who">${face(p)}<div><h2>${a}</h2><p>${b}</p></div></div>`;
-const head=()=>{const p=find(me);return`<div class="bar">${p?face(p).replace('<svg','<svg style="width:30px;height:36px"'):''}<span class="f">${p?`Feld ${p.pos} von ${S.goal}`:'Zuschauer'}</span><button class="dim" data-a="mute">${mute?'Ton an':'Ton aus'}</button><button class="dim" data-a="menu">Menü</button></div>`};
+const cup='<svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-4px"><path d="M6 3h12v5a6 6 0 0 1-12 0z" fill="#ffc93c" stroke="#8d5608"/><path d="M6 5H3c0 4 2 5 4 5M18 5h3c0 4-2 5-4 5" fill="none" stroke="#e2a21f" stroke-width="2"/><path d="M11 14h2v4h3v3H8v-3h3z" fill="#e2a21f"/></svg>';
+const cups=p=>p.cup?`${cup}${p.cup} `:'';
+const sc0=p=>p.cup*S.goal+p.pos;
+const head=()=>{const p=find(me);return`<div class="bar">${p?face(p).replace('<svg','<svg style="width:30px;height:36px"'):''}<span class="f">${p?cups(p)+L('Feld {0}',p.pos):L('Zuschauer')}</span><button class="dim" data-a="mute">${L(mute?'Ton an':'Ton aus')}</button><button class="dim" data-a="menu">${L('Menü')}</button></div>`};
 const time=()=>`<div class="time"><i id="tm"></i></div>`;
-const card=x=>`<div class="card"><span class="tag" style="background:${CATS[S.q.ci].c}">${x||CATS[S.q.ci].n}</span><h2>${esc(S.q.t)}</h2></div>`;
-const opts=(rev)=>{const my=S.ph=='ask'&&cur().id==me,m=mine.qn==S.qn&&mine.t==S.q.t?mine.v:S.a[me]?.v;return`<div class="ans">${S.q.o.map((o,i)=>{const x=my&&S.q.out.includes(o);return`<button data-a="ans" data-i="${i}" class="${rev&&o==S.q.r?'yes':x?'no':m==o?'my':''}" ${rev||x||m||!find(me)?'disabled':''}><b>${i+1}</b><span>${esc(o)}</span></button>`}).join('')}</div>`};
-const rank=()=>`<div class="rank">${[...S.P].sort((a,b)=>b.pos-a.pos).map(p=>`<div style="${S.on&&!S.on.includes(p.id)?'opacity:.5':''}">${face(p)}<span>${nm(p)}</span><b>${p.pos}${S.g?.[p.id]&&/res$/.test(S.ph)?` (+${S.g[p.id]})`:''}</b></div>`).join('')}</div>`;
+const card=(rev)=>{const q=S.q,[c,n]=S.mg?['#c4123c',L(MG[S.mg][0])]:[CATS[q.ci].c,catn(q.ci)];
+if(q.img)return`<div class="pic"><img id="ph" alt="" src="${esc(q.img)}" data-f="${esc(q.im2)}" ${rev?'style="object-fit:contain"':`style="transform-origin:${q.x}% ${q.y}%;${q.z?'filter:blur(34px)':'transform:scale(7)'}"`}>${rev?`<a href="${esc(q.w)}" target="_blank" rel="noopener">${L('Foto: Wikipedia')}</a>`:''}</div>`;
+if(q.snd){const h=S.spk==me,p=find(S.spk);return`<div class="disc on"></div><h2 style="text-align:center">${esc(Qt(q))}</h2>${rev?`<p style="text-align:center"><a style="color:#fff" href="${esc(q.w||'https://www.deezer.com')}" target="_blank" rel="noopener">${L('Vorschau: Deezer')}</a></p>`:`<p style="text-align:center">${h?L('Die Musik spielt hier.'):p?L('Die Musik spielt auf dem Gerät von {0}.',esc(p.n)):L('Die Musik spielt auf dem Fernseher.')}</p><button class="dim" data-a="play">${L(h?'Noch mal abspielen':'Auch hier abspielen')}</button>`}`}
+return`<div class="card"><span class="tag" style="background:${c}">${n}</span>${q.e?`<div class="emo">${q.e}</div>`:`<h2>${esc(Qt(q))}</h2>`}${rev&&q.n?`<p>${esc(Nt(q))}</p>`:''}</div>`};
+const opts=rev=>{const q=S.q,my=S.ph=='ask'&&cur().id==me,m=mine.qn==S.qn&&mine.t==q.t?mine.v:S.a[me]?.v;
+if(S.mg=='srt'){const o=rev?q.r.split('|'):q.o,l=so.qn==S.qn?so.l:[];return`<div class="ans s">${o.map((x,i)=>`<button data-a="srt" data-i="${i}" class="${rev?'yes':l.includes(x)?'my':''}" ${rev||m||!find(me)?'disabled':''}><b>${rev?i+1:l.includes(x)?l.indexOf(x)+1:'?'}</b><span>${esc(Ot(q,x))}</span></button>`).join('')}</div>`}
+if(S.mg=='who')return`<div class="ans v">${q.o.map((o,i)=>{const p=find(o);return p?`<button data-a="ans" data-i="${i}" class="${rev&&q.top.includes(o)?'yes':m==o?'my':''}" ${rev||m||!find(me)?'disabled':''}>${face(p)}<span>${nm(p)}${rev?': '+(q.c[o]||0):''}</span></button>`:''}).join('')}</div>`;
+return`<div class="ans ${q.o.length<3||q.img||q.e?'s':''}">${q.o.map((o,i)=>{const x=my&&q.out.includes(o);return`<button data-a="ans" data-i="${i}" class="${rev&&o==q.r?'yes':rev&&m==o?'wr':x?'no':m==o?'my':''}" ${rev||x||m||!find(me)?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(Ot(q,o))}</span></button>`}).join('')}</div>`};
+const strip=()=>`<div class="strip">${[...S.P].sort((a,b)=>sc0(b)-sc0(a)).map(p=>`<div class="${p.id==me?'mine':''}" style="${S.on&&!S.on.includes(p.id)?'opacity:.5':''}">${face(p)}<span>${nm(p)} ${cups(p)}${p.pos}</span></div>`).join('')}</div>`;
+const got=()=>{const g=S.P.filter(p=>S.g[p.id]).sort((a,b)=>S.g[b.id]-S.g[a.id]);return g.length?`<div class="got">${g.map(p=>`<div>${face(p)}${nm(p)} <b>${S.cupq==p.id&&S.ph=='res'?cup:'+'+S.g[p.id]}</b></div>`).join('')}</div>`:''};
 const link=()=>location.href.split('#')[0]+'#'+code;
 const qr=()=>{try{const q=qrcode(0,'M');q.addData(link());q.make();return q.createSvgTag({cellSize:6,margin:12,scalable:true})}catch(e){return''}};
-const nxt=()=>find(me)?`<button class="go" data-a="next">Weiter</button>`:'';
+const nxt=()=>find(me)?`<button class="go" data-a="next">${L('Weiter')}</button>`:'';
+const lb=(t,f)=>`<p style="font-size:15px;margin-bottom:-6px">${t}</p>${f}`;
+const wheel=()=>{const n=S.cs.length,a=360/n,P=(d,r)=>{const q=(d-90)*Math.PI/180;return(200+r*Math.cos(q)).toFixed(1)+' '+(200+r*Math.sin(q)).toFixed(1)};
+return`<div class="wheel"><svg viewBox="0 0 400 400"><defs><radialGradient id="wg"><stop offset=".25" stop-color="#fff" stop-opacity=".28"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient><linearGradient id="au" x2=".6" y2="1"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#e2a21f"/><stop offset=".7" stop-color="#8d5608"/><stop offset="1" stop-color="#ffd970"/></linearGradient></defs><circle cx="200" cy="200" r="196" fill="url(#au)"/><circle cx="200" cy="200" r="176" fill="#3a1208"/><g class="rot" id="rot">${S.cs.map((c,i)=>`<path d="M200 200L${P(i*a,173)}A173 173 0 ${a>180?1:0} 1 ${P(i*a+a,173)}Z" fill="${CATS[c].c}" stroke="#ffe5a0" stroke-width="2"/><text x="200" y="200" transform="rotate(${i*a+a/2-90} 200 200) translate(160 6)" text-anchor="end" font-size="${n>9?18:21}" font-weight="600" fill="#fff" font-family="Fredoka,sans-serif">${cats(c)}</text>`).join('')}</g><circle cx="200" cy="200" r="173" fill="url(#wg)"/>${Array.from({length:20},(_,i)=>{const[x,y]=P(i*18,186).split(' ');return`<circle cx="${x}" cy="${y}" r="5" fill="${i%2?'#fff':'#ffef9e'}"/>`}).join('')}<circle cx="200" cy="200" r="34" fill="url(#au)"/><circle cx="200" cy="200" r="25" fill="#c4123c"/><path d="M200 183l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#ffe28a"/><path d="M200 44L182 4Q200-8 218 4Z" fill="#c4123c" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></div>`};
+const IC={all:'<path d="M70 8 26 72h30L46 112 94 46H62Z" fill="#ffc93c"/>',pic:'<rect x="8" y="30" width="104" height="72" rx="14" fill="#f4eefa"/><path d="M40 30l8-14h24l8 14z" fill="#d5c8e2"/><circle cx="60" cy="66" r="25" fill="#2a1238"/><circle cx="60" cy="66" r="16" fill="#3c86d8"/><circle cx="54" cy="60" r="5" fill="#fff"/><circle cx="97" cy="44" r="5" fill="#c4123c"/>',tf:'<circle cx="38" cy="60" r="32" fill="#2b9950"/><path d="M23 61l11 11 20-24" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="84" cy="60" r="32" fill="#d42a3f" stroke="#43194c" stroke-width="4"/><path d="M73 49l22 22m0-22L73 71" stroke="#fff" stroke-width="9" stroke-linecap="round"/>',emo:'<circle cx="60" cy="60" r="50" fill="#ffc93c"/><circle cx="43" cy="50" r="7" fill="#2b0f2e"/><circle cx="77" cy="50" r="7" fill="#2b0f2e"/><path d="M34 70Q60 102 86 70Z" fill="#8e1a35"/>',srt:'<rect x="12" y="78" width="22" height="30" rx="5" fill="#d42a3f"/><rect x="38" y="58" width="22" height="50" rx="5" fill="#ffc93c"/><rect x="64" y="38" width="22" height="70" rx="5" fill="#2b9950"/><rect x="90" y="14" width="22" height="94" rx="5" fill="#1f7bd0"/>',act:'<circle cx="60" cy="24" r="17" fill="#ffd9b8"/><path d="M60 42v38M60 52 22 32M60 52 100 44M60 80 38 112M60 80 86 110" stroke="#ffc93c" stroke-width="13" stroke-linecap="round"/><path d="M43 18Q60-10 77 18Z" fill="#c4123c"/>',est:'<circle cx="60" cy="60" r="52" fill="#fff"/><circle cx="60" cy="60" r="40" fill="#c4123c"/><circle cx="60" cy="60" r="27" fill="#fff"/><circle cx="60" cy="60" r="14" fill="#c4123c"/><path d="M60 60 108 14M96 10l14 2 2 14" stroke="#ffc93c" stroke-width="7" fill="none" stroke-linecap="round"/>',mus:'<path d="M44 88V26l56-14v62" fill="none" stroke="#ffc93c" stroke-width="10" stroke-linejoin="round"/><ellipse cx="32" cy="90" rx="18" ry="14" fill="#c4123c"/><ellipse cx="88" cy="76" rx="18" ry="14" fill="#c4123c"/>',who:'<circle cx="38" cy="44" r="20" fill="#ffd9b8"/><path d="M8 106q0-36 30-36t30 36z" fill="#1f7bd0"/><circle cx="82" cy="44" r="20" fill="#e8b086"/><path d="M52 106q0-36 30-36t30 36z" fill="#c4123c"/><text x="60" y="34" text-anchor="middle" font-size="52" font-weight="700" fill="#ffc93c" font-family="Fredoka,sans-serif">?</text>',dare:'<path d="M60 6c6 22 36 34 36 66a36 36 0 0 1-72 0c0-16 10-24 14-36 8 6 10 12 10 18C58 44 62 26 60 6Z" fill="#ff7a2a"/><path d="M60 58c4 12 18 18 18 32a18 18 0 0 1-36 0c0-14 14-18 18-32Z" fill="#ffd23f"/>',tap:'<path d="M8 100h80q20 0 20-20" fill="none" stroke="#a9651f" stroke-width="8" stroke-linecap="round"/><path d="M22 100V74M76 100V74" stroke="#a9651f" stroke-width="7"/><path d="M12 70h84" stroke="#c4123c" stroke-width="12" stroke-linecap="round"/><path d="M34 62q0-24 18-24t20 24z" fill="#1f7bd0"/><circle cx="54" cy="26" r="13" fill="#ffd9b8"/><path d="M41 22q13-24 26 0z" fill="#ffc93c"/>',fin:'<path d="M30 12h60v26a30 30 0 0 1-60 0z" fill="#ffc93c"/><path d="M30 20H12c0 22 12 28 22 28M90 20h18c0 22-12 28-22 28" fill="none" stroke="#e2a21f" stroke-width="8"/><path d="M54 66h12v20h16v18H38V86h16z" fill="#e2a21f"/>'};
+const sled='<svg id="sl" viewBox="0 0 70 54"><path d="M4 48h52q10 0 10-10" fill="none" stroke="#7d401a" stroke-width="5" stroke-linecap="round"/><path d="M12 48V34M46 48V34" stroke="#7d401a" stroke-width="4"/><path d="M6 32h50" stroke="#c4123c" stroke-width="7" stroke-linecap="round"/><circle cx="34" cy="12" r="8" fill="#ffd9b8"/><path d="M26 10q8-14 16 0z" fill="#c4123c"/><path d="M26 30q0-10 8-10t9 10z" fill="#1f7bd0"/></svg>';
+const spkBtn=()=>`<button class="dim" data-a="spk">${L(S.spk==me?'Dieses Gerät spielt die Musik':'Musik auf diesem Gerät abspielen')}</button>`;
 const V={
-lobby:()=>`<div class="two"><div class="stack"><h1>Hüttenquiz</h1><div class="invite"><div class="qr">${qr()}</div><div class="stack"><p>Mit der Handykamera scannen oder Code eingeben:</p><div class="big">${code}</div><button data-a="share">Link verschicken</button></div></div></div><div class="stack"><h2>${S.P.length} von 12 dabei</h2><div class="join">${S.P.map(p=>`<div>${face(p)}<span>${esc(p.n)}${p.id==me?' (du)':''}<small>${LV[p.l]}</small></span>${S.own==me&&p.id!=me?`<button class="dim" data-a="kick" data-w="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</div>`).join('')}</div>
-${S.own==me||!S.P.some(p=>p.id==S.own)?`<div class="seg">${Object.entries(LEN).map(([k,v])=>`<button data-a="goal" data-i="${k}" aria-pressed="${S.goal==k}">${v}</button>`).join('')}</div><div class="seg">${[20,30,45].map(k=>`<button data-a="sec" data-i="${k}" aria-pressed="${S.sec==k}">${k} Sek.</button>`).join('')}</div><button class="go" data-a="start" ${S.P.length<2?'disabled style="opacity:.5"':''}>${S.P.length<2?'Warte auf Mitspieler …':'Spiel starten'}</button>`:`<p>${esc(find(S.own).n)} startet das Spiel, sobald alle da sind.</p>`}</div></div>`,
-turn:()=>{const p=cur(),f=p.pos>=S.goal,my=p.id==me;return head()+`<div class="two">${board()}<div class="stack">${who(p,my?'Du bist dran!':esc(p.n)+' ist dran',f?(my?'Eine richtige Antwort gewinnt!':'Achtung, das ist die Finalfrage!'):`Noch ${S.goal-p.pos} Felder bis zur Hütte`)}<div class="cats">${CATS.map(c=>`<div class="cat" style="background:${c.c}">${c.n}</div>`).join('')}</div>${my?`<button class="go" data-a="spin">${f?'Finalfrage drehen':'Kategorie drehen'}</button>`:''}${rank()}</div></div>`},
-spin:()=>V.turn().replace(/<button class="go".*?<\/button>/,''),
-ask:()=>{const p=cur(),my=p.id==me;return head()+time()+card()+opts()+(my?(S.a[me]?`<h2>Daneben! Jetzt dürfen die anderen klauen.</h2>`:`<div class="half"><button class="dim" data-a="fifty" ${p.f&&!S.q.out.length?'':'disabled style="opacity:.45"'}>50:50-Joker</button><button class="dim" data-a="swap" ${p.s?'':'disabled style="opacity:.45"'}>Andere Frage</button></div>`):who(p,S.miss?esc(p.n)+' liegt daneben!':(S.fin?'Finalfrage für ':'Frage für ')+esc(p.n),S.miss?'Schnell noch tippen und den Punkt klauen!':'Tippe heimlich mit: Bei einer falschen Antwort klaut der Schnellste 1 Feld.'))+'<p id="cnt"></p>'},
-res:()=>head()+card()+opts(1)+`<h2>${esc(S.msg)}</h2>`+nxt()+rank(),
-all:()=>head()+time()+card('Alle zusammen: '+CATS[S.q.ci].n)+opts()+`<h2>Alle antworten!</h2><p>Richtig gibt 1 Feld, der Schnellste bekommt 2.</p><p id="cnt"></p>`,
-ares:()=>head()+card('Alle zusammen')+opts(1)+`<h2>${esc(S.msg)}</h2>`+nxt()+rank(),
-est:()=>{const m=S.a[me]||mine.qn==S.qn;return head()+time()+`<div class="card"><span class="tag" style="background:var(--red)">Schätzfrage für alle</span><h2>${esc(EST[S.e][0])}</h2></div>`+(find(me)?(m?`<h2>Dein Tipp ist drin: ${(S.a[me]?.v??mine.v).toLocaleString('de-DE',{useGrouping:EST[S.e][2]!=''})}</h2>`:`<form id="ef" class="stack"><input id="ei" inputmode="numeric" autocomplete="off" placeholder="Deine Zahl${EST[S.e][2]?' in '+EST[S.e][2]:''}" value="${esc(draft)}" aria-label="Deine Schätzung"><button class="go">Tipp abgeben</button></form>`):'')+'<p id="cnt"></p>'},
-eres:()=>{const[a,b,c]=EST[S.e],f=x=>c?(+x).toLocaleString('de-DE'):x;return head()+`<div class="card"><p>${esc(a)}</p><div class="big">${f(b)}</div><p>${c}</p></div><h2>${esc(S.msg)}</h2><div class="tips">${S.P.filter(p=>S.a[p.id]).sort((x,y)=>Math.abs(S.a[x.id].v-b)-Math.abs(S.a[y.id].v-b)).map(p=>`<div>${face(p)}<span>${nm(p)}</span><b>${f(+S.a[p.id].v)}</b></div>`).join('')}</div>`+nxt()},
-win:()=>{const w=find(S.w)||S.P[0];return`${Array.from({length:28},(_,i)=>`<i class="fl" style="left:${R(100)}%;background:${COL[i%12]};animation-delay:-${(i*.13).toFixed(2)}s"></i>`).join('')}<div class="two">${board()}<div class="stack"><h1>${w.id==me?'Du hast gewonnen!':esc(w.n)+' gewinnt!'}</h1><p>Die Hütte ist erobert.</p>${[w,...S.P.filter(p=>p!=w).sort((a,b)=>b.pos-a.pos)].map(p=>`<div class="who"><svg style="width:36px;height:42px" viewBox="-17 -22 34 41">${fig(p.c,'')}</svg><span class="f" style="font-size:20px">${nm(p)}: Feld ${p.pos}, ${p.ok} von ${p.all} richtig</span></div>`).join('')}${find(me)?'<button class="go" data-a="lobby">Neue Runde</button>':''}</div></div>`}};
+lobby:()=>{const own=S.own==me||!S.P.some(p=>p.id==S.own);return`<div class="top"><h1 style="font-size:clamp(30px,8.5vw,64px)">${L('Hüttenquiz')}</h1>${langs()}</div><div class="glass push"><div class="invite"><div class="qr">${qr()}</div><div class="stack"><p>${L('Mit der Handykamera scannen oder Code eingeben:')}</p><div class="big">${code}</div><button data-a="share">${L('Link verschicken')}</button></div></div><h2>${L('{0} von 12 dabei',S.P.length)}</h2><div class="join">${S.P.map(p=>`<div>${face(p)}<span>${esc(p.n)}${p.id==me?` (${L('du')})`:''}<small>${L(LV[p.l])}</small></span>${S.own==me&&p.id!=me?`<button class="dim" data-a="kick" data-w="${esc(p.id)}" aria-label="${esc(L('{0} entfernen',p.n))}">×</button>`:''}</div>`).join('')}</div>
+${own?`<button class="go" data-a="start" ${S.P.length<2?'disabled style="opacity:.6"':''}>${L(S.P.length<2?'Warte auf Mitspieler …':'Spiel starten')}</button>${lb(L('Spieldauer'),`<div class="seg">${[30,60,90,120].map(k=>`<button data-a="dur" data-i="${k}" aria-pressed="${S.dur==k}">${k<60?L('{0} Min.',k):L('{0} Std.',(k/60).toLocaleString('de-DE'))}</button>`).join('')}</div>`)}${lb(L('Bedenkzeit'),`<div class="seg">${[20,30,45].map(k=>`<button data-a="sec" data-i="${k}" aria-pressed="${S.sec==k}">${L('{0} Sek.',k)}</button>`).join('')}</div>`)}${spkBtn()}${lb(L('Kategorien'),`<div class="tog">${CATS.map((c,i)=>`<button data-a="cat" data-i="${i}" style="--c:${c.c}" aria-pressed="${S.cs.includes(i)}">${catn(i)}</button>`).join('')}</div>`)}${lb(L('Minispiele'),`<div class="tog">${Object.entries(MG).filter(x=>x[0]!='fin').map(([k,v])=>`<button data-a="mg" data-w="${k}" aria-pressed="${S.ms.includes(k)}">${L(v[0])}</button>`).join('')}</div>`)}`:`<p>${L('{0} startet das Spiel, sobald alle da sind.',esc(find(S.own).n))}</p>${spkBtn()}`}</div>`},
+turn:()=>{const p=cur(),f=p.pos>=S.goal,my=p.id==me,min=Math.max(1,Math.ceil(S.dur-S.el/60));return head()+board()+`<div class="glass push">${who(p,my?L('Du bist dran!'):L('{0} ist dran',esc(p.n)),f?L(my?'Eine richtige Antwort bringt den Pokal!':'Achtung, jetzt geht es um den Pokal!'):L('Noch {0} Felder bis zur Hütte',S.goal-p.pos))}${my?`<button class="go" data-a="spin">${L(f?'Um den Pokal drehen':'Am Rad drehen')}</button>`:''}${strip()}<p style="font-size:14px;text-align:center">${S.fr>=0?L('Finalrunde: Alles zählt doppelt!'):L('Noch {0} Min. Spielzeit',min)}</p></div>`},
+spin:()=>head()+wheel()+`<div class="land f" id="land">${catn(S.cat)}</div>`,
+intro:()=>head()+`<div class="intro"><svg viewBox="0 0 120 120">${IC[S.mg]}</svg><h1 style="font-size:clamp(34px,9.5vw,68px)">${L(MG[S.mg][0])}</h1><p>${S.mg=='act'||S.mg=='dare'?`${S.act==me?L('Du bist an der Reihe!'):L('{0} ist an der Reihe!',esc(find(S.act)?.n||''))} `:''}${L(MG[S.mg][1])}</p></div>`,
+ask:()=>{const p=cur(),my=p.id==me;return head()+time()+`<div class="stack wide">${card()}${opts()}${my?(S.a[me]?`<h2>${L('Daneben! Jetzt dürfen die anderen klauen.')}</h2>`:`<div class="half"><button class="dim" data-a="fifty" ${p.f&&!S.q.out.length?'':'disabled style="opacity:.4"'}>${L('50:50-Joker')}</button><button class="dim" data-a="swap" ${p.s?'':'disabled style="opacity:.4"'}>${L('Andere Frage')}</button></div>`):who(p,S.miss?L('{0} liegt daneben!',esc(p.n)):L(S.fin?'Pokalfrage für {0}':'Frage für {0}',esc(p.n)),L(S.miss?'Schnell tippen und den Punkt klauen!':'Tippe heimlich mit. Ist die Antwort falsch, klaut der Schnellste 1 Feld.'))}<p id="cnt"></p></div>`},
+res:()=>head()+`<div class="stack wide">${card(1)}${opts(1)}<h2>${esc(M(S.msg))}</h2>${S.gift?`<div class="glass f" style="font-size:20px">${esc(M(S.gift))}</div>`:''}${got()}${nxt()}</div>`,
+all:()=>{const p=find(S.act),h=head()+time();
+if(S.mg=='act'&&S.act==me)return h+`<div class="stack wide"><div class="card"><span class="tag" style="background:#c4123c">${L('Nur für dich: Mach das vor!')}</span><div class="big" style="font-size:clamp(34px,9vw,72px)">${esc(Ot(S.q,S.q.r))}</div><p>${L('Nicht reden und keine Geräusche! Errät es jemand, bekommst du 2 Felder.')}</p></div><p id="cnt"></p></div>`;
+if(S.mg=='dare')return h+`<div class="stack wide"><div class="card"><span class="tag" style="background:#c4123c">${S.act==me?L('Deine Aufgabe'):L('Aufgabe für {0}',esc(p?.n||''))}</span><h2>${esc(DARE[S.q.i][+ru()])}</h2></div>${S.act==me?`<h2>${L('Leg los! Die anderen stimmen danach ab.')}</h2>`:`<h2>${L('Hat {0} es geschafft?',esc(p?.n||''))}</h2>${opts()}`}<p id="cnt"></p></div>`;
+if(S.mg=='tap')return h+`<div class="stack wide" style="gap:22px"><div class="track">${sled}</div><div class="big" id="tn" style="text-align:center">${tp.qn==S.qn?tp.n:0}</div><button class="tap f" id="tb" ${find(me)?'':'disabled'}>${L('TIPP!')}</button></div>`;
+return h+`<div class="stack wide">${card()}${S.q.img?`<h2>${esc(Qt(S.q))}</h2>`:''}${opts()}<p id="cnt"></p></div>`},
+ares:()=>{const q=S.q,b=S.mg=='who'?`${card(1)}<div class="star">${q.top.slice(0,3).map(i=>find(i)?face(find(i)):'').join('')}</div>${opts(1)}`:S.mg=='dare'?`<div class="card"><span class="tag" style="background:#c4123c">${L('Mutprobe')}</span><h2>${esc(DARE[q.i][+ru()])}</h2><p>${L('Geschafft!')} ${q.y} · ${L('Naja …')} ${q.nn}</p></div>`:S.mg=='tap'?`<div class="card"><span class="tag" style="background:#c4123c">${L('Schlittenrennen')}</span>${S.P.filter(p=>S.a[p.id]).sort((x,y)=>S.a[y.id].v-S.a[x.id].v).map((p,i)=>`<div style="display:flex;gap:10px;align-items:center;font-size:19px"><b>${i+1}.</b><span style="flex:1">${nm(p)}</span><b>${S.a[p.id].v}</b></div>`).join('')}</div>`:card(1)+opts(1);return head()+`<div class="stack wide">${b}<h2>${esc(M(S.msg))}</h2>${got()}${nxt()}</div>`},
+est:()=>{const m=S.a[me]||mine.qn==S.qn,u=ru()?REST[S.e][1]:EST[S.e][2];return head()+time()+`<div class="stack wide"><div class="card"><span class="tag" style="background:#c4123c">${L('Schätzfrage')}</span><h2>${esc(ru()?REST[S.e][0]:EST[S.e][0])}</h2></div>`+(find(me)?(m?`<h2>${L('Dein Tipp ist drin: {0}',(S.a[me]?.v??mine.v).toLocaleString('de-DE',{useGrouping:EST[S.e][2]!=''}))}</h2>`:`<form id="ef" class="stack"><input id="ei" style="height:64px;font-size:26px" inputmode="numeric" autocomplete="off" placeholder="${u?L('Deine Zahl in {0}',u):L('Deine Zahl')}" value="${esc(draft)}" aria-label="${L('Deine Zahl')}"><button class="go">${L('Tipp abgeben')}</button></form>`):'')+'<p id="cnt"></p></div>'},
+eres:()=>{const[a,b,c]=EST[S.e],f=x=>c?(+x).toLocaleString('de-DE'):x;return head()+`<div class="stack wide"><div class="card"><span class="tag" style="background:#c4123c">${L('Auflösung')}</span><p>${esc(ru()?REST[S.e][0]:a)}</p><div class="big">${f(b)}</div><p>${ru()?REST[S.e][1]:c}</p></div><h2>${esc(M(S.msg))}</h2><div class="got">${S.P.filter(p=>S.a[p.id]).sort((x,y)=>Math.abs(S.a[x.id].v-b)-Math.abs(S.a[y.id].v-b)).map(p=>`<div>${face(p)}${nm(p)}: ${f(+S.a[p.id].v)}${S.g[p.id]?' <b>+2</b>':''}</div>`).join('')}</div>${nxt()}</div>`},
+win:()=>{const w=find(S.w)||S.P[0];return`${Array.from({length:32},(_,i)=>`<i class="fl" style="left:${R(100)}%;background:${COL[i%12]};animation-delay:-${(i*.13).toFixed(2)}s"></i>`).join('')}<h1>${w.id==me?L('Du hast gewonnen!'):L('{0} gewinnt!',esc(w.n))}</h1>${board()}<div class="glass push"><p>${L('Die Hütte ist erobert. So ging es aus:')}</p>${[w,...S.P.filter(p=>p!=w).sort((a,b)=>sc0(b)-sc0(a))].map(p=>`<div class="who"><svg style="width:30px;height:35px" viewBox="-17 -22 34 41">${fig(p.c,'')}</svg><span>${nm(p)}: ${cups(p)}${L('Feld {0}',p.pos)}, ${L('{0} von {1} richtig',p.ok,p.all)}</span></div>`).join('')}${find(me)?`<button class="go" data-a="lobby">${L('Neue Runde')}</button>`:''}</div>`}};
+const g3=()=>{const G=window.G3;if(!G)return;if(!S||(!joined&&!tv)){G.set([],30,CATS.map(c=>c.c));G.show(true);return}
+ const sc=['lobby','turn','win'].includes(S.ph);document.body.classList.toggle('quiz',!sc);if(!sc)return setTimeout(()=>{if(document.body.classList.contains('quiz'))G.show(false)},500);G.set(S.P.map(p=>({id:p.id,n:p.id==me?L('Du'):p.n,c:COL[p.c],pos:p.pos,me:p.id==me})),S.goal,CATS.map(c=>c.c),S.ph=='turn'?cur().id:null,S.ph=='win'?S.w:null);G.show(true)};
+addEventListener('g3',g3);
 function paint(){if(!S)return;if(!joined&&!tv)return door();
- const s=JSON.stringify([S.ph,S.qn,S.miss,S.goal,S.sec,S.own,S.on,S.P,!!S.a?.[me],S.q?.out,mine.qn==S.qn,joined]);
- if(s!=sig){const ch=lastPh!=S.ph+S.qn,foc=document.activeElement?.id=='ei';sig=s;app.innerHTML=V[S.ph]();if(foc)$('#ei')?.focus();if(ch){scrollTo(0,0);fx();lastPh=S.ph+S.qn}
-  if($('.board'))setTimeout(()=>{S.P.forEach((p,i)=>{const t=$(`[data-t="${i}"]`);if(t)t.style.transform=place(i,q=>q.pos)});S.P.forEach(p=>shown[p.id]=p.pos)},120)}
- const t=$('#tm');if(t)t.style.width=Math.max(0,S.left/(S.ph=='est'?60:S.sec)*100)+'%';
- const c=$('#cnt');if(c){const n=Object.keys(S.a||{}).length;c.textContent=n+' von '+S.P.length+' haben getippt'}}
+ const s=JSON.stringify([lang,S.ph,S.qn,S.miss,S.dur,S.sec,S.own,S.on,S.P,S.cs,S.ms,S.spk,S.pz,!!S.a?.[me],S.q?.out,S.mg,S.ph=='intro'||S.q?.img,mine.qn==S.qn,joined]);
+ if(s!=sig){const ch=lastPh!=S.ph+S.qn,foc=document.activeElement?.id=='ei',old=$('#ph'),keepImg=old&&!ch&&S.q?.img;sig=s;
+  if(ch&&S.mg=='tap'&&S.ph=='all')tp={qn:S.qn,n:0};
+  if(!(S.ph=='spin'&&!ch&&$('.wheel'))&&!(S.mg=='tap'&&S.ph=='all'&&!ch&&$('#tb')))app.innerHTML=V[S.ph]()+(S.pz?`<div class="pz"><h1>${L('Pause')}</h1><p>${L('Holt euch Plätzchen. Einer drückt auf Weiter, wenn alle wieder da sind.')}</p>${find(me)?`<button class="go" data-a="pause">${L('Weiter')}</button>`:''}</div>`:'');
+  if(keepImg&&$('#ph'))$('#ph').replaceWith(old);if(foc)$('#ei')?.focus();if(ch){scrollTo(0,0);fx();lastPh=S.ph+S.qn}
+  const tb=$('#tb');if(tb&&!tb.onpointerdown)tb.onpointerdown=e=>{e.preventDefault();if(!tb.disabled)A.tapp()};
+  if($('#ph'))$('#ph').onerror=e=>{const i=e.target;if(i.src!=i.dataset.f)i.src=i.dataset.f};
+  if(!window.G3&&$('.board'))setTimeout(()=>{S.P.forEach((p,i)=>{const t=$(`[data-t="${i}"]`);if(t)t.style.transform=place(i,q=>q.pos)});S.P.forEach(p=>shown[p.id]=p.pos)},120);
+  g3()}
+ if(S.ph=='intro'&&S.q?.img&&g3.im!=S.q.img){g3.im=S.q.img;new Image().src=S.q.img}
+ if(S.mg=='tap'&&S.ph=='all'&&S.left<=2&&tp.qn==S.qn&&!tp.s&&find(me)){tp.s=1;const b=$('#tb');if(b){b.disabled=true;b.textContent=L('Fertig!')}send('ans',{v:Math.min(250,tp.n)})}
+ const mx=S.ph=='est'?50:{act:60,tap:13,dare:75}[S.ph=='all'&&S.mg]||S.sec,t=$('#tm');if(t){t.style.width=Math.max(0,S.left/mx*100)+'%';t.parentNode.classList.toggle('low',S.left<6);if(S.left<6&&S.left>0&&!S.pz&&t.dataset.l!=S.left&&!S.q?.snd){t.dataset.l=S.left;tone(880)}}
+ const im=$('#ph');if(im&&S.ph=='all'){const u=Math.min(1,(1-(S.left-1)/mx)*1.3);S.q.z?im.style.filter=`blur(${(34*Math.pow(1-u,1.5)).toFixed(1)}px)`:im.style.transform=`scale(${(1+6*Math.pow(1-u,1.6)).toFixed(2)})`}
+ const c=$('#cnt');if(c){const n=Object.keys(S.a||{}).length;c.textContent=L('{0} von {1} haben getippt',n,S.P.length-((S.mg=='act'||S.mg=='dare')&&S.ph=='all'?1:0))}}
 function fx(){clearTimeout(spinT);if(S.ph=='turn'&&cur().id==me){tone(523,784);try{navigator.vibrate?.(120)}catch(e){}}
- if(S.ph=='spin'){let k=0;const n=12+S.cat,st=()=>{document.querySelectorAll('.cat').forEach((c,j)=>c.classList.toggle('on',j==k%6));if(cur().id==me||tv)tone(500+k%6*40);if(k++<n)spinT=setTimeout(st,50+k*k*.55)};st()}
- if(/res$/.test(S.ph))S.g?.[me]||(tv&&Object.keys(S.g).length)?tone(523,659,784,1047):tone(220,165);
+ const snd=S.q?.snd&&S.mg=='mus';if(snd&&S.ph=='all'&&S.spk==me){au.src=S.q.snd;au.currentTime=0;au.play().catch(()=>$('.disc')?.classList.remove('on'));stopAt(15)}else if(snd&&S.ph=='ares'){clearTimeout(stp);if(S.spk==me)au.play().catch(()=>{})}else if(!au.paused&&unl)au.pause();
+ if(S.ph=='spin'){const g=$('#rot'),i=S.cs.indexOf(S.cat),a=360/S.cs.length;g.style.transform='rotate(0deg)';g.getBoundingClientRect();requestAnimationFrame(()=>g.style.transform=`rotate(${2160-(i+.5)*a}deg)`);let k=0;const st=()=>{if(k++<26){if(cur().id==me||tv)tone(420+k%2*60);spinT=setTimeout(st,40+k*k*.42)}else{$('#land')?.classList.add('on');if(cur().id==me||tv)tone(659,880)}};st()}
+ if(S.ph=='intro')tone(392,523,659,784);
+ if(/res$/.test(S.ph)&&!snd)S.g?.[me]||(tv&&Object.keys(S.g).length)?tone(523,659,784,1047):tone(220,165);
  if(S.ph=='win')tone(523,659,784,1047,1319)}
-function door(){const c=(location.hash.slice(1)||'').toUpperCase();sig='';app.innerHTML=`<div class="two"><div class="stack"><h1>Hüttenquiz</h1>${boardArt()}</div><div class="stack"><p>Jeder spielt auf seinem eigenen Handy. Eine Person startet das Spiel, alle anderen kommen per QR-Code oder Code dazu.</p>
-<label>Dein Name<input id="nm" maxlength="14" autocomplete="off" value="${esc(ls('name')||'')}" placeholder="Zum Beispiel Oma"></label><label>Fragen für<select id="lv">${Object.entries(LV).map(([k,v])=>`<option value="${k}" ${k==(ls('lvl')||'e')?'selected':''}>${v}</option>`).join('')}</select></label>
-<label>Spielcode<input id="cd" maxlength="6" autocapitalize="characters" autocomplete="off" value="${esc(c)}" placeholder="6 Zeichen"></label>${err?`<h2>${err}</h2>`:''}
-<button class="go" data-a="enter">Mitspielen</button><div class="half"><button class="dim" data-a="create">Neues Spiel</button><button class="dim" data-a="watch">Als Fernseher</button></div></div></div>`}
+function door(){const c=(location.hash.slice(1)||'').toUpperCase();sig='';document.body.classList.remove('quiz');app.innerHTML=`<div class="top"><h1 style="font-size:clamp(30px,8.5vw,64px)">${L('Hüttenquiz')}</h1>${langs()}</div>${window.G3?'':boardArt()}<div class="glass push"><div class="half"><label>${L('Dein Name')}<input id="nm" maxlength="14" autocomplete="off" value="${esc(ls('name')||'')}" placeholder="${L('z. B. Oma')}"></label><label>${L('Fragen für')}<select id="lv">${Object.entries(LV).map(([k,v])=>`<option value="${k}" ${k==(ls('lvl')||'e')?'selected':''}>${L(v)}</option>`).join('')}</select></label></div>
+${err?`<h2>${err}</h2>`:''}${c?'':`<button class="go" data-a="create">${L('Neues Spiel')}</button>`}<div class="half" style="align-items:end"><label>${L('Spielcode')}<input id="cd" maxlength="6" autocapitalize="characters" autocomplete="off" value="${esc(c)}" placeholder="${L('6 Zeichen')}"></label><button data-a="enter" style="min-height:50px;${c?'background:linear-gradient(#ffe07a,#ffbd1f)':''}">${L('Mitspielen')}</button></div><div class="half">${c?`<button class="dim" data-a="create">${L('Neues Spiel')}</button>`:`<span style="font-size:14px;align-self:center">${L('Fernseher als großes Spielbrett nutzen:')}</span>`}<button class="dim" data-a="watch">${L('Als Fernseher')}</button></div></div>`;g3()}
 const keep=()=>{const n=$('#nm').value.trim();ls('lvl',$('#lv').value);if(n)ls('name',n);return n};
-const busy=t=>{app.innerHTML=`<h1>Hüttenquiz</h1><h2>${t}</h2>`};
+const busy=t=>{document.body.classList.remove('quiz');app.innerHTML=`<h1>Hüttenquiz</h1><h2>${t}</h2>`};
 const fail=t=>{err=t;joined=tv=false;door();err=''};
-const enter=async asTv=>{const c=$('#cd').value.trim().toUpperCase();if(!asTv&&!keep())return fail('Bitte gib deinen Namen ein.');if(c.length!=6)return fail('Bitte gib den 6-stelligen Code ein.');
+const enter=async asTv=>{unlock();const c=$('#cd').value.trim().toUpperCase();if(!asTv&&!keep())return fail(L('Bitte gib deinen Namen ein.'));if(c.length!=6)return fail(L('Bitte gib den 6-stelligen Code ein.'));
  wake();if(c==code&&S){tv=asTv;joined=!asTv;hello();sig='';return paint()}
- S=null;host=false;tv=asTv;joined=!asTv;busy('Verbinde …');await connect(c);setTimeout(()=>{if(!S&&code==c){cl.forEach(x=>x.end(true));cl=[];fail('Kein Spiel mit diesem Code gefunden.')}},12000)};
+ S=null;host=false;tv=asTv;joined=!asTv;busy(L('Verbinde …'));await connect(c);setTimeout(()=>{if(!S&&code==c){cl.forEach(x=>x.end(true));cl=[];fail(L('Kein Spiel mit diesem Code gefunden.'))}},12000)};
 const A={enter(){enter(false)},watch(){enter(true)},
-async create(){if(!keep())return fail('Bitte gib deinen Namen ein.');wake();busy('Spiel wird angelegt …');tone(523);await connect(rid(6));joined=true;host=true;S={ep:1,rev:0,host:me,own:me,ph:'lobby',P:[],goal:14,sec:30,t:-1,qn:0,left:0,used:[],es:[],a:{},ev:0,cnt:0,on:[]};hello()},
-goal(i){send('cfg',{goal:i})},sec(i){send('cfg',{sec:i})},start(){send('start')},kick(i,b){send('kick',{who:b.dataset.w})},
-async share(i,b){try{if(navigator.share)await navigator.share({title:'Hüttenquiz',text:'Spiel mit! Code '+code,url:link()});else{await navigator.clipboard.writeText(link());b.textContent='Link kopiert'}}catch(e){}},
+async create(){unlock();if(!keep())return fail(L('Bitte gib deinen Namen ein.'));wake();busy(L('Spiel wird angelegt …'));tone(523);await connect(rid(6));joined=true;host=true;S={ep:1,rev:0,host:me,own:me,ph:'lobby',P:[],goal:30,sec:45,dur:60,el:0,fr:-1,pz:0,spk:me,cs:CATS.map((_,i)=>i),ms:Object.keys(MG).filter(k=>k!='fin'),bag:[],ub:{},ai:0,t:-1,qn:0,left:0,used:[],es:[],a:{},ev:0,cnt:0,on:[]};hello()},
+dur(i){send('cfg',{dur:i})},sec(i){send('cfg',{sec:i})},cat(i){send('cfg',{cat:i})},mg(i,b){send('cfg',{mg:b.dataset.w})},srt(i){const o=S.q.o[i];if(so.qn!=S.qn)so={qn:S.qn,l:[]};if(so.l.includes(o))so.l=so.l.filter(x=>x!=o);else so.l.push(o);tone(500+so.l.length*70);if(so.l.length==4){const v=so.l.join('|');mine={qn:S.qn,v,t:S.q.t};send('ans',{v})}sig='';paint()},start(){send('start')},kick(i,b){send('kick',{who:b.dataset.w})},
+async share(i,b){try{if(navigator.share)await navigator.share({title:'Hüttenquiz',text:L('Spiel mit!')+' '+code,url:link()});else{await navigator.clipboard.writeText(link());b.textContent=L('Link kopiert')}}catch(e){}},
 spin(i,b){b.disabled=true;send('spin')},ans(i){const v=S.q.o[i];mine={qn:S.qn,v,t:S.q.t};tone(660);send('ans',{v});paint()},fifty(){send('fifty')},swap(){send('swap')},next(i,b){b.disabled=true;send('next')},lobby(){ov.innerHTML='';send('lobby')},
-mute(i,b){mute=!mute;b.textContent=mute?'Ton an':'Ton aus'},
-menu(){ov.innerHTML=`<div class="over"><div class="stack" role="dialog" aria-label="Menü"><h2>So geht’s</h2><p>Bist du dran, drehst du eine Kategorie. Richtig heißt 2 Felder vor. Alle anderen tippen heimlich mit: Liegst du daneben, klaut der schnellste Richtige 1 Feld. Zwischendurch gibt es Fragen und Schätzfragen für alle. An der Hütte entscheidet die Finalfrage. Jeder hat beide Joker einmal.</p><h2>Code ${code}</h2><p>Nachzügler können jederzeit einsteigen. Verbindung: ${BROKERS.map((u,i)=>u.replace(/.*@|wss:..|:.*/g,'').split('.').slice(-3).join('.').split(':')[0]+(cl[i]?.connected?' ok':' –')).join(', ')}</p><button data-a="share">Link verschicken</button><button class="go" data-a="close">Weiterspielen</button>${find(me)?'<button class="dim" data-a="lobby">Spiel für alle beenden</button>':''}</div></div>`},close(){ov.innerHTML=''}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(+b.dataset.i,b)});
+mute(i,b){mute=!mute;au.muted=mute;b.textContent=L(mute?'Ton an':'Ton aus')},
+menu(){ov.innerHTML=`<div class="over"><div class="stack" role="dialog" aria-label="Menü">${langs()}<h2>${L('So geht’s')}</h2><p>${L('Bist du dran, drehst du am Rad. Richtig heißt 2 Felder vor. Alle anderen tippen heimlich mit: Liegst du daneben, klaut der schnellste Richtige 1 Feld. Nach jedem zweiten Zug spielen alle zusammen ein Minispiel. Auf den Geschenkfeldern (5, 10, 15 …) wartet eine Überraschung. An der Hütte gewinnst du mit einer richtigen Antwort einen Pokal und startest von vorn. Am Ende der Spielzeit gewinnt, wer die meisten Pokale und Felder hat.')}</p>${joined||tv?`${find(me)?`<button class="go" data-a="pause">${L('Pause machen')}</button>`:''}<button data-a="spk">${L(S.spk==me?'Dieses Gerät spielt die Musik':'Musik auf diesem Gerät abspielen')}</button><h2>${L('Code')} ${code}</h2><p>${L('Nachzügler können jederzeit einsteigen.')} ${L('Verbindung')}: ${BROKERS.map((u,i)=>u.replace(/.*@|wss:..|:.*/g,'').split('.').slice(-2)[0]+(cl[i]?.connected?' ok':' –')).join(', ')}</p><button data-a="share">${L('Link verschicken')}</button>`:''}<button class="dim" data-a="close">${L('Weiterspielen')}</button>${find(me)?`<button class="dim" data-a="lobby">${L('Spiel für alle beenden')}</button>`:''}</div></div>`},
+lang(i,b){lang=b.dataset.w;ls('lang',lang);document.documentElement.lang=lang;sig='';if(ov.innerHTML)A.menu();if(S&&(joined||tv))paint();else{if($('#nm'))keep();const c=$('#cd')?.value;door();if(c)$('#cd').value=c}},
+pause(){ov.innerHTML='';send('pause')},spk(){unlock();send('spk');ov.innerHTML='';if(S)S.spk=me;sig='';paint()},
+play(){unlock();if(S.q?.snd){au.src=S.q.snd;au.play().catch(()=>{});stopAt(15)}},
+tapp(i,b){tp.n++;const c=$('#tn');if(c)c.textContent=tp.n;const s=$('#sl');if(s)s.style.left=Math.min(86,tp.n*1.1)+'%'},close(){ov.innerHTML=''}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');unlock();if(b&&!b.disabled)A[b.dataset.a]?.(+b.dataset.i,b)});
 document.addEventListener('input',e=>{if(e.target.id=='ei')draft=e.target.value});
 document.addEventListener('submit',e=>{e.preventDefault();const x=$('#ei').value.replace(/[.\s]/g,'').replace(',','.'),v=x===''?NaN:+x;if(!Number.isFinite(v))return;draft='';mine={qn:S.qn,v};send('est',{v});paint()});
 door();
@@ -419,4 +1492,6 @@ door();
 if(location.hash.length==7&&ls('last')==location.hash.slice(1)&&ls('name'))enter(false);
 setInterval(()=>{if(joined&&S)ls('last',code)},3000);
 }
-</script></body></html>
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="scene.js"></script></body></html>

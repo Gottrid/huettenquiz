@@ -1,0 +1,17 @@
+import os
+d=os.path.dirname(os.path.abspath(__file__));f=lambda n:open(d+'/'+n).read()
+core=f('core.js').replace('/*VIEW*/',f('view.js'))
+open(d+'/index.html','w').write('''<!DOCTYPE html>
+<html lang="de" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hüttenquiz für die Familie</title><meta name="theme-color" content="#1a1440"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap">
+<style>
+'''+f('style.css')+'''</style></head><body><canvas id="gl" aria-hidden="true"></canvas><div id="veil"></div><main id="app"><h1>Hüttenquiz</h1><p>Wird geladen …</p></main><div id="ov"></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+'''+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+'''</script>
+<script>
+'''+core+'''</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="scene.js"></script></body></html>
+''')
