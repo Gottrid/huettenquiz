@@ -158,4 +158,70 @@ n|Miyagi & Andy Panda – Kosandra||872973902
 n|Loboda – Deine Augen|LOBODA – Твои глаза|1972390977
 n|Ivan Dorn – Stytsamen|Иван Дорн – Стыцамэн|1393481682
 n|Klawa Koka – Crush|Клава Кока – Краш|978210452
-n|ANNA ASTI – Durch die Bars|ANNA ASTI – По барам|2396692205`.split('\n').map(l=>l.split('|'));
+n|ANNA ASTI – Durch die Bars|ANNA ASTI – По барам|2396692205
+d|Nena – Leuchtturm||3786035362
+d|Peter Schilling – Die Wüste lebt||937066962
+d|Extrabreit – Flieger, grüß mir die Sonne||1140787
+d|Hubert Kah – Sternenhimmel||65461711
+d|Joachim Witt – Goldener Reiter||759335
+d|Udo Jürgens – Ich war noch niemals in New York||602261
+d|Udo Jürgens – Aber bitte mit Sahne||602247
+d|Howard Carpendale – Ti amo||1217605962
+d|Costa Cordalis – Anita||13241391
+d|Nicole – Ein bisschen Frieden||15540499
+d|Dschinghis Khan – Moskau||470543912
+d|Vicky Leandros – Theo, wir fahr’n nach Lodz||103472382
+d|Falco – Der Kommissar||122363984
+d|Herbert Grönemeyer – Mensch||3159895
+d|LEA – Leiser||589119122
+d|Helene Fischer – Herzbeben||376483341
+d|Tokio Hotel – Durch den Monsun||7718640
+d|Lou Bega – Mambo No. 5||434625962
+d|Sportfreunde Stiller – Ein Kompliment||1791078487
+e|Boney M. – Daddy Cool||364951
+e|ABBA – Mamma Mia||884030
+e|ABBA – Waterloo||884046
+e|Madonna – Like a Prayer||664507
+e|Michael Jackson – Beat It||4763165
+e|Rick Astley – Never Gonna Give You Up||3786363472
+e|Culture Beat – Mr. Vain||17347911
+e|Snap! – Rhythm Is a Dancer||3785942552
+e|Scatman John – Scatman||99360002
+e|Vengaboys – We Like to Party||1802244617
+e|Los del Río – Macarena||990761
+e|Scorpions – Wind of Change||927900
+e|Queen – We Are the Champions||4092339021
+e|Bryan Adams – Summer of ’69||88902741
+e|Shakira – Hips Don’t Lie||3389132901
+e|Black Eyed Peas – I Gotta Feeling||7706035
+e|PSY – Gangnam Style||60726278
+e|Ed Sheeran – Perfect||142986206
+e|Billie Eilish – Bad Guy||655095912
+e|Luis Fonsi – Despacito||623698142
+e|Sabrina Carpenter – Espresso||2743578151
+e|Alphaville – Forever Young||698274
+e|Modern Talking – Cheri Cheri Lady||74249000
+e|Bad Boys Blue – You’re a Woman||3717822162
+r|Alla Pugatschowa – Der Maestro|Алла Пугачёва – Маэстро|129869058
+r|Alla Pugatschowa – Altmodische Uhr|Алла Пугачёва – Старинные часы|129869056
+r|Wesjolyje Rebjata – Rosafarbene Rosen|Весёлые ребята – Розовые розы|709151552
+r|Muslim Magomajew – Königin der Schönheit|Муслим Магомаев – Королева красоты|1893811607
+r|Alexander Serow – Du liebst mich|Александр Серов – Ты меня любишь|95307086
+r|Igor Skljar – Komarowo|Игорь Скляр – Комарово|2053972397
+r|Laima Vaikule – Noch ist nicht Abend|Лайма Вайкуле – Ещё не вечер|1201541282
+r|Na-Na – Faina|На-На – Фаина|4198168532
+r|Wladimir Kusmin – Hey, Schönheit|Владимир Кузьмин – Эй, красотка|122170816
+r|Bravo – Der orange Schlips|Браво – Оранжевый галстук|110703080
+r|Kino – Ich will Veränderungen|Кино – Перемен|491201142
+n|Ruki Wwerch – Weine nicht|Руки Вверх – Чужие губы|510901962
+n|Iwanuschki International – Wolken|Иванушки International – Тучи|1617848002
+n|Werka Serdjutschka – Dancing Lasha Tumbai|Верка Сердючка – Dancing Lasha Tumbai|66321038
+n|VIA Gra – Biologie|ВИА Гра – Биология|98168910
+n|Sweri – Alles, was dich betrifft|Звери – Всё, что тебя касается|2599676352
+n|Zivert – Beverly Hills||739241032
+n|Little Big – UNO||900879392
+n|Serebro – Mama Ljuba|SEREBRO – Мама Люба|65751950
+n|Max Korzh – Schlicht|Макс Корж – Стилево|630344092
+n|Dabro – Um Mitternacht|Dabro – Услышит весь район|1682816907
+n|HammAli & Navai – Tanzt wie ein Schmetterling|HammAli & Navai – Пустите меня на танцпол|3566360411
+n|Sergei Lasarew – Du bist die Einzige|Сергей Лазарев – Это всё она|1992857917`.split('\n').map(l=>l.split('|'));
