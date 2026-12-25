@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{font:11px sans-serif;margin:4px;columns:2}p{margin:0 0 2px}</style><body><script src="songs.js"></script><script>
+const J=u=>new Promise((ok,no)=>{const c='cb'+Math.random().toString(36).slice(2),s=document.createElement('script');window[c]=ok;s.onerror=no;setTimeout(no,9000);s.src=u+c;document.head.append(s)});
+(async()=>{let k=0;for(const s of SONG){const p=document.createElement('p');document.body.append(p);let a='D–',b='I–';try{const d=await J('https://api.deezer.com/search?output=jsonp&limit=3&q='+encodeURIComponent(s[3])+'&callback=');const x=d.data?.find(t=>t.preview);a=x?`D${x.id} ${x.artist.name}: ${x.title}`:'D– '+JSON.stringify(d).slice(0,80);
+if(x&&k++%12==0){const au=new Audio(x.preview);await new Promise(r=>{au.onloadedmetadata=()=>{a+=' ['+au.duration.toFixed(0)+'s]';r()};au.onerror=()=>{a+=' [ERR]';r()};setTimeout(r,5000)})}}catch(e){a='D-Fehler'}
+try{const d=await J('https://itunes.apple.com/search?media=music&entity=song&limit=2&country=DE&term='+encodeURIComponent(s[3])+'&callback=');const x=d.results?.find(t=>t.previewUrl);b=x?`I${x.trackId} ${x.artistName}: ${x.trackName}`:'I–'}catch(e){b='I-Fehler'}
+p.textContent=s[3]+' => '+a+' || '+b}document.title='fertig'})()</script>
