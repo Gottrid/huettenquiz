@@ -281,7 +281,7 @@ const COL=['#e6332a','#0b6fb8','#1b7d3f','#f2a900','#7b2fa8','#e0559a','#00959b'
 const LV={k:'Kind',j:'Jugend',e:'Erwachsen'},LEN={8:'Kurz',14:'Mittel',22:'Lang'},ABC='ABCDEFGHJKLMNPRSTUVWXYZ23456789';
 CATS.forEach((c,i)=>['k','e'].forEach(l=>c[l]=c[l].split('\n').map((t,j)=>({id:i+l+j,p:t.split('|')}))));
 const BROKERS=window.TESTBROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const ls=(k,v)=>{try{if(v===undefined)return localStorage['hq_'+k];localStorage['hq_'+k]=v}catch(e){}};
+const PRE='hq'+(new URLSearchParams(location.search).get('p')||'')+'_',ls=(k,v)=>{try{if(v===undefined)return localStorage[PRE+k];localStorage[PRE+k]=v}catch(e){}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>ABC[b%ABC.length]).join('');
 let me=ls('me')||rid(12);ls('me',me);
 const R=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
