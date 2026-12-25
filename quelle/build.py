@@ -19,7 +19,7 @@ open(d+'/index.html','w').write('''<!DOCTYPE html>
 <script>window.addEventListener("error",function(e){var a=document.getElementById("app");if(e.message&&a&&/Wird geladen/.test(a.textContent))a.innerHTML="<h1>Hüttenquiz</h1><p>Dieser Browser hat ein Problem gemeldet. Bitte Seite neu laden. ("+String(e.message).replace(/[<>&]/g,"").slice(0,120)+")</p>"})</script>
 <script>
 // Format: gebündelt für ältere Geräte
-'''+comp('(function(){\n'+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+f('plus.js')+f('plus2.js')+f('hart.js')+core+'\n})();')+'''</script>
+'''+comp('(function(){\n'+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+f('plus.js')+f('plus2.js')+f('film.js')+f('mehr2.js')+f('hart.js')+core+'\n})();')+'''</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-<script type="module" src="scene.js?v='''+B+'''"></script></body></html>
+</body></html>
 ''')
