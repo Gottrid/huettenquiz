@@ -72,4 +72,90 @@ n|HammAli & Navai – Vögelchen|HammAli & Navai – Птичка|2893011671
 n|Mumi Troll – Wladiwostok 2000|Мумий Тролль – Владивосток 2000|16100298
 n|Semfira – Ich suchte|Земфира – Искала|1520555562
 n|Jolka – Provence|Ёлка – Прованс|770836972
-n|Otpetyje Moschenniki – Lieb mich|Отпетые мошенники – Люби меня, люби|2654316252`.split('\n').map(l=>l.split('|'));
+n|Otpetyje Moschenniki – Lieb mich|Отпетые мошенники – Люби меня, люби|2654316252
+d|Nena – Irgendwie, irgendwo, irgendwann||3802719362
+d|Peter Maffay – Über sieben Brücken musst du gehn||566832
+d|Westernhagen – Freiheit||5478718
+d|Andrea Berg – Du hast mich tausendmal belogen||1008665
+d|DJ Ötzi – Anton aus Tirol||13839753
+d|DJ Ötzi – Ein Stern||1174425
+d|Geier Sturzflug – Bruttosozialprodukt||6417948
+d|Trio – Da Da Da||2531310
+d|Die Fantastischen Vier – Die da!?!||4300806
+d|Adel Tawil – Lieder||71688374
+d|Max Giesinger – 80 Millionen||3786242132
+d|Sarah Connor – Wie schön du bist||99550134
+d|Silbermond – Symphonie||15539388
+d|Juli – Perfekte Welle||121926890
+d|Culcha Candela – Hamma!||1543796712
+d|Seeed – Ding||3786243222
+d|Cro – Easy||3786097162
+d|Roland Kaiser – Santa Maria||576394
+d|Jürgen Drews – Ein Bett im Kornfeld||62238193
+d|Peter Fox – Zukunft Pink||1958028657
+d|Rammstein – Engel||630595112
+d|Die Ärzte – Schrei nach Liebe||1006163552
+d|Echt – Du trägst keine Liebe in dir||2305250
+d|Wolfgang Petry – Verlieben, verloren, vergessen, verzeih’n||120358360
+e|Elton John – I’m Still Standing||1171163
+e|Bee Gees – Stayin’ Alive||139138743
+e|Gloria Gaynor – I Will Survive||1421635422
+e|Backstreet Boys – I Want It That Way||13141170
+e|Britney Spears – …Baby One More Time||540175
+e|Spice Girls – Wannabe||3133738
+e|Eiffel 65 – Blue||89629797
+e|Haddaway – What Is Love||3786149242
+e|Aqua – Barbie Girl||1115044
+e|Rihanna – Umbrella||925106
+e|Lady Gaga – Poker Face||734508762
+e|Katy Perry – Roar||71645431
+e|Mark Ronson & Bruno Mars – Uptown Funk||92734438
+e|Imagine Dragons – Believer||528330441
+e|Dua Lipa – Levitating||1124841682
+e|Harry Styles – As It Was||1703487577
+e|Europe – The Final Countdown||858371
+e|Queen – We Will Rock You||4092312801
+e|Cyndi Lauper – Girls Just Want to Have Fun||72194071
+e|Whitney Houston – I Wanna Dance with Somebody||75981528
+e|Chris Rea – Driving Home for Christmas||431825032
+e|Shakin’ Stevens – Merry Christmas Everyone||1132604282
+e|José Feliciano – Feliz Navidad||991049
+e|Modern Talking – You’re My Heart, You’re My Soul||74249041
+r|Alla Pugatschowa – Eisberg|Алла Пугачёва – Айсберг|389318021
+r|Alla Pugatschowa – Ruf mich mit dir|Алла Пугачёва – Позови меня с собой|129740564
+r|Philipp Kirkorow – Mein Häschen|Филипп Киркоров – Зайка моя|131602460
+r|Natascha Koroljowa – Gelbe Tulpen|Наташа Королёва – Жёлтые тюльпаны|2237674967
+r|Car-Man – London, Goodbye|Кар-Мэн – Лондон, гуд бай|78013770
+r|Technologija – Drück auf den Knopf|Технология – Нажми на кнопку|3397865041
+r|Kino – Zigarettenpackung|Кино – Пачка сигарет|491201782
+r|Kino – Achtklässlerin|Кино – Восьмиклассница|491201692
+r|Maschina Wremeni – Kurve|Машина времени – Поворот|416401582
+r|Nautilus Pompilius – Ich will bei dir sein|Наутилус Помпилиус – Я хочу быть с тобой|131245188
+r|Wjatscheslaw Dobrynin – Blauer Nebel|Вячеслав Добрынин – Синий туман|122176792
+r|Igor Nikolajew – Trinken wir auf die Liebe|Игорь Николаев – Выпьем за любовь|95365558
+r|Agatha Christie – Wie im Krieg|Агата Кристи – Как на войне|122179226
+r|Laskowy Mai – Graue Nacht|Ласковый май – Седая ночь|2602359612
+r|Waleri Meladse – Salut, Wera|Валерий Меладзе – Салют, Вера|80319334
+n|Ruki Wwerch – Er küsst dich|Руки Вверх – Он тебя целует|510905062
+n|Hi-Fi – Nicht gegeben|Hi-Fi – Не дано|133291450
+n|Katja Lel – Mein Marmeladiger|Катя Лель – Мой мармеладный|4077363861
+n|Blestjaschtschije – Und ich flog immer|Блестящие – А я всё летала|144474248
+n|VIA Gra – Versuch Nr. 5|ВИА Гра – Попытка №5|129885310
+n|Glukoza – Braut|Глюк’oZa – Невеста|4064090931
+n|Njuscha – Ein Wunder wählen|Нюша – Выбирать чудо|122174562
+n|Vintage – Eva|Винтаж – Ева|96409066
+n|Potap & Nastja – Kein Paar|Потап и Настя – Не пара|2473146381
+n|Wremja i Steklo – Name 505|Время и Стекло – Имя 505|2467360215
+n|MONATIK – Es dreht sich|MONATIK – Кружит|1489753022
+n|Mot – Falle|Мот – Капкан|121129032
+n|Basta – Samsara|Баста – Сансара|4079463421
+n|Quest Pistols – Ich bin müde|Quest Pistols – Я устал|1462781632
+n|Gorod 312 – Ich bleibe|Город 312 – Останусь|1606933042
+n|Schuki – Batterie|Жуки – Батарейка|3454747481
+n|IOWA – Sammeltaxi|IOWA – Маршрутка|102533262
+n|JONY – Komet|JONY – Комета|1390569892
+n|Miyagi & Andy Panda – Kosandra||872973902
+n|Loboda – Deine Augen|LOBODA – Твои глаза|1972390977
+n|Ivan Dorn – Stytsamen|Иван Дорн – Стыцамэн|1393481682
+n|Klawa Koka – Crush|Клава Кока – Краш|978210452
+n|ANNA ASTI – Durch die Bars|ANNA ASTI – По барам|2396692205`.split('\n').map(l=>l.split('|'));

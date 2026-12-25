@@ -13,7 +13,7 @@ let S=null,host=false,code='',key=null,topic='',cl=[],seen={},done=new Set(),las
 const enc=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)))),u=new Uint8Array(12+d.length);u.set(iv);u.set(d,12);return u};
 const dec=async u=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))));
 async function connect(c){code=c;location.hash=c;const T=new TextEncoder(),base=await crypto.subtle.importKey('raw',T.encode(c),'PBKDF2',false,['deriveBits']);
- const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:T.encode('huettenquiz-v3'),iterations:150000},base,384));
+ const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:T.encode('huettenquiz-v4'),iterations:150000},base,384));
  key=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);topic='huettenquiz/'+[...b.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('');
  cl.forEach(x=>x.end(true));cl=BROKERS.map(u=>{const m=mqtt.connect(u,{clientId:'hq'+rid(16),reconnectPeriod:2000,connectTimeout:8000,keepalive:20});
   m.on('connect',()=>{m.subscribe([topic+'/s',topic+'/i'],{qos:0});if(joined)hello();net()});m.on('close',net);m.on('error',()=>{});
@@ -111,8 +111,9 @@ const fail=t=>{err=t;joined=tv=false;door();err=''};
 const enter=async asTv=>{unlock();const c=$('#cd').value.trim().toUpperCase();if(!asTv&&!keep())return fail(L('Bitte gib deinen Namen ein.'));if(c.length!=6)return fail(L('Bitte gib den 6-stelligen Code ein.'));
  wake();if(c==code&&S){tv=asTv;joined=!asTv;hello();sig='';return paint()}
  S=null;host=false;tv=asTv;joined=!asTv;busy(L('Verbinde …'));await connect(c);setTimeout(()=>{if(!S&&code==c){cl.forEach(x=>x.end(true));cl=[];fail(L('Kein Spiel mit diesem Code gefunden.'))}},12000)};
+const old=(k,d)=>{try{return JSON.parse(ls(k))||d}catch(e){return d}};
 const A={enter(){enter(false)},watch(){enter(true)},
-async create(){unlock();if(!keep())return fail(L('Bitte gib deinen Namen ein.'));wake();busy(L('Spiel wird angelegt …'));tone(523);await connect(rid(6));joined=true;host=true;S={ep:1,rev:0,host:me,own:me,ph:'lobby',P:[],goal:30,sec:45,dur:60,el:0,fr:-1,pz:0,spk:me,cs:CATS.map((_,i)=>i),ms:Object.keys(MG).filter(k=>k!='fin'&&(!new URLSearchParams(location.search).get('nur')||k==new URLSearchParams(location.search).get('nur'))),bag:[],ub:{},ai:0,t:-1,qn:0,left:0,used:[],es:[],a:{},ev:0,cnt:0,on:[]};hello()},
+async create(){unlock();if(!keep())return fail(L('Bitte gib deinen Namen ein.'));wake();busy(L('Spiel wird angelegt …'));tone(523);await connect(rid(6));joined=true;host=true;S={ep:1,rev:0,host:me,own:me,ph:'lobby',P:[],goal:30,sec:45,dur:60,el:0,fr:-1,pz:0,spk:me,cs:CATS.map((_,i)=>i),ms:Object.keys(MG).filter(k=>k!='fin'&&(!new URLSearchParams(location.search).get('nur')||k==new URLSearchParams(location.search).get('nur'))),bag:[],ub:old('ub',{}),ai:0,t:-1,qn:0,left:0,used:old('used',[]),es:[],a:{},ev:0,cnt:0,on:[]};hello()},
 dur(i){send('cfg',{dur:i})},sec(i){send('cfg',{sec:i})},cat(i){send('cfg',{cat:i})},mg(i,b){send('cfg',{mg:b.dataset.w})},srt(i){const o=S.q.o[i];if(so.qn!=S.qn)so={qn:S.qn,l:[]};if(so.l.includes(o))so.l=so.l.filter(x=>x!=o);else so.l.push(o);tone(500+so.l.length*70);if(so.l.length==4){const v=so.l.join('|');mine={qn:S.qn,v,t:S.q.t};send('ans',{v})}sig='';paint()},start(){send('start')},kick(i,b){send('kick',{who:b.dataset.w})},
 async share(i,b){try{if(navigator.share)await navigator.share({title:'Hüttenquiz',text:L('Spiel mit!')+' '+code,url:link()});else{await navigator.clipboard.writeText(link());b.textContent=L('Link kopiert')}}catch(e){}},
 spin(i,b){b.disabled=true;send('spin')},ans(i){const v=S.q.o[i];mine={qn:S.qn,v,t:S.q.t};tone(660);send('ans',{v});paint()},fifty(){send('fifty')},swap(){send('swap')},next(i,b){b.disabled=true;send('next')},lobby(){ov.innerHTML='';send('lobby')},
@@ -128,5 +129,5 @@ document.addEventListener('submit',e=>{e.preventDefault();const x=$('#ei').value
 door();
 // Nach dem Neuladen automatisch zurück ins laufende Spiel
 if(location.hash.length==7&&ls('last')==location.hash.slice(1)&&ls('name'))enter(false);
-setInterval(()=>{if(joined&&S)ls('last',code)},3000);
+setInterval(()=>{if(joined&&S){ls('last',code);if(host){ls('used',JSON.stringify(S.used));ls('ub',JSON.stringify(S.ub))}}},3000);
 }

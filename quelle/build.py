@@ -9,7 +9,7 @@ open(d+'/index.html','w').write('''<!DOCTYPE html>
 '''+f('style.css')+'''</style></head><body><canvas id="gl" aria-hidden="true"></canvas><div id="veil"></div><main id="app"><h1>Hüttenquiz</h1><p>Wird geladen …</p></main><div id="ov"></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
-'''+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+'''</script>
+'''+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+f('plus.js')+'''</script>
 <script>
 '''+core+'''</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
