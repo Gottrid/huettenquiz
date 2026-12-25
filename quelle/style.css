@@ -71,3 +71,5 @@ label{display:grid;gap:4px;font-size:15px}input,select{font:600 18px Nunito,syst
 @media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:26px;align-items:start;width:min(1200px,100%)!important}}
 .tv{font-size:21px}.tv main{max-width:1700px;padding:18px 34px}.tv .wide{width:min(1500px,100%)}.tv .push{width:500px}.tv .rank div,.tv .times div{font-size:22px}.tv .ans button:disabled{opacity:1}.tv .race{height:66px}.tv .rn svg{width:36px;height:42px}.tv .rail{top:34px}.tv .dots i{width:48px;height:56px}.tv p{font-size:21px}
 .intro .who svg{width:58px;height:68px;filter:none}
+.bar button,.me small{white-space:nowrap}@media(max-width:380px){.bar button{padding:6px 9px;font-size:14px}}
+.read{text-align:center;display:grid;gap:4px;justify-items:center}.read b{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:700 44px Fredoka,Nunito,sans-serif;background:#ffffff22;color:var(--sun);box-shadow:inset 0 0 0 5px var(--sun)}
