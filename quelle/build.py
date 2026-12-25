@@ -1,4 +1,6 @@
-import os
+import os,subprocess
+def comp(s):
+  return subprocess.run(['node','/tmp/t/bab.js'],input=s,capture_output=True,text=True,check=True).stdout.replace('</script','<\\/script')
 d=os.path.dirname(os.path.abspath(__file__));f=lambda n:open(d+'/'+n).read()
 import time
 B=str(int(time.time()))
@@ -13,9 +15,8 @@ open(d+'/index.html','w').write('''<!DOCTYPE html>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>window.addEventListener("error",function(e){var a=document.getElementById("app");if(e.message&&a&&/Wird geladen/.test(a.textContent))a.innerHTML="<h1>Hüttenquiz</h1><p>Dieser Browser hat ein Problem gemeldet. Bitte Seite neu laden. ("+String(e.message).replace(/[<>&]/g,"").slice(0,120)+")</p>"})</script>
 <script>
-'''+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+f('plus.js')+'''</script>
-<script>
-'''+core+'''</script>
+// Format: gebündelt für ältere Geräte
+'''+comp('(function(){\n'+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+f('plus.js')+core+'\n})();')+'''</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script type="module" src="scene.js?v='''+B+'''"></script></body></html>
 ''')
