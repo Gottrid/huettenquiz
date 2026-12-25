@@ -143,13 +143,16 @@ Welcher Muskel gilt als der größte des Menschen?|Großer Gesäßmuskel|Bizeps|
 // Foto-Rätsel: Lösung|Wikipedia-Artikel, in Gruppen, aus denen auch die falschen Antworten kommen
 const PIC=[
 ['Welches Bauwerk ist das?',`Eiffelturm|Eiffelturm
-Kolosseum|Kolosseum
 Brandenburger Tor|Brandenburger Tor
 Schloss Neuschwanstein|Schloss Neuschwanstein
 Taj Mahal|Taj Mahal
+Allianz Arena|Allianz Arena
+Elbphilharmonie|Elbphilharmonie
+Hagia Sophia|Hagia Sophia
+Empire State Building|Empire State Building
+Kaiserburg Nürnberg|Nürnberger Burg
 Freiheitsstatue|Freiheitsstatue
 Schiefer Turm von Pisa|Schiefer Turm von Pisa
-Big Ben|Big Ben
 Oper von Sydney|Sydney Opera House
 Golden Gate Bridge|Golden Gate Bridge
 Kölner Dom|Kölner Dom
@@ -171,6 +174,11 @@ Schnabeltier|Schnabeltier
 Eisbär|Eisbär
 Großer Panda|Großer Panda
 Tiger|Tiger
+Löwe|Löwe
+Kaiserpinguin|Kaiserpinguin
+Roter Panda|Roter Panda
+Wombat|Wombats
+Weißkopfseeadler|Weißkopfseeadler
 Giraffe|Giraffen
 Igel|Braunbrustigel
 Luchs|Eurasischer Luchs
@@ -184,15 +192,16 @@ Eichhörnchen|Eurasisches Eichhörnchen
 Rotkehlchen|Rotkehlchen`],
 ['Was gibt es hier zu essen?',`Brezel|Brezel
 Sushi|Sushi
-Paella|Paella
+Döner|Döner Kebab
+Hamburger|Hamburger
+Spargel|Gemüsespargel
+Mandarine|Mandarine
 Croissant|Croissant
 Lebkuchen|Lebkuchen
 Schwarzwälder Kirschtorte|Schwarzwälder Kirschtorte
-Granatapfel|Granatapfel
 Ananas|Ananas
 Artischocke|Artischocke
 Drachenfrucht|Pitahaya
-Romanesco|Romanesco
 Käsefondue|Käsefondue
 Tiramisu|Tiramisu
 Currywurst|Currywurst
@@ -204,13 +213,14 @@ Saxophon|Saxophon
 Schreibmaschine|Schreibmaschine
 Plattenspieler|Plattenspieler
 Heißluftballon|Heißluftballon
-Harfe|Harfe
 Mikroskop|Mikroskop
 Kompass|Kompass
+Dampflok|Dampflokomotive
+Leuchtturm|Leuchtturm
+Trabant|Trabant 601
+VW Käfer|VW Käfer
 Schlagzeug|Schlagzeug
 Windmühle|Windmühle
-Nussknacker|Nussknacker
-Sanduhr|Sanduhr
 Taschenuhr|Taschenuhr`],
 ['Welche Landschaft ist das?',`Matterhorn|Matterhorn
 Zugspitze|Zugspitze
@@ -221,7 +231,6 @@ Polarlicht|Polarlicht
 Uluru in Australien|Uluṟu
 Loreley am Rhein|Loreley
 Fuji in Japan|Fuji (Vulkan)
-Bastei in Sachsen|Bastei (Sächsische Schweiz)
 Königssee|Königssee
 Kreidefelsen auf Rügen|Königsstuhl (Rügen)`]].map(([q,t])=>({q,l:t.split('\n').map(x=>x.split('|'))}));
 const EMO=`🦁👑|Der König der Löwen|Madagascar|Das Dschungelbuch|Tarzan
