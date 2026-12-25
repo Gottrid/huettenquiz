@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),app=$('#app'),ov=$('#ov'),esc=s=>String(s).
 const COL=['#e6332a','#0b6fb8','#1b7d3f','#f2a900','#7b2fa8','#e0559a','#00959b','#7a4a21','#2b2b33','#ff7a1a','#7fae1c','#5a7bd8'];
 const LV={k:'Kind',j:'Jugend',e:'Erwachsen'},SH=['Welt','Tiere','Film','Sport','Wissen','Festtage','Football','Fußball','Autos','Früher','Märchen','Mensch'],MG={mus:['Musikraten','Ein Lied wird kurz angespielt. Wer erkennt es zuerst?'],pic:['Foto-Rätsel','Das Foto wird langsam sichtbar. Wer erkennt es zuerst?'],who:['Wer ist es?','Stimmt ab, zu wem es am besten passt. Wer mit der Mehrheit stimmt, bekommt 1 Feld.'],act:['Pantomime','Einer macht etwas vor, ohne zu reden. Die anderen raten auf dem Handy.'],dare:['Mutprobe','Einer bekommt eine verrückte Aufgabe. Die anderen stimmen ab, ob sie geschafft ist.'],tap:['Schlittenrennen','Tippe 10 Sekunden lang so schnell du kannst!'],emo:['Emoji-Rätsel','Welcher Film, welches Märchen oder welcher Begriff steckt dahinter?'],tf:['Wahr oder falsch?','Stimmt die Behauptung oder ist sie Quatsch?'],srt:['Richtig sortieren','Tippe die vier Begriffe in der richtigen Reihenfolge an.'],est:['Schätzfrage','Wer am nächsten dran ist, bekommt 2 Felder.'],all:['Schnellraterunde','Alle bekommen dieselbe Frage. Der Schnellste mit der richtigen Antwort holt 2 Felder, alle anderen Richtigen 1.'],fin:['Finalrunde','Die Zeit ist um. Jeder ist noch einmal dran, und alle Punkte zählen doppelt!']},NEED={act:3,who:3,dare:3},ABC='ABCDEFGHJKLMNPRSTUVWXYZ23456789';
 CATS.forEach((c,i)=>['k','e'].forEach(l=>c[l]=c[l].split('\n').map((t,j)=>({id:i+l+j,p:t.split('|')}))));
-const BROKERS=window.TESTBROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://public:public@public.cloud.shiftr.io:443'];
+const BROKERS=window.TESTBROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://public:public@public.cloud.shiftr.io:443'];
 const PRE='hq'+(new URLSearchParams(location.search).get('p')||'')+'_',ls=(k,v)=>{try{if(v===undefined)return localStorage[PRE+k];localStorage[PRE+k]=v}catch(e){}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>ABC[b%ABC.length]).join('');
 let me=ls('me')||rid(12);ls('me',me);
@@ -27,7 +27,7 @@ function onState(o){if(!o||!o.P||!V[o.ph])return;
  if(host&&o.host==me)return;
  const first=!S;host=false;S=o;lastLive=Date.now();
  if(o.host==me){host=true;Object.keys(seen).length||o.P.forEach(p=>seen[p.id]=Date.now())}
- if(first&&!joined&&o.P.some(p=>p.id==me)){joined=true;hello()}
+ if(first&&!tv&&!joined&&o.P.some(p=>p.id==me)){joined=true;hello()}if(first&&tv)hello()
  paint()}
 /* ---------- Spielleitung: läuft auf genau einem Gerät ---------- */
 const on=p=>p.id==me||Date.now()-(seen[p.id]||0)<14000;
@@ -110,7 +110,10 @@ const busy=t=>{document.body.classList.remove('quiz');app.innerHTML=`<h1>Hütten
 const fail=t=>{err=t;joined=tv=false;door();err=''};
 const enter=async asTv=>{unlock();const c=$('#cd').value.trim().toUpperCase();if(!asTv&&!keep())return fail(L('Bitte gib deinen Namen ein.'));if(c.length!=6)return fail(L('Bitte gib den 6-stelligen Code ein.'));
  wake();if(c==code&&S){tv=asTv;joined=!asTv;hello();sig='';return paint()}
- S=null;host=false;tv=asTv;joined=!asTv;busy(L('Verbinde …'));await connect(c);setTimeout(()=>{if(!S&&code==c){cl.forEach(x=>x.end(true));cl=[];fail(L('Kein Spiel mit diesem Code gefunden.'))}},12000)};
+ S=null;host=false;tv=asTv;joined=!asTv;busy(L('Verbinde …'));try{await connect(c)}catch(e){return fail(L('Dieser Browser kann leider nicht mitspielen. Nimm ein anderes Gerät.'))}
+ let n=0;const w=setInterval(()=>{if(S||code!=c)return clearInterval(w);n++;const up=cl.filter(x=>x.connected).length;
+  if(n==8)busy(L(up?'Verbunden. Suche das Spiel …':'Verbindung wird aufgebaut …'));
+  if((up&&n>=22)||n>=35){clearInterval(w);cl.forEach(x=>x.end(true));cl=[];fail(L(up?'Kein Spiel mit diesem Code. Ladet die Seite auf beiden Geräten neu und legt ein neues Spiel an.':'Keine Verbindung zum Spielserver. Prüfe das WLAN auf diesem Gerät.'))}},1000)};
 const old=(k,d)=>{try{return JSON.parse(ls(k))||d}catch(e){return d}};
 const A={enter(){enter(false)},watch(){enter(true)},
 async create(){unlock();if(!keep())return fail(L('Bitte gib deinen Namen ein.'));wake();busy(L('Spiel wird angelegt …'));tone(523);await connect(rid(6));joined=true;host=true;S={ep:1,rev:0,host:me,own:me,ph:'lobby',P:[],goal:30,sec:45,dur:60,el:0,fr:-1,pz:0,spk:me,cs:CATS.map((_,i)=>i),ms:Object.keys(MG).filter(k=>k!='fin'&&(!new URLSearchParams(location.search).get('nur')||k==new URLSearchParams(location.search).get('nur'))),bag:[],ub:old('ub',{}),ai:0,t:-1,qn:0,left:0,used:old('used',[]),es:[],a:{},ev:0,cnt:0,on:[]};hello()},
@@ -130,4 +133,6 @@ door();
 // Nach dem Neuladen automatisch zurück ins laufende Spiel
 if(location.hash.length==7&&ls('last')==location.hash.slice(1)&&ls('name'))enter(false);
 setInterval(()=>{if(joined&&S){ls('last',code);if(host){ls('used',JSON.stringify(S.used));ls('ub',JSON.stringify(S.ub))}}},3000);
+// Immer die neueste Version laden
+if(!window.TESTBROKER)fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URLSearchParams(location.search);if(/^\d+$/.test(v)&&+v>BUILD&&u.get('v')!=v&&!S){u.set('v',v);location.replace(location.pathname+'?'+u+location.hash)}}).catch(()=>{});
 }

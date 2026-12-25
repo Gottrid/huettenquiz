@@ -1653,12 +1653,13 @@ Wie hoch liegt die ISS ungefähr über der Erde?|400|Kilometer|На какой �
 In welchem Jahr erschien das erste „GTA“?|1997||В каком году вышла первая GTA?|`.split('\n').forEach(l=>{const[a,b,c,d,e]=l.split('|');EST.push([a,b,c]);REST.push([d,e])});
 </script>
 <script>
+const BUILD=1798211055;
 {
 const $=s=>document.querySelector(s),app=$('#app'),ov=$('#ov'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#e6332a','#0b6fb8','#1b7d3f','#f2a900','#7b2fa8','#e0559a','#00959b','#7a4a21','#2b2b33','#ff7a1a','#7fae1c','#5a7bd8'];
 const LV={k:'Kind',j:'Jugend',e:'Erwachsen'},SH=['Welt','Tiere','Film','Sport','Wissen','Festtage','Football','Fußball','Autos','Früher','Märchen','Mensch'],MG={mus:['Musikraten','Ein Lied wird kurz angespielt. Wer erkennt es zuerst?'],pic:['Foto-Rätsel','Das Foto wird langsam sichtbar. Wer erkennt es zuerst?'],who:['Wer ist es?','Stimmt ab, zu wem es am besten passt. Wer mit der Mehrheit stimmt, bekommt 1 Feld.'],act:['Pantomime','Einer macht etwas vor, ohne zu reden. Die anderen raten auf dem Handy.'],dare:['Mutprobe','Einer bekommt eine verrückte Aufgabe. Die anderen stimmen ab, ob sie geschafft ist.'],tap:['Schlittenrennen','Tippe 10 Sekunden lang so schnell du kannst!'],emo:['Emoji-Rätsel','Welcher Film, welches Märchen oder welcher Begriff steckt dahinter?'],tf:['Wahr oder falsch?','Stimmt die Behauptung oder ist sie Quatsch?'],srt:['Richtig sortieren','Tippe die vier Begriffe in der richtigen Reihenfolge an.'],est:['Schätzfrage','Wer am nächsten dran ist, bekommt 2 Felder.'],all:['Schnellraterunde','Alle bekommen dieselbe Frage. Der Schnellste mit der richtigen Antwort holt 2 Felder, alle anderen Richtigen 1.'],fin:['Finalrunde','Die Zeit ist um. Jeder ist noch einmal dran, und alle Punkte zählen doppelt!']},NEED={act:3,who:3,dare:3},ABC='ABCDEFGHJKLMNPRSTUVWXYZ23456789';
 CATS.forEach((c,i)=>['k','e'].forEach(l=>c[l]=c[l].split('\n').map((t,j)=>({id:i+l+j,p:t.split('|')}))));
-const BROKERS=window.TESTBROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://public:public@public.cloud.shiftr.io:443'];
+const BROKERS=window.TESTBROKER||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://public:public@public.cloud.shiftr.io:443'];
 const PRE='hq'+(new URLSearchParams(location.search).get('p')||'')+'_',ls=(k,v)=>{try{if(v===undefined)return localStorage[PRE+k];localStorage[PRE+k]=v}catch(e){}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>ABC[b%ABC.length]).join('');
 let me=ls('me')||rid(12);ls('me',me);
@@ -1682,7 +1683,7 @@ function onState(o){if(!o||!o.P||!V[o.ph])return;
  if(host&&o.host==me)return;
  const first=!S;host=false;S=o;lastLive=Date.now();
  if(o.host==me){host=true;Object.keys(seen).length||o.P.forEach(p=>seen[p.id]=Date.now())}
- if(first&&!joined&&o.P.some(p=>p.id==me)){joined=true;hello()}
+ if(first&&!tv&&!joined&&o.P.some(p=>p.id==me)){joined=true;hello()}if(first&&tv)hello()
  paint()}
 /* ---------- Spielleitung: läuft auf genau einem Gerät ---------- */
 const on=p=>p.id==me||Date.now()-(seen[p.id]||0)<14000;
@@ -1769,7 +1770,7 @@ const RUI={'Du':'Ты','Ton an':'Звук вкл.','Ton aus':'Без звука'
 'Nur für dich: Mach das vor!':'Только для тебя: изобрази это!','Nicht reden und keine Geräusche! Errät es jemand, bekommst du 2 Felder.':'Не говори и не издавай звуков! Если кто-то угадает, ты получишь 2 поля.','{0} macht etwas vor. Was ist es?':'{0} что-то изображает. Что это?','Was ist gesucht?':'Что загадано?','Welches Lied ist das?':'Что это за песня?','Schätzfrage':'Угадай число','Dein Tipp ist drin: {0}':'Твой ответ принят: {0}','Deine Zahl':'Твоё число','Deine Zahl in {0}':'Твоё число ({0})','Tipp abgeben':'Ответить','Auflösung':'Ответ','{0} von {1} haben getippt':'Ответили: {0} из {1}',
 'Du hast gewonnen!':'Ты победил!','{0} gewinnt!':'Победитель: {0}!','Die Hütte ist erobert. So ging es aus:':'Домик взят. Вот итоги:','{0} von {1} richtig':'верно {0} из {1}','Neue Runde':'Новая игра','Dein Name':'Твоё имя','z. B. Oma':'напр. Бабушка','Fragen für':'Вопросы для','Neues Spiel':'Новая игра','Spielcode':'Код игры','6 Zeichen':'6 знаков','Mitspielen':'Играть','Als Fernseher':'Как телевизор','Fernseher als großes Spielbrett nutzen:':'Телевизор как большое поле:',
 'So geht’s':'Правила','Code':'Код','Nachzügler können jederzeit einsteigen.':'Опоздавшие могут войти в любой момент.','Verbindung':'Связь','Weiterspielen':'Продолжить','Spiel für alle beenden':'Закончить игру для всех','Pause machen':'Сделать паузу','Pause':'Пауза','Holt euch Plätzchen. Einer drückt auf Weiter, wenn alle wieder da sind.':'Сходите за печеньем. Когда все вернутся, нажмите «Дальше».',
-'Bitte gib deinen Namen ein.':'Введи своё имя.','Bitte gib den 6-stelligen Code ein.':'Введи код из 6 знаков.','Kein Spiel mit diesem Code gefunden.':'Игра с таким кодом не найдена.','Verbinde …':'Подключаемся…','Spiel wird angelegt …':'Создаём игру…','Spiel mit!':'Играй с нами! Код','Wahr':'Правда','Falsch':'Неправда','Geschafft!':'Справился!','Naja …':'Ну такое…',
+'Bitte gib deinen Namen ein.':'Введи своё имя.','Bitte gib den 6-stelligen Code ein.':'Введи код из 6 знаков.','Kein Spiel mit diesem Code gefunden.':'Игра с таким кодом не найдена.','Verbinde …':'Подключаемся…','Verbunden. Suche das Spiel …':'Есть связь. Ищем игру…','Verbindung wird aufgebaut …':'Устанавливаем связь…','Dieser Browser kann leider nicht mitspielen. Nimm ein anderes Gerät.':'Этот браузер не подходит. Возьми другое устройство.','Kein Spiel mit diesem Code. Ladet die Seite auf beiden Geräten neu und legt ein neues Spiel an.':'Игра с таким кодом не найдена. Обновите страницу на обоих устройствах и создайте новую игру.','Keine Verbindung zum Spielserver. Prüfe das WLAN auf diesem Gerät.':'Нет связи с сервером. Проверь Wi-Fi на этом устройстве.','Spiel wird angelegt …':'Создаём игру…','Spiel mit!':'Играй с нами! Код','Wahr':'Правда','Falsch':'Неправда','Geschafft!':'Справился!','Naja …':'Ну такое…',
 'Die Musik spielt hier.':'Музыка играет здесь.','Die Musik spielt auf dem Gerät von {0}.':'Музыка играет на устройстве: {0}.','Die Musik spielt auf dem Fernseher.':'Музыка играет на телевизоре.','Noch mal abspielen':'Сыграть ещё раз','Auch hier abspielen':'Включить и здесь','Deine Aufgabe':'Твоё задание','Aufgabe für {0}':'Задание для {0}','Leg los! Die anderen stimmen danach ab.':'Вперёд! Потом остальные голосуют.','Hat {0} es geschafft?':'{0} справляется с заданием?','TIPP!':'ЖМИ!','Fertig!':'Готово!',
 '{0} liegt richtig!':'{0} отвечает верно!','{0} klaut den Punkt!':'{0} крадёт очко!','Leider falsch!':'К сожалению, неверно!','Zeit um!':'Время вышло!','{0} war am schnellsten!':'Быстрее всех: {0}!','Keiner wusste es!':'Никто не угадал!','Am nächsten dran: {0}!':'Ближе всех: {0}!','Keiner hat geschätzt!':'Никто не ответил!','{0} holt einen Pokal und startet eine neue Runde!':'{0} получает кубок и начинает новый круг!','Die Mehrheit sagt: {0}!':'Большинство считает: {0}!','Keiner hat abgestimmt!':'Никто не голосовал!','{0} hat die Mutprobe geschafft!':'Испытание пройдено: {0}!','{0} hat die Mutprobe nicht geschafft.':'Испытание не пройдено: {0}.','{0} gewinnt das Schlittenrennen!':'Гонку на санках выигрывает {0}!','Keiner hat getippt!':'Никто не нажимал!',
 '{0} findet ein Geschenk: 1 Feld extra!':'{0} находит подарок: ещё 1 поле!','{0} findet ein Geschenk: Beide Joker sind wieder da!':'{0} находит подарок: обе подсказки снова доступны!','Schneeball! {0} trifft {1}: 1 Feld zurück!':'Снежок! {0} попадает в игрока {1}: 1 поле назад!','{0} findet einen Schlitten: 2 Felder extra!':'{0} находит санки: ещё 2 поля!',
@@ -1863,7 +1864,10 @@ const busy=t=>{document.body.classList.remove('quiz');app.innerHTML=`<h1>Hütten
 const fail=t=>{err=t;joined=tv=false;door();err=''};
 const enter=async asTv=>{unlock();const c=$('#cd').value.trim().toUpperCase();if(!asTv&&!keep())return fail(L('Bitte gib deinen Namen ein.'));if(c.length!=6)return fail(L('Bitte gib den 6-stelligen Code ein.'));
  wake();if(c==code&&S){tv=asTv;joined=!asTv;hello();sig='';return paint()}
- S=null;host=false;tv=asTv;joined=!asTv;busy(L('Verbinde …'));await connect(c);setTimeout(()=>{if(!S&&code==c){cl.forEach(x=>x.end(true));cl=[];fail(L('Kein Spiel mit diesem Code gefunden.'))}},12000)};
+ S=null;host=false;tv=asTv;joined=!asTv;busy(L('Verbinde …'));try{await connect(c)}catch(e){return fail(L('Dieser Browser kann leider nicht mitspielen. Nimm ein anderes Gerät.'))}
+ let n=0;const w=setInterval(()=>{if(S||code!=c)return clearInterval(w);n++;const up=cl.filter(x=>x.connected).length;
+  if(n==8)busy(L(up?'Verbunden. Suche das Spiel …':'Verbindung wird aufgebaut …'));
+  if((up&&n>=22)||n>=35){clearInterval(w);cl.forEach(x=>x.end(true));cl=[];fail(L(up?'Kein Spiel mit diesem Code. Ladet die Seite auf beiden Geräten neu und legt ein neues Spiel an.':'Keine Verbindung zum Spielserver. Prüfe das WLAN auf diesem Gerät.'))}},1000)};
 const old=(k,d)=>{try{return JSON.parse(ls(k))||d}catch(e){return d}};
 const A={enter(){enter(false)},watch(){enter(true)},
 async create(){unlock();if(!keep())return fail(L('Bitte gib deinen Namen ein.'));wake();busy(L('Spiel wird angelegt …'));tone(523);await connect(rid(6));joined=true;host=true;S={ep:1,rev:0,host:me,own:me,ph:'lobby',P:[],goal:30,sec:45,dur:60,el:0,fr:-1,pz:0,spk:me,cs:CATS.map((_,i)=>i),ms:Object.keys(MG).filter(k=>k!='fin'&&(!new URLSearchParams(location.search).get('nur')||k==new URLSearchParams(location.search).get('nur'))),bag:[],ub:old('ub',{}),ai:0,t:-1,qn:0,left:0,used:old('used',[]),es:[],a:{},ev:0,cnt:0,on:[]};hello()},
@@ -1883,7 +1887,9 @@ door();
 // Nach dem Neuladen automatisch zurück ins laufende Spiel
 if(location.hash.length==7&&ls('last')==location.hash.slice(1)&&ls('name'))enter(false);
 setInterval(()=>{if(joined&&S){ls('last',code);if(host){ls('used',JSON.stringify(S.used));ls('ub',JSON.stringify(S.ub))}}},3000);
+// Immer die neueste Version laden
+if(!window.TESTBROKER)fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URLSearchParams(location.search);if(/^\d+$/.test(v)&&+v>BUILD&&u.get('v')!=v&&!S){u.set('v',v);location.replace(location.pathname+'?'+u+location.hash)}}).catch(()=>{});
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-<script type="module" src="scene.js"></script></body></html>
+<script type="module" src="scene.js?v=1798211055"></script></body></html>
