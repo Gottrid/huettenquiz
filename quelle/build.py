@@ -11,6 +11,7 @@ open(d+'/index.html','w').write('''<!DOCTYPE html>
 <style>
 '''+f('style.css')+'''</style></head><body><canvas id="gl" aria-hidden="true"></canvas><div id="veil"></div><main id="app"><h1>Hüttenquiz</h1><p>Wird geladen …</p></main><div id="ov"></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>window.addEventListener("error",function(e){var a=document.getElementById("app");if(e.message&&a&&/Wird geladen/.test(a.textContent))a.innerHTML="<h1>Hüttenquiz</h1><p>Dieser Browser hat ein Problem gemeldet. Bitte Seite neu laden. ("+String(e.message).replace(/[<>&]/g,"").slice(0,120)+")</p>"})</script>
 <script>
 '''+f('data.js')+f('more.js')+f('songs.js')+f('ru.js')+f('plus.js')+'''</script>
 <script>

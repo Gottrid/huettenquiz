@@ -56,6 +56,7 @@ label{display:grid;gap:4px;font-size:15px}input,select{font:600 18px Nunito,syst
 .ans.v{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.ans.v button svg{width:30px;height:36px;flex:none}.star{display:flex;justify-content:center;gap:12px}.star svg{width:84px;height:98px;animation:pop .6s}
 </style></head><body><canvas id="gl" aria-hidden="true"></canvas><div id="veil"></div><main id="app"><h1>Hüttenquiz</h1><p>Wird geladen …</p></main><div id="ov"></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>window.addEventListener("error",function(e){var a=document.getElementById("app");if(e.message&&a&&/Wird geladen/.test(a.textContent))a.innerHTML="<h1>Hüttenquiz</h1><p>Dieser Browser hat ein Problem gemeldet. Bitte Seite neu laden. ("+String(e.message).replace(/[<>&]/g,"").slice(0,120)+")</p>"})</script>
 <script>
 // Format: Frage|richtig|falsch|falsch|falsch   k = Kinder, e = Erwachsene
 const CATS=[
@@ -1653,7 +1654,7 @@ Wie hoch liegt die ISS ungefähr über der Erde?|400|Kilometer|На какой �
 In welchem Jahr erschien das erste „GTA“?|1997||В каком году вышла первая GTA?|`.split('\n').forEach(l=>{const[a,b,c,d,e]=l.split('|');EST.push([a,b,c]);REST.push([d,e])});
 </script>
 <script>
-const BUILD=1798211055;
+const BUILD=1798211364;
 {
 const $=s=>document.querySelector(s),app=$('#app'),ov=$('#ov'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#e6332a','#0b6fb8','#1b7d3f','#f2a900','#7b2fa8','#e0559a','#00959b','#7a4a21','#2b2b33','#ff7a1a','#7fae1c','#5a7bd8'];
@@ -1749,8 +1750,11 @@ let wl;const wake=async()=>{try{wl=await navigator.wakeLock.request('screen')}ca
 let ac;const tone=(...f)=>{if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();f.forEach((x,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=x;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch(e){}};
 const fig=(c,ch)=>`<circle cx="0" cy="4" r="13" fill="#ffe0c7" stroke="#2b0710" stroke-width="1.5"/><path d="M-13 1C-12-18 12-18 13 1Z" fill="${COL[c]}" stroke="#2b0710" stroke-width="1.5"/><rect x="-14.5" y="-2.5" width="29" height="6" rx="3" fill="#fff" stroke="#2b0710" stroke-width="1.2"/><circle cx="0" cy="-16" r="4.5" fill="#fff" stroke="#2b0710" stroke-width="1.2"/><circle cx="-4.5" cy="8" r="1.6"/><circle cx="4.5" cy="8" r="1.6"/><path d="M-3.5 12Q0 15 3.5 12" fill="none" stroke="#2b0710" stroke-width="1.5"/>${ch?`<text y="-3.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Fredoka,sans-serif">${ch}</text>`:''}`;
 const ROUTE='M42 350H325C385 350 385 278 325 278H82C22 278 22 206 82 206H315C370 206 370 138 315 138H205';
-const pe=document.createElementNS('http://www.w3.org/2000/svg','path');pe.setAttribute('d',ROUTE);
-const at=k=>{const g=S?S.goal:30,p=pe.getPointAtLength(pe.getTotalLength()*k/g);return[p.x,p.y]};
+// Weg selbst berechnen: ältere iPhones können getPointAtLength ohne sichtbares SVG nicht
+const WP=(()=>{const p=[],ln=(a,b)=>{for(let i=0;i<=40;i++)p.push([a[0]+(b[0]-a[0])*i/40,a[1]+(b[1]-a[1])*i/40])},cu=(a,b,c,d)=>{for(let i=0;i<=40;i++){const t=i/40,u=1-t;p.push([0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k]))}};
+ln([42,350],[325,350]);cu([325,350],[385,350],[385,278],[325,278]);ln([325,278],[82,278]);cu([82,278],[22,278],[22,206],[82,206]);ln([82,206],[315,206]);cu([315,206],[370,206],[370,138],[315,138]);ln([315,138],[205,138]);
+let s=0;return p.map((q,i)=>{if(i)s+=Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]);return[...q,s]})})();
+const at=k=>{const z=WP[WP.length-1][2]*Math.min(1,k/(S?S.goal:30)),q=WP.find(x=>x[2]>=z-.01)||WP[WP.length-1];return[q[0],q[1]]};
 const place=(i,f)=>{const P=S.P,v=f(P[i]),g=P.map((p,j)=>j).filter(j=>f(P[j])==v),k=g.indexOf(i),[x,y]=at(v),r=g.length>1?9.5*Math.sqrt(k+.4):0,a=k*2.4;return`translate(${x+r*Math.cos(a)}px,${y-5+r*Math.sin(a)*.8}px)`};
 const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-4" width="6" height="10" fill="#6d4526"/><path d="M0-44 17-22H9L22-3H-22L-9-22H-17Z" fill="#17623f"/><path d="M0-44 17-22H9L22-3H4Z" fill="#0f4a30"/><path d="M0-44 9-32Q3-34 0-30-3-34-9-32Z" fill="#fff"/></g>`;
 const board=()=>`<svg class="board" viewBox="0 0 400 390" role="img" aria-label="Spielbrett mit Weg zur Hütte"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#7cc4e4"/><stop offset="1" stop-color="#e3f5fb"/></linearGradient></defs><rect width="400" height="200" fill="url(#sk)"/><path d="M0 118 60 50 98 88 160 22 232 100 290 44 400 128V200H0Z" fill="#a9d6e8"/><path d="M160 22 184 48 168 44 158 56 148 46 138 45ZM290 44 308 58 294 56 284 64 275 58Z" fill="#fff"/><path d="M0 132Q90 84 200 106T400 100V390H0Z" fill="#fff"/><path d="M0 238Q120 212 230 240T400 232V390H0Z" fill="#edf8fc"/><path d="M0 312Q150 290 260 314T400 306V390H0Z" fill="#dff1f8"/>
@@ -1892,4 +1896,4 @@ if(!window.TESTBROKER)fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
-<script type="module" src="scene.js?v=1798211055"></script></body></html>
+<script type="module" src="scene.js?v=1798211364"></script></body></html>
