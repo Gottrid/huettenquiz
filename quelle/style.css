@@ -73,3 +73,4 @@ label{display:grid;gap:4px;font-size:15px}input,select{font:600 18px Nunito,syst
 .intro .who svg{width:58px;height:68px;filter:none}
 .bar button,.me small{white-space:nowrap}@media(max-width:380px){.bar button{padding:6px 9px;font-size:14px}}
 .read{text-align:center;display:grid;gap:4px;justify-items:center}.read b{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:700 44px Fredoka,Nunito,sans-serif;background:#ffffff22;color:var(--sun);box-shadow:inset 0 0 0 5px var(--sun)}
+@media(min-width:900px){.tv:not(.g3) .board{margin:0;width:62%;max-height:76vh}.tv:not(.g3) .push{position:absolute;right:34px;bottom:22px;max-height:82vh;overflow:auto;width:35%}}
