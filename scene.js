@@ -1,5 +1,6 @@
 // 3D-Winterlandschaft: Spielbrett mit Weg, Hütte, Wald und Figuren
 import * as T from 'three';
+if(/[?&]2d/.test(location.search))throw new Error('2D gewünscht');
 const cv=document.getElementById('gl'),R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
 R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
 let pr=Math.min(devicePixelRatio||1,1.75);
