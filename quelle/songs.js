@@ -224,4 +224,188 @@ n|Serebro – Mama Ljuba|SEREBRO – Мама Люба|65751950
 n|Max Korzh – Schlicht|Макс Корж – Стилево|630344092
 n|Dabro – Um Mitternacht|Dabro – Услышит весь район|1682816907
 n|HammAli & Navai – Tanzt wie ein Schmetterling|HammAli & Navai – Пустите меня на танцпол|3566360411
-n|Sergei Lasarew – Du bist die Einzige|Сергей Лазарев – Это всё она|1992857917`.split('\n').map(l=>l.split('|'));
+n|Sergei Lasarew – Du bist die Einzige|Сергей Лазарев – Это всё она|1992857917
+d|Nena – Nur geträumt||3786035262
+d|Die Toten Hosen – Hier kommt Alex||142393465
+d|Die Toten Hosen – Eisgekühlter Bommerlunder||1749459447
+d|Die Ärzte – Junge||1006111382
+d|Die Ärzte – Zu spät||1095340722
+d|Die Prinzen – Alles nur geklaut||3808712202
+d|Die Prinzen – Millionär||3783349982
+d|Udo Lindenberg – Sonderzug nach Pankow||136432688
+d|Udo Lindenberg – Cello||699007
+d|Herbert Grönemeyer – Bochum||3159923
+d|Herbert Grönemeyer – Flugzeuge im Bauch||3159915
+d|Opus – Live Is Life||15379465
+d|Falco – Jeanny||139898631
+d|Klaus Lage – 1000 und 1 Nacht||2572286372
+d|Purple Schulz – Verliebte Jungs||4293647842
+d|Ideal – Blaue Augen||725925
+d|Spliff – Carbonara||582479
+d|Markus – Ich will Spaß||5336565
+d|Fräulein Menke – Hohe Berge||140344157
+d|Rio Reiser – König von Deutschland||869747
+d|Reinhard Mey – Über den Wolken||3297738
+d|Jürgen Marcus – Eine neue Liebe ist wie ein neues Leben||539083782
+d|Marianne Rosenberg – Er gehört zu mir||1048291
+d|Chris Roberts – Du kannst nicht immer 17 sein||664403992
+d|Tony Marshall – Schöne Maid||3785428612
+d|Mickie Krause – Schatzi, schenk mir ein Foto||3375768031
+d|Matthias Reim – Ich hab’ geträumt von dir||3786129002
+d|Roland Kaiser – Joana||3552220221
+d|Andrea Berg – Ja, ich will||4003400141
+d|Helene Fischer – Phänomen||14176727
+d|Vanessa Mai – Ich sterb für dich||122886242
+d|Rammstein – Sonne||14381638
+d|Rammstein – Du hast||630595142
+d|Revolverheld – Ich lass für dich das Licht an||95107830
+d|Silbermond – Das Beste||15478334
+d|Wir sind Helden – Denkmal||3090905
+d|Rosenstolz – Liebe ist alles||134946088
+d|Xavier Naidoo – Dieser Weg||2008975647
+d|Clueso – Gewinner||937040012
+d|Philipp Poisel – Eiserner Steg||1754064117
+d|Johannes Oerding – An guten Tagen||652578862
+d|Wincent Weiss – Musik sein||347321671
+d|Mark Forster – Au Revoir||78304783
+d|Namika – Je ne parle pas français||479680632
+d|Nico Santos – Rooftop||410098502
+d|Alligatoah – Willst du||1753937087
+d|Marteria – Lila Wolken||585140732
+d|Sido – Bilder im Kopf||2124682767
+d|AnnenMayKantereit – Oft gefragt||109701654
+d|Kerstin Ott – Die immer lacht||1939650897
+d|Ayliva – Hässlich||2404013495
+d|Peter Fox – Alles neu||2200204
+e|The Beatles – Hey Jude||116348632
+e|The Beatles – Let It Be||116348656
+e|The Rolling Stones – Paint It Black||7818900
+e|Elvis Presley – Jailhouse Rock||1045565
+e|Elvis Presley – Suspicious Minds||1055776
+e|John Lennon – Imagine||7193834
+e|Eagles – Hotel California||426703682
+e|Led Zeppelin – Stairway to Heaven||88003859
+e|Deep Purple – Smoke on the Water||121716038
+e|Queen – Don’t Stop Me Now||4092329741
+e|Queen – Radio Ga Ga||4092326601
+e|Guns N’ Roses – Sweet Child O’ Mine||518458172
+e|Nirvana – Smells Like Teen Spirit||13693497
+e|Metallica – Nothing Else Matters||136408148
+e|AC/DC – Thunderstruck||92720102
+e|Kiss – I Was Made for Lovin’ You||2267042
+e|Journey – Don’t Stop Believin’||625643
+e|Foreigner – I Want to Know What Love Is||977948
+e|The Police – Every Breath You Take||2525864
+e|U2 – With or Without You||347363311
+e|Depeche Mode – Enjoy the Silence||68515055
+e|Pet Shop Boys – It’s a Sin||1912802487
+e|Duran Duran – Wild Boys||3130438
+e|Irene Cara – Flashdance... What a Feeling||62419007
+e|Kenny Loggins – Footloose||134012978
+e|Ray Parker Jr. – Ghostbusters||969252
+e|Bonnie Tyler – Total Eclipse of the Heart||5404547
+e|Kim Wilde – Kids in America||2891799832
+e|Laura Branigan – Self Control||4288159
+e|Baltimora – Tarzan Boy||3389903
+e|Desireless – Voyage, voyage||4298172
+e|Kaoma – Lambada||309174
+e|Michael Jackson – Thriller||555639
+e|Prince – Purple Rain||374283061
+e|Stevie Wonder – Superstition||596034702
+e|Earth, Wind & Fire – September||487484142
+e|ABBA – Gimme! Gimme! Gimme!||884041
+e|ABBA – The Winner Takes It All||884035
+e|Céline Dion – My Heart Will Go On||14552280
+e|Whitney Houston – I Will Always Love You||7675403
+e|Cher – Believe||786717
+e|Robbie Williams – Angels||3138729
+e|Robbie Williams – Feel||3098217
+e|Oasis – Wonderwall||985745702
+e|The Cranberries – Zombie||980117
+e|Corona – The Rhythm of the Night||3685508042
+e|Dr. Alban – It’s My Life||3801448032
+e|2 Unlimited – No Limit||134706074
+e|Ace of Base – All That She Wants||94676692
+e|Daft Punk – Get Lucky||66609426
+e|Darude – Sandstorm||11390027
+e|O-Zone – Dragostea Din Tei||1411240392
+e|Las Ketchup – Aserejé||476739462
+e|Eminem – Lose Yourself||1109731
+e|Beyoncé – Crazy in Love||609244
+e|Linkin Park – In the End||676183
+e|Red Hot Chili Peppers – Californication||725274
+e|The White Stripes – Seven Nation Army||1153182282
+e|Lady Gaga – Bad Romance||4601933
+e|Katy Perry – Firework||17135111
+e|Bruno Mars – Just the Way You Are||7216935
+e|Adele – Someone Like You||1174603092
+e|Gotye – Somebody That I Used to Know||119615552
+e|Carly Rae Jepsen – Call Me Maybe||16670786
+e|Taylor Swift – Shake It Off||602092492
+e|Justin Timberlake – Can’t Stop the Feeling!||132635830
+e|OneRepublic – Counting Stars||65759979
+e|Tones and I – Dance Monkey||739870792
+e|Lewis Capaldi – Someone You Loved||582143242
+e|Måneskin – Beggin’||437046332
+e|Lil Nas X – Old Town Road||699056192
+e|Ava Max – Sweet but Psycho||539562302
+e|ROSÉ – APT.||3050380851
+e|Teddy Swims – Lose Control||2319265555
+e|Band Aid – Do They Know It’s Christmas?||2261797
+e|Brenda Lee – Rockin’ Around the Christmas Tree||593706102
+e|Bobby Helms – Jingle Bell Rock||24136701
+e|Paul McCartney – Wonderful Christmastime||640963102
+e|Dean Martin – Let It Snow!||4304510
+r|Alla Pugatschowa – Könige können alles|Алла Пугачёва – Всё могут короли|129740556
+r|Sofia Rotaru – Mond, Mond|София Ротару – Луна, луна|4293179372
+r|Semljane – Kaskadeure|Земляне – Каскадёры|2545972932
+r|Mirage – Der neue Held|Мираж – Новый герой|4110016941
+r|Mirage – Sterne warten auf uns|Мираж – Звёзды нас ждут|4110017261
+r|Kombinazija – American Boy|Комбинация – American Boy|116117522
+r|Kombinazija – Zwei Stück Wurst|Комбинация – Два кусочека колбаски|3075943611
+r|Tatjana Owsijenko – Kapitän|Татьяна Овсиенко – Капитан|1140433362
+r|Irina Allegrowa – Kaiserin|Ирина Аллегрова – Императрица|1776278087
+r|Irina Allegrowa – Fotografie 9 × 12|Ирина Аллегрова – Фотография 9х12|1655004062
+r|Natascha Koroljowa – Kleines Land|Наташа Королёва – Маленькая страна|850534852
+r|Philipp Kirkorow – Einzige|Филипп Киркоров – Единственная|122177474
+r|Michail Schufutinski – Dritter September|Михаил Шуфутинский – Третье сентября|70661963
+r|Ljube – Pferd|Любэ – Конь|1606955212
+r|Ljube – Kombat|Любэ – Комбат|1606955222
+r|DDT – Was ist Herbst|ДДТ – Что такое осень|2738179801
+r|Alisa – Himmel der Slawen|Алиса – Небо славян|82445408
+r|Tschaif – Oh-jo|Чайф – Ой-йо|2194036227
+r|Tschaif – Argentinien – Jamaika 5:0|Чайф – Аргентина – Ямайка 5:0|2203473387
+r|Kino – Ruhige Nacht|Кино – Спокойная ночь|491201822
+r|Kino – Kuckuck|Кино – Кукушка|491201752
+r|Nautilus Pompilius – Flügel|Наутилус Помпилиус – Крылья|105436936
+r|Nautilus Pompilius – Spaziergang auf dem Wasser|Наутилус Помпилиус – Прогулки по воде|102529062
+r|Bravo – Wassja|Браво – Вася|110702922
+r|Aria – Straße der Rosen|Ария – Улица роз|75147956
+r|Aria – Verlorenes Paradies|Ария – Потерянный рай|69041058
+n|Serebro – Song #1|Serebro – Song #1|65751941
+n|Splin – Romanze|Сплин – Романс|143769148
+n|Bi-2 – Oberst|Би-2 – Полковнику никто не пишет|76271131
+n|Bi-2 – Mein Rock ’n’ Roll|Би-2 – Мой рок-н-ролл|660860082
+n|Leningrad – Exponat|Ленинград – Экспонат|921718382
+n|Korol i Schut – Der Förster|Король и Шут – Лесник|2603529472
+n|Sweri – Regen aus Pistolen|Звери – Дожди-пистолеты|2599676292
+n|Ranetki – Über dich|Ранетки – О тебе|1067302982
+n|Fabrika – Meer ruft|Фабрика – Море зовёт|1606956702
+n|Dima Bilan – Du musst da sein|Дима Билан – Ты должна рядом быть|1112368872
+n|Ani Lorak – Sonne|Ани Лорак – Солнце|2125988397
+n|Max Barskih – Nebel|Макс Барских – Туманы|1733230467
+n|Max Barskih – Unehrlich|Макс Барских – Неверная|132950892
+n|Artik & Asti – Nummer 1|Artik & Asti – Номер 1|349671791
+n|Artik & Asti – Traurige Tanzfläche|Artik & Asti – Грустный дэнс|694298892
+n|Jegor Kreed – Die Allerbeste|Егор Крид – Самая самая|101767581
+n|Timati – Aubergine|Тимати – Баклажан|2121798027
+n|MakSim – Zärtlichkeit|МакSим – Нежность|3430972981
+n|Jolka – Um dich herum|Ёлка – Около тебя|770837052
+n|Polina Gagarina – Kuckuck|Полина Гагарина – Кукушка|2502327131
+n|Polina Gagarina – A Million Voices|Полина Гагарина – A Million Voices|2502327141
+n|Zivert – Credo|Zivert – Credo|739241052
+n|Rauf & Faik – Kindheit|Rauf & Faik – Детство|1394206342
+n|2Maschi – Mama, ich tanze|#2Маши – Мама, я танцую|2390556445
+n|Slawa Marlow – Ich betrinke mich wieder|Slava Marlow – Снова я напиваюсь|1938560197
+n|INSTASAMKA – Für Geld ja|INSTASAMKA – За деньги да|2072525237
+n|Jamala – 1944|Jamala – 1944|2104555137`.split('\n').map(l=>l.split('|'));
