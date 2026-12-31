@@ -99,6 +99,7 @@ function onIn(m){if(!m||!m.id||done.has(m.id))return;done.add(m.id);seen[m.me]=D
  else if(m.t=='col'&&S.ph=='lobby'&&p&&COL[m.c]&&!S.P.some(q=>q.c==m.c)){p.c=m.c}
  else if(m.t=='typ'&&S.ph=='lobby'&&p&&FN[m.k]&&!S.P.some(q=>(q.k||0)==m.k)){p.k=m.k}
  else if(m.t=='kick'&&S.ph=='lobby'){S.P=S.P.filter(q=>q.id!=m.who||q.id==S.own)}
+ else if(m.t=='rak'&&p){const j=Date.now();if(j-((onIn.r=onIn.r||{})[p.id]||0)<700)return;onIn.r[p.id]=j;S.rk=[...(S.rk||[]),{i:m.id,von:p.id,x:Math.min(.95,Math.max(.05,+m.x||.5)),c:p.c,n:p.n}].slice(-8)}
  else if(m.t=='tv'){if(S.tv==m.me)return;S.tv=m.me}
  else if(m.t=='pause'&&p&&!['lobby','win'].includes(S.ph))S.pz=S.pz?0:1;
  else if(m.t=='start'&&S.ph=='lobby'&&S.P.length>1)start();
@@ -166,6 +167,7 @@ ${S.P.map((p,i)=>`<g class="tok" data-t="${i}" style="transform:${place(i,q=>cal
 const boardArt=()=>{const s=S;S={goal:210,P:[]};const h=board();S=s;return h};
 const face=p=>`<svg viewBox="-17 -22 34 41" aria-hidden="true">${fig(p.c,'',p.k||0)}</svg>`;
 /*SPIEL*/
+/*SILV*/
 /*VIEW*//* 3D nur laden, wenn Animationen erwünscht sind */
 const load3=()=>{if(window.G3||load3.d)return;load3.d=1;const s=document.createElement('script');s.type='module';s.src='scene.js?v='+BUILD;document.head.append(s)};
 const keep=()=>{const n=$('#nm').value.trim();ls('lvl',$('#lv').value);if(n)ls('name',n);return n};
@@ -184,7 +186,7 @@ const A={enter(){enter(false)},watch(){enter(true)},
 async create(){unlock();if(!keep())return fail(L('Bitte gib deinen Namen ein.'));wake();busy(L('Spiel wird angelegt …'));tone(523);await connect(rid(6));joined=true;host=true;S={ep:1,rev:0,host:me,own:me,ph:'lobby',P:[],goal:210,sec:30,rt:10,rr:0,rs:5,dur:90,el:0,pz:0,tv:'',spk:'',rd:{},cs:CATS.map((_,i)=>i),ms:Object.keys(MG).filter(k=>k!='who'&&(!new URLSearchParams(location.search).get('nur')||k==new URLSearchParams(location.search).get('nur'))),bag:[],ub:old('ub',{}),ai:0,t:-1,qn:0,left:0,used:old('used',[]),hist:old('hist',[]),es:[],a:{},ev:0,cnt:0,on:[]};hello()},
 dur(i){send('cfg',{dur:i})},goal(i){chef();send('cfg',{goal:i})},rt(i){send('cfg',{rt:i})},sec(i){send('cfg',{sec:i})},cat(i){send('cfg',{cat:i})},pickc(i,b){b.classList.add('sel');send('cat',{c:i})},mg(i,b){send('cfg',{mg:b.dataset.w})},srt(i){const o=S.q.o[i];if(so.qn!=S.qn)so={qn:S.qn,l:[]};if(so.l.includes(o))so.l=so.l.filter(x=>x!=o);else so.l.push(o);tone(500+so.l.length*70);if(so.l.length==4){const v=so.l.join('|');mine={qn:S.qn,v,t:S.q.t};send('ans',{v})}sig='';paint()},start(){chef();send('start')},kick(i,b){send('kick',{who:b.dataset.w})},
 async share(i,b){try{if(navigator.share)await navigator.share({title:'Hüttenquiz',text:L('Spiel mit!')+' '+code,url:link()});else{await navigator.clipboard.writeText(link());b.textContent=L('Link kopiert')}}catch(e){}},
-ans(i){const v=S.q.o[i];mine={qn:S.qn,v,t:S.q.t};tone(660);send('ans',{v});paint()},mehr(){mehr=mehr?0:1;sig='';paint()},hist(){ov.innerHTML=`<div class="over"><div class="stack">${hall(1)||`<p>${L('Noch keine Runde zu Ende gespielt.')}</p>`}<button class="go" data-a="close">${L('Weiterspielen')}</button></div></div>`},
+ans(i){const v=S.q.o[i];mine={qn:S.qn,v,t:S.q.t};tone(660);send('ans',{v});paint()},rak(i,b){b.disabled=true;setTimeout(()=>b.disabled=false,800);const x=.12+Math.random()*.76;RK.start({x,c:COL[find(me).c],n:find(me).n,l:1});send('rak',{x})},mehr(){mehr=mehr?0:1;sig='';paint()},hist(){ov.innerHTML=`<div class="over"><div class="stack">${hall(1)||`<p>${L('Noch keine Runde zu Ende gespielt.')}</p>`}<button class="go" data-a="close">${L('Weiterspielen')}</button></div></div>`},
 lobby(i,b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L('Wirklich beenden? Nochmal tippen');return}ov.innerHTML='';send('lobby')},grp(i){gr=gr==i?-1:i;sig='';paint()},col(i){ls('col',i);tone(660);send('col',{c:i})},rs(i){send('cfg',{rs:i})},zm(i){chef();send('cfg',{zm:i})},typ(i){ls('typ',i);tone(740);send('typ',{k:i})},
 calm(){calm=!calm;ls('calm',calm?1:0);if(!calm)load3();sig='';ov.innerHTML='';document.body.classList.toggle('calm',calm);if(S&&(joined||tv))paint();else door()},
 mute(i,b){mute=!mute;au.muted=mute;b.textContent=L(mute?'Ton an':'Ton aus')},

@@ -8,7 +8,7 @@ d=os.path.dirname(os.path.abspath(__file__));f=lambda n:open(d+'/'+n).read()
 import time
 B=str(int(time.time()))
 open(d+'/version.txt','w').write(B)
-core='const BUILD='+B+';\n'+f('core.js').replace('/*SPIEL*/',f('spiel.js')).replace('/*VIEW*/',f('view.js'))
+core='const BUILD='+B+';\n'+f('core.js').replace('/*SPIEL*/',f('spiel.js')).replace('/*SILV*/',f('silvester.js')).replace('/*VIEW*/',f('view.js'))
 open(d+'/index.html','w').write('''<!DOCTYPE html>
 <html lang="de" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hüttenquiz für die Familie</title><meta name="theme-color" content="#1a1440"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes">
